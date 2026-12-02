@@ -5,6 +5,15 @@
 
 See [GOMI](https://github.com/EloiStree/GOMI) if you want to play to CodeLabTV without learning to code.
 
+
+
+----------
+
+Note for myself (developer):
+- Rule 1: Only UDP/Websocket (not input)
+- Rule 2: No Text in the game
+- Rule 3: Level is linear and stable like "[Ouverture Facile](https://ouverture-pas-facile.fr/)"
+
 ----------
 
 Clone on your computer:
