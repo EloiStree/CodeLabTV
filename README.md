@@ -13,7 +13,7 @@ See [GOMI](https://github.com/EloiStree/GOMI) if you want to play to CodeLabTV w
 - Rule 1: Only UDP/Websocket (not input)   
 - Rule 2: Only hint and title text.   
 - Rule 3: Level is linear and stable like "[Ouverture Facile](https://ouverture-pas-facile.fr/)"   
-- Rule 4: Every level as a Wiki page to document it.   
+- Rule 4: Every level has a Wiki page to document it.   
 
 The aim of this game is to learn code.   
 The Code Lab TV is an introduction to the Code Lab XR.   
