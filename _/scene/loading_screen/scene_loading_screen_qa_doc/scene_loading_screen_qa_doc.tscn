@@ -1,0 +1,87 @@
+[gd_scene format=3 uid="uid://7xjq4lq55ovt"]
+
+[ext_resource type="Texture2D" uid="uid://drc5mycd6s224" path="res://_/2d/qr/qr_codelabtv_wiki_url.png" id="1_6i5ib"]
+[ext_resource type="FontFile" uid="uid://xjljfqh8tl5o" path="res://_/font/impact/impact.ttf" id="2_ajemk"]
+[ext_resource type="Script" uid="uid://cdvead7asinxu" path="res://_/script/unstored/labtv_load_next_scene_with_timer.gd" id="3_a6d18"]
+[ext_resource type="PackedScene" uid="uid://cty7dvxlw3vay" path="res://_/scene/levels/level_0000/scene/level_0000_received_message_check.tscn" id="4_j0icu"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ajemk"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_443nm"]
+font = ExtResource("2_ajemk")
+font_size = 41
+
+[sub_resource type="LabelSettings" id="LabelSettings_6i5ib"]
+font = ExtResource("2_ajemk")
+font_size = 60
+
+[node name="SceneLoadingScreenQaDoc" type="Control" unique_id=1171483657]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1785367914]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="TextureRect" type="PanelContainer" parent="." unique_id=1420698716]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.1
+anchor_top = 0.17605557
+anchor_right = 0.9
+anchor_bottom = 0.86700004
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_ajemk")
+metadata/_edit_use_anchors_ = true
+
+[node name="AspectRatioContainer" type="AspectRatioContainer" parent="TextureRect" unique_id=294402457]
+layout_mode = 2
+
+[node name="TextureRect2" type="TextureRect" parent="TextureRect/AspectRatioContainer" unique_id=1342758505]
+layout_mode = 2
+texture = ExtResource("1_6i5ib")
+expand_mode = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="Label Url Doc" type="Label" parent="." unique_id=848873258]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.02
+anchor_top = 0.9
+anchor_right = 0.98
+anchor_bottom = 0.98
+offset_right = 0.3199463
+offset_bottom = -0.040039063
+text = "https://github.com/EloiStree/CodeLabTV"
+label_settings = SubResource("LabelSettings_443nm")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label Title Doc" type="Label" parent="." unique_id=727064852]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.02
+anchor_top = 0.027777778
+anchor_right = 0.98
+anchor_bottom = 0.14172228
+offset_right = 0.3199463
+offset_bottom = -0.040039063
+text = "Find documentation here"
+label_settings = SubResource("LabelSettings_6i5ib")
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Load Next Level" type="Node" parent="." unique_id=1153133314]
+script = ExtResource("3_a6d18")
+_scene_to_load = ExtResource("4_j0icu")

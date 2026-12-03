@@ -10,7 +10,7 @@
 [node name="DemoRolloWheel" type="Node3D" unique_id=236998065]
 
 [node name="RolloWheelRobot" parent="." unique_id=1973337089 instance=ExtResource("1_k0nbr")]
-_percent_11_back_forward = 0.10000000000000009
+_percent_11_back_forward = 0.10000000000000007
 _percent_11_left_right_roll = 1.0
 _max_wheel_roll_angle = 15.0
 

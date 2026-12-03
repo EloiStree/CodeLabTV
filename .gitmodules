@@ -55,3 +55,6 @@
 [submodule "addons/2026_08_05_gdp_agarium_65m"]
 	path = addons/2026_08_05_gdp_agarium_65m
 	url = https://github.com/EloiStree/2026_08_05_gdp_agarium_65m.git
+[submodule "addons/2026_06_29_gdp_text_byte_in_out_layer"]
+	path = addons/2026_06_29_gdp_text_byte_in_out_layer
+	url = https://github.com/EloiStree/2026_06_29_gdp_text_byte_in_out_layer.git

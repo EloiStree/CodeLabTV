@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://caunp57t0n0kv"]
+
+[ext_resource type="Script" uid="uid://ccyqbr8uqahev" path="res://addons/2026_07_31_gdp_load_scene_by_guid/script/guidload_load_project_guid_txt_as_static.gd" id="1_h3s1q"]
+
+[node name="LabTvGuidLoadProjectGuidTxtAsStatic" type="Node" unique_id=2068473574]
+script = ExtResource("1_h3s1q")
+metadata/_custom_type_script = "uid://ccyqbr8uqahev"

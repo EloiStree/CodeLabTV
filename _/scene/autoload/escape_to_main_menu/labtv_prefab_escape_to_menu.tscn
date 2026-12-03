@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://dgpojr82qxow4"]
+
+[ext_resource type="Script" uid="uid://ch42xvca6ly4l" path="res://_/scene/autoload/escape_to_main_menu/script/labtv_escape_to_main_menu.gd" id="1_oyq4v"]
+[ext_resource type="PackedScene" uid="uid://cty7dvxlw3vay" path="res://_/scene/levels/level_0000/scene/level_0000_received_message_check.tscn" id="2_6hp0m"]
+
+[node name="LabTvPrefabEscapeToMenu" type="Node" unique_id=679819658]
+script = ExtResource("1_oyq4v")
+main_menu_scene = ExtResource("2_6hp0m")

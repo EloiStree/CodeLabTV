@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://r5vbq76uwyhv"]
+
+[ext_resource type="Script" uid="uid://yxfimt0e7o0b" path="res://addons/2025_10_27_gdp_udp_in_out_gate/scripts/udp_io_listen_thread_udp_byte.gd" id="1_yfu0g"]
+[ext_resource type="Script" uid="uid://bya86h4uvfpnl" path="res://addons/2025_10_27_gdp_udp_in_out_gate/scripts/udp_io_listen_thread_udp_text.gd" id="2_jnsn3"]
+[ext_resource type="Script" uid="uid://c3mcdswpixafr" path="res://_/script/unstored/player_to_game/labtv_tbio_sender_player_to_game_instance.gd" id="3_jnsn3"]
+
+[node name="LabtvPrefabUdpAutoloadListener" type="Node" unique_id=1117449024]
+
+[node name="UdpThreadDispatcherByte" type="Node" parent="." unique_id=310228057]
+script = ExtResource("1_yfu0g")
+_port_id = 2501
+metadata/_custom_type_script = "uid://yxfimt0e7o0b"
+
+[node name="UdpThreadDispatcherUtf8" type="Node" parent="." unique_id=1722300426]
+script = ExtResource("2_jnsn3")
+_port_id = 2502
+metadata/_custom_type_script = "uid://bya86h4uvfpnl"
+
+[node name="LabTvTbioSenderPlayerToGameInstance" type="Node" parent="." unique_id=2016820175]
+script = ExtResource("3_jnsn3")
+metadata/_custom_type_script = "uid://c3mcdswpixafr"
+
+[connection signal="on_message_received" from="UdpThreadDispatcherByte" to="LabTvTbioSenderPlayerToGameInstance" method="send_byte_to_game_from_player"]
+[connection signal="on_message_received" from="UdpThreadDispatcherUtf8" to="LabTvTbioSenderPlayerToGameInstance" method="send_text_to_game_from_player"]

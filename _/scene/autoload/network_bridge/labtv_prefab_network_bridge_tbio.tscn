@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://b6gu80bku3grc"]
+
+[ext_resource type="PackedScene" uid="uid://r5vbq76uwyhv" path="res://_/scene/autoload/network_bridge/udp_singleton_listener/labtv_prefab_udp_autoload_listener.tscn" id="1_peixn"]
+[ext_resource type="PackedScene" uid="uid://jc2tuy48vxpo" path="res://_/scene/autoload/network_bridge/websocket_singleton_listener/labtv_prefab_websocket_autoload_listener.tscn" id="2_lvuo6"]
+[ext_resource type="Script" uid="uid://c3mcdswpixafr" path="res://_/script/unstored/player_to_game/labtv_tbio_sender_player_to_game_instance.gd" id="3_4nb4u"]
+[ext_resource type="Script" uid="uid://mtq73e21kvpm" path="res://_/script/unstored/player_to_game/labtv_outside_player_to_game_instance.gd" id="3_lvuo6"]
+[ext_resource type="Script" uid="uid://m7tcx2kly75" path="res://_/script/unstored/player_to_game/labtv_tbio_listener_game_instance_to_player.gd" id="4_j0bj0"]
+[ext_resource type="Script" uid="uid://bjadg744sf2of" path="res://addons/2025_10_27_gdp_udp_in_out_gate/scripts/udp_io_push_package_udp_out_to_targets_text_byte_port.gd" id="5_4nb4u"]
+
+[node name="LabtvPrefabNetworkBridgeTbio" type="Node" unique_id=816639363]
+
+[node name="LabtvPrefabUdpAutoloadListener" parent="." unique_id=1117449024 instance=ExtResource("1_peixn")]
+
+[node name="LabtvPrefabWebsocketAutoloadListener" parent="." unique_id=789018116 instance=ExtResource("2_lvuo6")]
+
+[node name="TBIO Game To Player" type="Node" parent="." unique_id=436689834]
+
+[node name="Singleton Game Player" type="Node" parent="TBIO Game To Player" unique_id=236695133]
+script = ExtResource("3_lvuo6")
+metadata/_custom_type_script = "uid://mtq73e21kvpm"
+
+[node name="Game To Player Listener" type="Node" parent="TBIO Game To Player" unique_id=1782768712 node_paths=PackedStringArray("_instance_found_in_scene")]
+script = ExtResource("4_j0bj0")
+_instance_found_in_scene = NodePath("../Singleton Game Player")
+metadata/_custom_type_script = "uid://m7tcx2kly75"
+
+[node name="PushUdpOutToTargets" type="Node" parent="TBIO Game To Player/Game To Player Listener" unique_id=873258858]
+script = ExtResource("5_4nb4u")
+metadata/_custom_type_script = "uid://bjadg744sf2of"
+
+[node name="Timer" type="Timer" parent="TBIO Game To Player/Game To Player Listener/PushUdpOutToTargets" unique_id=1632048361]
+wait_time = 10.0
+autostart = true
+
+[node name="TODO  Push To Websocket clients" type="Node" parent="TBIO Game To Player/Game To Player Listener" unique_id=875838205]
+
+[node name="Player To Game Sender" type="Node" parent="TBIO Game To Player" unique_id=504941925 node_paths=PackedStringArray("_instance_in_scene")]
+script = ExtResource("3_4nb4u")
+_instance_in_scene = NodePath("../Singleton Game Player")
+metadata/_custom_type_script = "uid://c3mcdswpixafr"
+
+[connection signal="on_byte_request_game_to_player" from="TBIO Game To Player/Game To Player Listener" to="TBIO Game To Player/Game To Player Listener/PushUdpOutToTargets" method="push_bytes_to_targets"]
+[connection signal="on_text_request_game_to_player" from="TBIO Game To Player/Game To Player Listener" to="TBIO Game To Player/Game To Player Listener/PushUdpOutToTargets" method="push_text_to_targets"]
+[connection signal="timeout" from="TBIO Game To Player/Game To Player Listener/PushUdpOutToTargets/Timer" to="TBIO Game To Player/Game To Player Listener/PushUdpOutToTargets" method="push_random_text_and_byte"]

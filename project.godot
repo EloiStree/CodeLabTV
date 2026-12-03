@@ -13,19 +13,24 @@ config_version=5
 config/name="Code Lab TV"
 config/description="An application to learn code from mini game on Android TVs. No input, only code."
 config/version="2026.7.31"
-run/main_scene="uid://bhxl0n8pkvq3e"
-config/features=PackedStringArray("4.7", "GL Compatibility")
+run/main_scene="uid://7xjq4lq55ovt"
+config/features=PackedStringArray("4.8", "GL Compatibility")
 boot_splash/bg_color=Color(0.08235294, 0.08235294, 0.08235294, 0)
 boot_splash/stretch_mode=3
 boot_splash/image="uid://blmqkts08jlen"
 config/icon="uid://phsmenluqmgt"
 boot_splash/minimum_display_time=4000
 
+[autoload]
+
+PrefabLabtvSpaceToQuit="*uid://cyj4h7i3faf4n"
+PrefabEscapeToMenu="*uid://dgpojr82qxow4"
+LabtvPrefabNetworkBridgeTbio="*uid://b6gu80bku3grc"
+
 [display]
 
-window/size/viewport_width=1920
-window/size/viewport_height=1080
-window/size/mode=3
+window/size/viewport_width=1280
+window/size/viewport_height=720
 window/size/initial_position_type=3
 window/size/initial_screen=2
 window/stretch/mode="canvas_items"

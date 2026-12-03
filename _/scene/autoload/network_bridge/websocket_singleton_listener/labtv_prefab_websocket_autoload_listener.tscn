@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://jc2tuy48vxpo"]
+
+[ext_resource type="PackedScene" uid="uid://bin0sxy3l2kiu" path="res://addons/2025_10_28_gdp_trusted_websocket/scenes/prefab/prefab_tbio_ws_default_server.tscn" id="1_8ywvd"]
+[ext_resource type="Script" uid="uid://c3mcdswpixafr" path="res://_/script/unstored/player_to_game/labtv_tbio_sender_player_to_game_instance.gd" id="2_h7h11"]
+
+[node name="LabtvPrefabWebsocketAutoloadListener" type="Node" unique_id=789018116]
+
+[node name="TbioWsDefaultServer" parent="." unique_id=705473434 instance=ExtResource("1_8ywvd")]
+_port = 2503
+
+[node name="LabTvTbioSenderPlayerToGameInstance" type="Node" parent="." unique_id=267054888]
+script = ExtResource("2_h7h11")
+metadata/_custom_type_script = "uid://c3mcdswpixafr"
+
+[connection signal="on_received_byte" from="TbioWsDefaultServer/TbioWsJoinPeersIdAsOnePeer" to="LabTvTbioSenderPlayerToGameInstance" method="send_byte_to_game_from_player"]
+[connection signal="on_received_text" from="TbioWsDefaultServer/TbioWsJoinPeersIdAsOnePeer" to="LabTvTbioSenderPlayerToGameInstance" method="send_text_to_game_from_player"]
+
+[editable path="TbioWsDefaultServer"]

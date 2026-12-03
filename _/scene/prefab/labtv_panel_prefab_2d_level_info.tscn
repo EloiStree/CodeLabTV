@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://c21q371hkdjuw"]
+
+[ext_resource type="FontFile" uid="uid://xjljfqh8tl5o" path="res://_/font/impact/impact.ttf" id="1_h8jo4"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_bd7gf"]
+font = ExtResource("1_h8jo4")
+font_size = 60
+
+[node name="Lab TV Panel Prefab 2D Level Info" type="Control" unique_id=255033233]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Level Title" type="Label" parent="." unique_id=1332115022]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.8986111
+anchor_right = 1.0
+anchor_bottom = 1.0013889
+grow_horizontal = 2
+grow_vertical = 2
+text = "Level 0000"
+label_settings = SubResource("LabelSettings_bd7gf")
+uppercase = true
+metadata/_edit_use_anchors_ = true

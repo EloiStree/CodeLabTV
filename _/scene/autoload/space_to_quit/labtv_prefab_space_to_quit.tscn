@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cyj4h7i3faf4n"]
+
+[ext_resource type="Script" uid="uid://c5ewyjpostxcn" path="res://_/scene/autoload/space_to_quit/script/labtv_space_to_quit.gd" id="1_2c7l5"]
+
+[node name="LabTvPrefabSpaceToQuit" type="Node" unique_id=1074560848]
+script = ExtResource("1_2c7l5")
