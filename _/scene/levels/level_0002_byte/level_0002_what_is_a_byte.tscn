@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://dnpj4n0k1af7v"]
+
+[ext_resource type="PackedScene" uid="uid://1f6phpjj7pl0" path="res://_/scene/prefab/labtv_canvas_prefab_2d_level_info.tscn" id="1_ga1s5"]
+[ext_resource type="PackedScene" uid="uid://ccd25l5dy5exi" path="res://addons/2026_04_11_gdp_learn_with_sensors/feature/digit_display_8_segment/scene/element/digit_8_segment.tscn" id="2_fck6m"]
+
+[node name="Level0002WhatIsABit" type="Node3D" unique_id=1296721127]
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=529328404]
+transform = Transform3D(1, 0, 0, 0, 0.7573383, 0.65302277, 0, -0.65302277, 0.7573383, 0, 0.77370024, 1.0003577)
+
+[node name="Digit8Segment" parent="." unique_id=1093780275 instance=ExtResource("2_fck6m")]
+
+[node name="Lab TV Canvas Prefab2D Level Info" parent="." unique_id=364436903 instance=ExtResource("1_ga1s5")]
+
+[node name="Level Title" parent="Lab TV Canvas Prefab2D Level Info/Lab TV Panel Prefab 2D Level Info" parent_id_path=PackedInt32Array(364436903, 255033233) index="0" unique_id=1332115022]
+text = "Level 0002: BYTE"
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1381892833]
+transform = Transform3D(1, 0, 0, 0, 0.92743707, 0.3739793, 0, -0.3739793, 0.92743707, 0, 0.587662, 1.4357315)
+
+[editable path="Lab TV Canvas Prefab2D Level Info"]
+[editable path="Lab TV Canvas Prefab2D Level Info/Lab TV Panel Prefab 2D Level Info"]

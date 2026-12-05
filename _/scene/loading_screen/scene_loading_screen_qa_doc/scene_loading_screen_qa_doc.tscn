@@ -3,7 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://drc5mycd6s224" path="res://_/2d/qr/qr_codelabtv_wiki_url.png" id="1_6i5ib"]
 [ext_resource type="FontFile" uid="uid://xjljfqh8tl5o" path="res://_/font/impact/impact.ttf" id="2_ajemk"]
 [ext_resource type="Script" uid="uid://cdvead7asinxu" path="res://_/script/unstored/labtv_load_next_scene_with_timer.gd" id="3_a6d18"]
-[ext_resource type="PackedScene" uid="uid://cty7dvxlw3vay" path="res://_/scene/levels/level_0000/scene/level_0000_received_message_check.tscn" id="4_j0icu"]
+[ext_resource type="PackedScene" uid="uid://cty7dvxlw3vay" path="res://_/scene/levels/level_0000_receive_udp/scene/level_0000_received_message_check.tscn" id="4_j0icu"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ajemk"]
 

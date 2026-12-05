@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://h7xl72xb4u5i"]
+
+[ext_resource type="PackedScene" uid="uid://queo2xoc3qjh" path="res://addons/2026_04_11_gdp_learn_with_sensors/feature/servo_motor/servo_motor_clamp/item/sg90/scene/item_sg_90.tscn" id="1_w72ff"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_w72ff"]
+size = Vector3(1, 0.2411499, 0.80859375)
+
+[node name="Level0004SignedByte" type="Node3D" unique_id=98866664]
+
+[node name="ItemSg90" parent="." unique_id=368480442 instance=ExtResource("1_w72ff")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.045314584, 0, 0)
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="ItemSg90/glb_sg_90" parent_id_path=PackedInt32Array(368480442, 415467261) index="1" unique_id=1652168239]
+transform = Transform3D(0.035, 0, 0, 0, 0.035, 0, 0, 0, 0.035, 0.008130718, 0.00091110263, 0.0033496097)
+mesh = SubResource("BoxMesh_w72ff")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=393199077]
+transform = Transform3D(1, 0, 0, 0, 0.7533468, 0.6576235, 0, -0.6576235, 0.7533468, 0, 0.07631102, 0.0997694)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1660881500]
+transform = Transform3D(1, 0, 0, 0, 0.9467874, 0.32185966, 0, -0.32185966, 0.9467874, 0, 0.11417498, 0.08646799)
+
+[editable path="ItemSg90"]
+[editable path="ItemSg90/glb_sg_90"]

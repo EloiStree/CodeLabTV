@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://l5xcevyjnvuc"]
+
+[ext_resource type="Script" uid="uid://btq0mekd8c5tq" path="res://_/script/unstored/load_next_level/labtv_load_next_following_level.gd" id="1_sem1o"]
+
+[node name="LabtvNodePrefabLoadNextLevel" type="Node" unique_id=1261955443]
+script = ExtResource("1_sem1o")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=847727267]

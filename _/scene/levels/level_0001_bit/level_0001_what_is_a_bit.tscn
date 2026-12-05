@@ -1,0 +1,158 @@
+[gd_scene format=3 uid="uid://bnrllvaa044x7"]
+
+[ext_resource type="Script" uid="uid://boq4wnub6pr4p" path="res://_/scene/levels/level_0001_bit/script/labtv_lvl0001_victory_condition.gd" id="1_3lepr"]
+[ext_resource type="PackedScene" uid="uid://l5xcevyjnvuc" path="res://_/scene/prefab/labtv_node_prefab_load_next_level.tscn" id="2_3lepr"]
+[ext_resource type="PackedScene" uid="uid://cty7dvxlw3vay" path="res://_/scene/levels/level_0000_receive_udp/scene/level_0000_received_message_check.tscn" id="3_3wilc"]
+[ext_resource type="PackedScene" uid="uid://dnpj4n0k1af7v" path="res://_/scene/levels/level_0002_byte/level_0002_what_is_a_byte.tscn" id="3_j7os5"]
+[ext_resource type="PackedScene" uid="uid://b1yctfomjpw0b" path="res://addons/2026_04_11_gdp_learn_with_sensors/feature/led_color/3d/led_on_off_color/prefab_led_on_off_rgb.tscn" id="4_3wilc"]
+[ext_resource type="Script" uid="uid://bnt44cfxsxyw1" path="res://_/scene/levels/level_0001_bit/script/labtv_lvl0001_byte_to_true_or_false.gd" id="4_gyjpu"]
+[ext_resource type="PackedScene" uid="uid://1f6phpjj7pl0" path="res://_/scene/prefab/labtv_canvas_prefab_2d_level_info.tscn" id="5_7gy7i"]
+[ext_resource type="Script" uid="uid://c0donfqbislt2" path="res://_/script/unstored/player_to_game/labtv_tbio_listener_player_to_game_instance.gd" id="5_j7os5"]
+[ext_resource type="Script" uid="uid://dhf3fx3f5x6xt" path="res://_/scene/levels/level_0001_bit/script/labtv_lvl0001_change_background_camera_black_white.gd" id="5_sckbc"]
+[ext_resource type="FontFile" uid="uid://xjljfqh8tl5o" path="res://_/font/impact/impact.ttf" id="10_t8rr6"]
+[ext_resource type="Script" uid="uid://oytqwk5ru2gy" path="res://_/scene/levels/level_0001_bit/script/labtv_lvl0001_display_byte_as_text.gd" id="11_okqmt"]
+
+[sub_resource type="Environment" id="Environment_3lepr"]
+background_mode = 1
+background_color = Color(1, 1, 1, 1)
+ambient_light_source = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gyjpu"]
+transparency = 4
+albedo_color = Color(0.28235295, 0, 0, 0.9019608)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_vmp1w"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_vmp1w"]
+font = ExtResource("10_t8rr6")
+font_size = 72
+
+[node name="Level0001WhatIsABit" type="Node3D" unique_id=1034661249]
+
+[node name="LabTvLvl0001VictoryCondition" type="Node" parent="." unique_id=633265620 node_paths=PackedStringArray("_level_loader")]
+script = ExtResource("1_3lepr")
+_level_loader = NodePath("LabtvNodePrefabLoadNextLevel")
+metadata/_custom_type_script = "uid://boq4wnub6pr4p"
+
+[node name="LabtvNodePrefabLoadNextLevel" parent="LabTvLvl0001VictoryCondition" unique_id=1261955443 instance=ExtResource("2_3lepr")]
+_previous_level_to_load = ExtResource("3_3wilc")
+_next_level_to_load = ExtResource("3_j7os5")
+
+[node name="LabTvTbioListenerPlayerToGameInstance" type="Node" parent="." unique_id=313358022]
+script = ExtResource("5_j7os5")
+metadata/_custom_type_script = "uid://c0donfqbislt2"
+
+[node name="LabTvLvl0001ByteToTrueOrFalse" type="Node" parent="LabTvTbioListenerPlayerToGameInstance" unique_id=1193791734]
+script = ExtResource("4_gyjpu")
+metadata/_custom_type_script = "uid://bnt44cfxsxyw1"
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1409054603]
+transform = Transform3D(1, 0, 0, 0, 0.9572947, 0.28911412, 0, -0.28911412, 0.95729464, 0, 0.09199715, 0.13961586)
+environment = SubResource("Environment_3lepr")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Camera3D" unique_id=754775325]
+
+[node name="LabTvLvl0001ChangeBackgroundCameraBlackWhite" type="Node" parent="Camera3D" unique_id=1729547020 node_paths=PackedStringArray("_camera")]
+script = ExtResource("5_sckbc")
+_camera = NodePath("..")
+_white_color = Color(0.4609375, 0, 0.023678206, 1)
+metadata/_custom_type_script = "uid://dhf3fx3f5x6xt"
+
+[node name="Node3D" type="Node3D" parent="." unique_id=473186067]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.005252525)
+
+[node name="prefab_led_on_off_rgb" parent="Node3D" unique_id=227997223 instance=ExtResource("4_3wilc")]
+
+[node name="led_mono_head" parent="Node3D/prefab_led_on_off_rgb" index="0" unique_id=251287658]
+surface_material_override/0 = SubResource("StandardMaterial3D_gyjpu")
+
+[node name="Lab TV Canvas Prefab2D Level Info" parent="." unique_id=364436903 instance=ExtResource("5_7gy7i")]
+
+[node name="Level Title" parent="Lab TV Canvas Prefab2D Level Info/Lab TV Panel Prefab 2D Level Info" parent_id_path=PackedInt32Array(364436903, 255033233) index="0" unique_id=1332115022]
+text = "Level 0001: Bit and Boolean"
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1633311122]
+
+[node name="Panel" type="Panel" parent="CanvasLayer" unique_id=123582548]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_vmp1w")
+
+[node name="Panel True" type="Panel" parent="CanvasLayer/Panel" unique_id=543053756]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_vmp1w")
+
+[node name="Label" type="Label" parent="CanvasLayer/Panel/Panel True" unique_id=650192792]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.15200001
+anchor_top = 0.19100001
+anchor_right = 0.15200001
+anchor_bottom = 0.19100001
+offset_left = -194.56001
+offset_top = -137.52
+offset_right = -45.560013
+offset_bottom = -34.520004
+text = "TRUE  -  ON  -  1"
+label_settings = SubResource("LabelSettings_vmp1w")
+metadata/_edit_use_anchors_ = true
+
+[node name="Panel False" type="Panel" parent="CanvasLayer/Panel" unique_id=1812873046]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_vmp1w")
+
+[node name="Label2" type="Label" parent="CanvasLayer/Panel/Panel False" unique_id=1987623459]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.15200001
+anchor_top = 0.19100001
+anchor_right = 0.15200001
+anchor_bottom = 0.19100001
+offset_left = -194.56001
+offset_top = -137.52
+offset_right = -45.560013
+offset_bottom = -34.520004
+text = "FALSE  -  OFF   -  0"
+label_settings = SubResource("LabelSettings_vmp1w")
+metadata/_edit_use_anchors_ = true
+
+[node name="Label Received" type="Label" parent="CanvasLayer/Panel" unique_id=533297384]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.62200004
+anchor_right = 1.0
+anchor_bottom = 0.19100001
+text = "-"
+label_settings = SubResource("LabelSettings_vmp1w")
+horizontal_alignment = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="LabTvLvl0001DisplayBytesAsText" type="Node" parent="CanvasLayer/Panel/Label Received" unique_id=885699918 node_paths=PackedStringArray("_label_to_display_text_as_binary")]
+script = ExtResource("11_okqmt")
+_label_to_display_text_as_binary = NodePath("..")
+metadata/_custom_type_script = "uid://oytqwk5ru2gy"
+
+[connection signal="on_byte_request_player_to_game_instance" from="LabTvTbioListenerPlayerToGameInstance" to="LabTvLvl0001VictoryCondition" method="push_bytes_for_player"]
+[connection signal="on_byte_request_player_to_game_instance" from="LabTvTbioListenerPlayerToGameInstance" to="LabTvTbioListenerPlayerToGameInstance/LabTvLvl0001ByteToTrueOrFalse" method="push_in_bytes"]
+[connection signal="on_byte_request_player_to_game_instance" from="LabTvTbioListenerPlayerToGameInstance" to="CanvasLayer/Panel/Label Received/LabTvLvl0001DisplayBytesAsText" method="push_in_bytes_to_parse"]
+[connection signal="on_byte_value_inversed_updated" from="LabTvTbioListenerPlayerToGameInstance/LabTvLvl0001ByteToTrueOrFalse" to="CanvasLayer/Panel/Panel False" method="set_visible"]
+[connection signal="on_byte_value_updated" from="LabTvTbioListenerPlayerToGameInstance/LabTvLvl0001ByteToTrueOrFalse" to="Camera3D/LabTvLvl0001ChangeBackgroundCameraBlackWhite" method="change_background_with_black_white"]
+[connection signal="on_byte_value_updated" from="LabTvTbioListenerPlayerToGameInstance/LabTvLvl0001ByteToTrueOrFalse" to="CanvasLayer/Panel/Panel True" method="set_visible"]
+
+[editable path="Node3D/prefab_led_on_off_rgb"]
+[editable path="Lab TV Canvas Prefab2D Level Info"]
+[editable path="Lab TV Canvas Prefab2D Level Info/Lab TV Panel Prefab 2D Level Info"]

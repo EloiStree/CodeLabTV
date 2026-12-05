@@ -3,8 +3,11 @@
 [ext_resource type="Script" uid="uid://c0donfqbislt2" path="res://_/script/unstored/player_to_game/labtv_tbio_listener_player_to_game_instance.gd" id="1_m1xje"]
 [ext_resource type="PackedScene" uid="uid://1f6phpjj7pl0" path="res://_/scene/prefab/labtv_canvas_prefab_2d_level_info.tscn" id="2_0lxio"]
 [ext_resource type="FontFile" uid="uid://xjljfqh8tl5o" path="res://_/font/impact/impact.ttf" id="3_lj7j2"]
-[ext_resource type="Script" uid="uid://bq4lthoas8u3k" path="res://_/scene/levels/level_0000/script/labtv_lvl0000_display_bytes_as_text.gd" id="4_0auag"]
+[ext_resource type="Script" uid="uid://bq4lthoas8u3k" path="res://_/scene/levels/level_0000_receive_udp/script/labtv_lvl0000_display_bytes_as_text.gd" id="4_0auag"]
 [ext_resource type="Script" uid="uid://b3fgay80cukig" path="res://addons/2026_07_20_gdp_get_ipv4_info/script/net_fetch_get_local_ipv4.gd" id="4_0lxio"]
+[ext_resource type="PackedScene" uid="uid://l5xcevyjnvuc" path="res://_/scene/prefab/labtv_node_prefab_load_next_level.tscn" id="6_cmoys"]
+[ext_resource type="PackedScene" uid="uid://bnrllvaa044x7" path="res://_/scene/levels/level_0001_bit/level_0001_what_is_a_bit.tscn" id="7_55vp4"]
+[ext_resource type="Script" uid="uid://cbp1urxrid0by" path="res://_/scene/levels/level_0000_receive_udp/script/labtv_lvl0000_victory_condition.gd" id="8_55vp4"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_jmb2w"]
 font = ExtResource("3_lj7j2")
@@ -23,7 +26,7 @@ metadata/_custom_type_script = "uid://bq4lthoas8u3k"
 [node name="Canvas Level Label" parent="." unique_id=364436903 instance=ExtResource("2_0lxio")]
 
 [node name="Level Title" parent="Canvas Level Label/Lab TV Panel Prefab 2D Level Info" parent_id_path=PackedInt32Array(364436903, 255033233) index="0" unique_id=1332115022]
-text = "Level 0000 : Hello World"
+text = "Level 0000 : Hello Manual"
 
 [node name="Canvas Display Text Bytes" type="CanvasLayer" parent="." unique_id=998010566]
 
@@ -71,15 +74,20 @@ layout_mode = 2
 text = "-"
 label_settings = SubResource("LabelSettings_jmb2w")
 
-[node name="Label IPV4 Title2" type="Label" parent="Canvas Display Text Bytes/VBoxContainer" unique_id=2045922247]
-layout_mode = 2
-text = "Hello World !"
-label_settings = SubResource("LabelSettings_jmb2w")
+[node name="LabtvNodePrefabLoadNextLevel" parent="." unique_id=1261955443 instance=ExtResource("6_cmoys")]
+_next_level_to_load = ExtResource("7_55vp4")
+
+[node name="LabTvLvl0000VictoryCondition" type="Node" parent="LabtvNodePrefabLoadNextLevel" unique_id=531399214 node_paths=PackedStringArray("_level_loader")]
+script = ExtResource("8_55vp4")
+_level_loader = NodePath("..")
+metadata/_custom_type_script = "uid://cbp1urxrid0by"
 
 [connection signal="on_byte_request_player_to_game_instance" from="LabTvTbioListenerPlayerToGameInstance" to="LabTvTbioListenerPlayerToGameInstance/LabTvLvl0000DisplayBytesAsText" method="push_in_bytes_to_parse"]
+[connection signal="on_byte_request_player_to_game_instance" from="LabTvTbioListenerPlayerToGameInstance" to="LabtvNodePrefabLoadNextLevel/LabTvLvl0000VictoryCondition" method="push_in_byte_received"]
 [connection signal="on_text_to_display_as_binary" from="LabTvTbioListenerPlayerToGameInstance/LabTvLvl0000DisplayBytesAsText" to="Canvas Display Text Bytes/VBoxContainer/Label Byte Received Data" method="set_text"]
 [connection signal="on_text_to_display_as_utf8" from="LabTvTbioListenerPlayerToGameInstance/LabTvLvl0000DisplayBytesAsText" to="Canvas Display Text Bytes/VBoxContainer/Label Text Received Data" method="set_text"]
 [connection signal="on_ipv4_list_joined_updated" from="Canvas Display Text Bytes/VBoxContainer/Label IPV4 Display/Code To Display IPV4/NetFetchGetLocalIPv4" to="Canvas Display Text Bytes/VBoxContainer/Label IPV4 Display" method="set_text"]
 
 [editable path="Canvas Level Label"]
 [editable path="Canvas Level Label/Lab TV Panel Prefab 2D Level Info"]
+[editable path="LabtvNodePrefabLoadNextLevel"]
