@@ -6,6 +6,12 @@
 See [GOMI](https://github.com/EloiStree/GOMI) if you want to play to CodeLabTV without learning to code.
 
 
+-----
+
+The game is dependant of this toolbox to learn IoT:
+- https://github.com/EloiStree/2026_04_11_gdp_learn_with_sensors
+- https://github.com/EloiStree/2026_04_27_gdp_oled_128x64
+
 
 ----------
 
