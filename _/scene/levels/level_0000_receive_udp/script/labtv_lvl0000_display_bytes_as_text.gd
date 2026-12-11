@@ -30,45 +30,20 @@ func push_in_bytes_to_parse(byte_array : PackedByteArray) -> void:
 	on_text_to_display_as_binary.emit(text)
 
 
-	
-
-	# Decode only complete, valid UTF-8 sequences to avoid parser errors.
-	var valid_utf8 := PackedByteArray()
-	var i := 0
-	while i < byte_array.size():
-		var first := byte_array[i]
-		var length := 0
-		if first <= 0x7f:
-			length = 1
-		elif first >= 0xc2 and first <= 0xdf:
-			length = 2
-		elif first >= 0xe0 and first <= 0xef:
-			length = 3
-		elif first >= 0xf0 and first <= 0xf4:
-			length = 4
-
-		var valid := length > 0 and i + length <= byte_array.size()
-		if valid and length > 1:
-			var second := byte_array[i + 1]
-			valid = second >= 0x80 and second <= 0xbf
-			if first == 0xe0:
-				valid = valid and second >= 0xa0
-			elif first == 0xed:
-				valid = valid and second <= 0x9f
-			elif first == 0xf0:
-				valid = valid and second >= 0x90
-			elif first == 0xf4:
-				valid = valid and second <= 0x8f
-			for offset in range(2, length):
-				if byte_array[i + offset] < 0x80 or byte_array[i + offset] > 0xbf:
-					valid = false
-		if valid:
-			for offset in range(length):
-				valid_utf8.append(byte_array[i + offset])
-			i += length
-		else:
-			valid_utf8.append(0x5f)
-			i += 1
-
-	var text_as_utf8 = valid_utf8.get_string_from_utf8()
+	# Decode each byte with parse_utf8_char.
+	var text_as_utf8 := ""
+	for byte in byte_array:
+		text_as_utf8 += parse_utf8_char(byte)
 	on_text_to_display_as_utf8.emit(text_as_utf8)
+
+
+func parse_utf8_char(binary_byte: int) -> String:
+	if binary_byte >= int(0b10000000):
+		return "�"
+	if binary_byte < 0 or binary_byte > 0xff:
+		return "�"
+	# A single byte can only form UTF-8 by itself when it is ASCII.
+	# Continuation bytes and multi-byte leading bytes are incomplete here.
+	if binary_byte < 0x20 or binary_byte > 0x7e:
+		return "�"
+	return String.chr(binary_byte)

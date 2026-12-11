@@ -1,3 +1,147 @@
 [gd_scene format=3 uid="uid://b6ih4qj0pi2ne"]
 
+[ext_resource type="Script" uid="uid://c0donfqbislt2" path="res://_/script/unstored/player_to_game/labtv_tbio_listener_player_to_game_instance.gd" id="1_2cpw2"]
+[ext_resource type="Script" uid="uid://cdtypfk8i774i" path="res://_/scene/levels/level_0003_utf8/script/lab_tv_lvl0003_char_byte_to_traffic_light.gd" id="2_rq3ci"]
+[ext_resource type="PackedScene" uid="uid://bsylnm0u5c0bf" path="res://addons/2026_04_11_gdp_learn_with_sensors/feature/traffic_light_leds/scene/prefab_iot_3d_1m_traffic_light.tscn" id="2_sm5qe"]
+[ext_resource type="PackedScene" uid="uid://1f6phpjj7pl0" path="res://_/scene/prefab/labtv_canvas_prefab_2d_level_info.tscn" id="4_rq3ci"]
+[ext_resource type="Theme" uid="uid://bninle6lrfb2n" path="res://_/theme/theme_label_in_level.tres" id="5_4c5mn"]
+[ext_resource type="Script" uid="uid://b5yq6w2c2at06" path="res://_/scene/levels/level_0003_utf8/script/lab_tv_lvl0003_display_byte_as_text_ascii_utf8.gd" id="6_4c5mn"]
+[ext_resource type="FontFile" uid="uid://xjljfqh8tl5o" path="res://_/font/impact/impact.ttf" id="7_omphi"]
+[ext_resource type="Script" uid="uid://btq0mekd8c5tq" path="res://_/script/unstored/load_next_level/labtv_load_next_following_level.gd" id="7_qogwo"]
+[ext_resource type="PackedScene" uid="uid://dnpj4n0k1af7v" path="res://_/scene/levels/level_0002_byte/level_0002_what_is_a_byte.tscn" id="8_omphi"]
+[ext_resource type="PackedScene" uid="uid://h7xl72xb4u5i" path="res://_/scene/levels/level_0004_signed_byte/level_0004_signed_byte.tscn" id="9_bjmuw"]
+
+[sub_resource type="Environment" id="Environment_sm5qe"]
+background_mode = 1
+
+[sub_resource type="Theme" id="Theme_bjmuw"]
+default_font = ExtResource("7_omphi")
+default_font_size = 72
+
 [node name="Level0003WhatIsAUtf8Byte" type="Node3D" unique_id=933320194]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1845110168]
+transform = Transform3D(1, 0, 0, 0, 0.92956936, 0.36864728, 0, -0.36864728, 0.92956936, 0, 0.70400524, 0.8436856)
+
+[node name="LabTvTbioListenerPlayerToGameInstance" type="Node" parent="." unique_id=1600129545]
+script = ExtResource("1_2cpw2")
+metadata/_custom_type_script = "uid://c0donfqbislt2"
+
+[node name="LabTvLevel0003CharByteToTrafficLight" type="Node" parent="LabTvTbioListenerPlayerToGameInstance" unique_id=1121563597]
+script = ExtResource("2_rq3ci")
+metadata/_custom_type_script = "uid://cdtypfk8i774i"
+
+[node name="Prefab Iot 3d Traffic Light" parent="." unique_id=533663004 instance=ExtResource("2_sm5qe")]
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1302719063]
+transform = Transform3D(1, 0, 0, 0, 0.68907297, 0.724692, 0, -0.724692, 0.68907297, 0, 0.84481716, 0.8228303)
+environment = SubResource("Environment_sm5qe")
+
+[node name="Lab TV Canvas Prefab2D Level Info" parent="." unique_id=364436903 instance=ExtResource("4_rq3ci")]
+
+[node name="Level Title" parent="Lab TV Canvas Prefab2D Level Info/Lab TV Panel Prefab 2D Level Info" parent_id_path=PackedInt32Array(364436903, 255033233) index="0" unique_id=1332115022]
+text = "Level 0003: UTF8 / ASCII"
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=812501440]
+
+[node name="LabTvLvl0003DisplayByteAsText" type="Node" parent="CanvasLayer" unique_id=1241962343 node_paths=PackedStringArray("_label_to_display_text_as_binary")]
+script = ExtResource("6_4c5mn")
+_label_to_display_text_as_binary = NodePath("../Label Binary Display")
+metadata/_custom_type_script = "uid://b5yq6w2c2at06"
+
+[node name="Label Question" type="Label" parent="CanvasLayer" unique_id=812547710]
+anchors_preset = -1
+anchor_left = 0.012718774
+anchor_top = 0.020833334
+anchor_right = 0.54200006
+anchor_bottom = 0.101
+offset_left = -0.2800306
+offset_right = -165.76007
+offset_bottom = 0.27999878
+size_flags_horizontal = 19
+size_flags_vertical = 22
+theme = ExtResource("5_4c5mn")
+text = "DISPLAY:  Red, Yellow, Green, Yellow Red, All On, All Off"
+metadata/_edit_use_anchors_ = true
+
+[node name="Label Hint" type="Label" parent="CanvasLayer" unique_id=1106087679]
+anchors_preset = -1
+anchor_left = 0.012718774
+anchor_top = 0.256
+anchor_right = 0.112
+anchor_bottom = 0.76211107
+offset_left = -0.2800306
+offset_top = -0.31999207
+offset_right = 0.6399994
+offset_bottom = 0.27999878
+size_flags_horizontal = 19
+size_flags_vertical = 22
+theme = SubResource("Theme_bjmuw")
+text = "0 1
+r R
+y Y
+g G"
+metadata/_edit_use_anchors_ = true
+
+[node name="Label Binary Display" type="Label" parent="CanvasLayer" unique_id=2050805261]
+anchors_preset = -1
+anchor_left = 0.71137506
+anchor_top = 0.011000001
+anchor_right = 0.9863125
+anchor_bottom = 0.10000004
+offset_left = -0.5600586
+offset_top = 0.07999945
+offset_right = -0.4800415
+offset_bottom = -3.0517578e-05
+theme = ExtResource("5_4c5mn")
+text = "b00000000"
+horizontal_alignment = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="Label UTF8" type="Label" parent="CanvasLayer" unique_id=1078563343]
+anchors_preset = -1
+anchor_left = 0.71137506
+anchor_top = 0.011000001
+anchor_right = 0.9863125
+anchor_bottom = 0.10000004
+offset_left = -0.5600586
+offset_top = 0.07999945
+offset_right = -0.4800415
+offset_bottom = -3.0517578e-05
+theme = ExtResource("5_4c5mn")
+text = "b00000000"
+horizontal_alignment = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="Label ASCII" type="Label" parent="CanvasLayer" unique_id=430442592]
+anchors_preset = -1
+anchor_left = 0.71137506
+anchor_top = 0.011000001
+anchor_right = 0.9863125
+anchor_bottom = 0.10000004
+offset_left = -0.5600586
+offset_top = 0.07999945
+offset_right = -0.4800415
+offset_bottom = -3.0517578e-05
+theme = ExtResource("5_4c5mn")
+text = "b00000000"
+horizontal_alignment = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="LabTvLoadPreviousNextFollowingLevel" type="Node" parent="." unique_id=285197524]
+script = ExtResource("7_qogwo")
+_previous_level_to_load = ExtResource("8_omphi")
+_next_level_to_load = ExtResource("9_bjmuw")
+metadata/_custom_type_script = "uid://btq0mekd8c5tq"
+
+[connection signal="on_byte_request_player_to_game_instance" from="LabTvTbioListenerPlayerToGameInstance" to="LabTvTbioListenerPlayerToGameInstance/LabTvLevel0003CharByteToTrafficLight" method="push_in_packed_byte_array"]
+[connection signal="on_byte_request_player_to_game_instance" from="LabTvTbioListenerPlayerToGameInstance" to="CanvasLayer/LabTvLvl0003DisplayByteAsText" method="push_in_bytes_to_parse"]
+[connection signal="on_turn_on_off_led_green" from="LabTvTbioListenerPlayerToGameInstance/LabTvLevel0003CharByteToTrafficLight" to="Prefab Iot 3d Traffic Light/Code/IotFacadeTrafficLightLeds" method="turn_on_off_green"]
+[connection signal="on_turn_on_off_led_red" from="LabTvTbioListenerPlayerToGameInstance/LabTvLevel0003CharByteToTrafficLight" to="Prefab Iot 3d Traffic Light/Code/IotFacadeTrafficLightLeds" method="turn_on_off_red"]
+[connection signal="on_turn_on_off_led_yellow" from="LabTvTbioListenerPlayerToGameInstance/LabTvLevel0003CharByteToTrafficLight" to="Prefab Iot 3d Traffic Light/Code/IotFacadeTrafficLightLeds" method="turn_on_off_yellow"]
+[connection signal="on_text_to_display_as_ascii" from="CanvasLayer/LabTvLvl0003DisplayByteAsText" to="CanvasLayer/Label ASCII" method="set_text"]
+[connection signal="on_text_to_display_as_utf8" from="CanvasLayer/LabTvLvl0003DisplayByteAsText" to="CanvasLayer/Label UTF8" method="set_text"]
+
+[editable path="Prefab Iot 3d Traffic Light"]
+[editable path="Lab TV Canvas Prefab2D Level Info"]
+[editable path="Lab TV Canvas Prefab2D Level Info/Lab TV Panel Prefab 2D Level Info"]

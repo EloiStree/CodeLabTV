@@ -1,9 +1,34 @@
 [gd_scene format=3 uid="uid://dnpj4n0k1af7v"]
 
+[ext_resource type="Script" uid="uid://c0donfqbislt2" path="res://_/script/unstored/player_to_game/labtv_tbio_listener_player_to_game_instance.gd" id="1_8o8kv"]
 [ext_resource type="PackedScene" uid="uid://1f6phpjj7pl0" path="res://_/scene/prefab/labtv_canvas_prefab_2d_level_info.tscn" id="1_ga1s5"]
-[ext_resource type="PackedScene" uid="uid://ccd25l5dy5exi" path="res://addons/2026_04_11_gdp_learn_with_sensors/feature/digit_display_8_segment/scene/element/digit_8_segment.tscn" id="2_fck6m"]
+[ext_resource type="Script" uid="uid://dp75gpjfcyvva" path="res://_/scene/levels/level_0002_byte/script/lab_tv_lvl0002_victory_condition.gd" id="2_2wcx5"]
+[ext_resource type="PackedScene" uid="uid://ccd25l5dy5exi" path="res://addons/2026_04_11_gdp_learn_with_sensors/feature/digit_display_8_segment/scene/prefab/digit_8_segment.tscn" id="2_fck6m"]
+[ext_resource type="Theme" uid="uid://bninle6lrfb2n" path="res://_/theme/theme_label_in_level.tres" id="3_dabms"]
+[ext_resource type="PackedScene" uid="uid://l5xcevyjnvuc" path="res://_/scene/prefab/labtv_node_prefab_load_next_level.tscn" id="3_scm2t"]
+[ext_resource type="PackedScene" uid="uid://bnrllvaa044x7" path="res://_/scene/levels/level_0001_bit/level_0001_what_is_a_bit.tscn" id="4_5i71d"]
+[ext_resource type="Script" uid="uid://oytqwk5ru2gy" path="res://_/scene/levels/level_0001_bit/script/labtv_lvl0001_display_byte_as_text.gd" id="4_6y022"]
+[ext_resource type="PackedScene" uid="uid://b6ih4qj0pi2ne" path="res://_/scene/levels/level_0003_utf8/level_0003_what_is_a_utf8_byte.tscn" id="5_2wcx5"]
+[ext_resource type="FontFile" uid="uid://xjljfqh8tl5o" path="res://_/font/impact/impact.ttf" id="9_0qhwd"]
+
+[sub_resource type="Theme" id="Theme_5i71d"]
+default_font = ExtResource("9_0qhwd")
+default_font_size = 100
 
 [node name="Level0002WhatIsABit" type="Node3D" unique_id=1296721127]
+
+[node name="LabTvTbioListenerPlayerToGameInstance" type="Node" parent="." unique_id=1833854216]
+script = ExtResource("1_8o8kv")
+metadata/_custom_type_script = "uid://c0donfqbislt2"
+
+[node name="LabTvLvl0002VictoryCondition" type="Node" parent="LabTvTbioListenerPlayerToGameInstance" unique_id=1209664032 node_paths=PackedStringArray("_level_loader")]
+script = ExtResource("2_2wcx5")
+_level_loader = NodePath("LabtvNodePrefabLoadNextLevel")
+metadata/_custom_type_script = "uid://dp75gpjfcyvva"
+
+[node name="LabtvNodePrefabLoadNextLevel" parent="LabTvTbioListenerPlayerToGameInstance/LabTvLvl0002VictoryCondition" unique_id=1261955443 instance=ExtResource("3_scm2t")]
+_previous_level_to_load = ExtResource("4_5i71d")
+_next_level_to_load = ExtResource("5_2wcx5")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=529328404]
 transform = Transform3D(1, 0, 0, 0, 0.7573383, 0.65302277, 0, -0.65302277, 0.7573383, 0, 0.77370024, 1.0003577)
@@ -18,5 +43,84 @@ text = "Level 0002: BYTE"
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1381892833]
 transform = Transform3D(1, 0, 0, 0, 0.92743707, 0.3739793, 0, -0.3739793, 0.92743707, 0, 0.587662, 1.4357315)
 
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=415306775]
+
+[node name="Label Question" type="Label" parent="CanvasLayer" unique_id=767772825]
+anchors_preset = -1
+anchor_left = 0.012718774
+anchor_top = 0.020833334
+anchor_right = 0.335
+anchor_bottom = 0.125
+offset_left = -0.2800306
+offset_right = 0.19995117
+size_flags_horizontal = 19
+size_flags_vertical = 22
+theme = ExtResource("3_dabms")
+text = "DISPLAY . -  0 1 2 3 4 5 6 7 8 9"
+metadata/_edit_use_anchors_ = true
+
+[node name="Label Index" type="Label" parent="CanvasLayer" unique_id=718468641]
+anchors_preset = -1
+anchor_left = 0.012718774
+anchor_top = 0.33055556
+anchor_right = 0.14125004
+anchor_bottom = 0.6388889
+offset_left = -0.2800306
+offset_right = 0.19995117
+size_flags_horizontal = 19
+size_flags_vertical = 22
+theme = SubResource("Theme_5i71d")
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Label Received" type="Label" parent="CanvasLayer" unique_id=1128670087]
+anchors_preset = -1
+anchor_left = 0.012718774
+anchor_top = 0.33055556
+anchor_right = 0.14125004
+anchor_bottom = 0.6388889
+offset_left = 21.719969
+offset_top = 204.0
+offset_right = 22.199951
+offset_bottom = 204.0
+size_flags_horizontal = 19
+size_flags_vertical = 22
+theme = SubResource("Theme_5i71d")
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Label Binary Display" type="Label" parent="CanvasLayer" unique_id=1704107320]
+anchors_preset = -1
+anchor_left = 0.71137506
+anchor_top = 0.011000001
+anchor_right = 0.9863125
+anchor_bottom = 0.10000004
+offset_left = -0.5600586
+offset_top = 0.07999945
+offset_right = -0.4800415
+offset_bottom = -3.0517578e-05
+theme = ExtResource("3_dabms")
+text = "b00000000"
+horizontal_alignment = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="LabTvLvl0002DisplayByteAsText" type="Node" parent="CanvasLayer/Label Binary Display" unique_id=610560085 node_paths=PackedStringArray("_label_to_display_text_as_binary")]
+script = ExtResource("4_6y022")
+_label_to_display_text_as_binary = NodePath("..")
+metadata/_custom_type_script = "uid://oytqwk5ru2gy"
+
+[connection signal="on_byte_request_player_to_game_instance" from="LabTvTbioListenerPlayerToGameInstance" to="Digit8Segment/Code/SensorSetDigit8SegmentOnOff" method="set_segment_from_a_packed_byte_array"]
+[connection signal="on_byte_request_player_to_game_instance" from="LabTvTbioListenerPlayerToGameInstance" to="CanvasLayer/Label Binary Display/LabTvLvl0002DisplayByteAsText" method="push_in_bytes_to_parse"]
+[connection signal="on_byte_request_player_to_game_instance" from="LabTvTbioListenerPlayerToGameInstance" to="LabTvTbioListenerPlayerToGameInstance/LabTvLvl0002VictoryCondition" method="push_received_byte"]
+[connection signal="on_byte_as_binary_received" from="LabTvTbioListenerPlayerToGameInstance/LabTvLvl0002VictoryCondition" to="CanvasLayer/Label Received" method="set_text"]
+[connection signal="on_success_index_changed_as_string" from="LabTvTbioListenerPlayerToGameInstance/LabTvLvl0002VictoryCondition" to="CanvasLayer/Label Index" method="set_text"]
+
+[editable path="LabTvTbioListenerPlayerToGameInstance/LabTvLvl0002VictoryCondition/LabtvNodePrefabLoadNextLevel"]
+[editable path="Digit8Segment"]
+[editable path="Digit8Segment/Mesh/digit8"]
 [editable path="Lab TV Canvas Prefab2D Level Info"]
 [editable path="Lab TV Canvas Prefab2D Level Info/Lab TV Panel Prefab 2D Level Info"]
