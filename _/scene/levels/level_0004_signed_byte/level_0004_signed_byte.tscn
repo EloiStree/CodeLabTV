@@ -1,24 +1,180 @@
 [gd_scene format=3 uid="uid://h7xl72xb4u5i"]
 
+[ext_resource type="Script" uid="uid://cqrmb8ivbbs30" path="res://_/scene/levels/level_0004_signed_byte/script/lab_tv_lvl0004_victory_condition.gd" id="1_lxmmy"]
+[ext_resource type="Script" uid="uid://c0donfqbislt2" path="res://_/script/unstored/player_to_game/labtv_tbio_listener_player_to_game_instance.gd" id="1_sp6a2"]
 [ext_resource type="PackedScene" uid="uid://queo2xoc3qjh" path="res://addons/2026_04_11_gdp_learn_with_sensors/feature/servo_motor/servo_motor_clamp/item/sg90/scene/item_sg_90.tscn" id="1_w72ff"]
+[ext_resource type="Script" uid="uid://btq0mekd8c5tq" path="res://_/script/unstored/load_next_level/labtv_load_next_following_level.gd" id="2_1hf6v"]
+[ext_resource type="Script" uid="uid://c0ckamirvxh5o" path="res://_/scene/levels/level_0004_signed_byte/lab_tv_lvl0004_packed_byte_array_splitter.gd" id="2_imvxf"]
+[ext_resource type="Material" uid="uid://bkxowagcndnw7" path="res://_/scene/levels/level_0004_signed_byte/material_lvl0004_black_wood.tres" id="3_y2rur"]
+[ext_resource type="Material" uid="uid://crq4cpaxu6pwl" path="res://_/scene/levels/level_0004_signed_byte/material_lvl0004_red_dot.tres" id="5_ka3lg"]
+[ext_resource type="PackedScene" uid="uid://1f6phpjj7pl0" path="res://_/scene/prefab/labtv_canvas_prefab_2d_level_info.tscn" id="8_1hf6v"]
+[ext_resource type="Theme" uid="uid://bninle6lrfb2n" path="res://_/theme/theme_label_in_level.tres" id="9_pqpmr"]
+[ext_resource type="Script" uid="uid://b5dx5qei1v3pu" path="res://_/scene/levels/level_0004_signed_byte/script/lab_tv_lvl0004_display_three_short_value.gd" id="10_sfacj"]
 
-[sub_resource type="BoxMesh" id="BoxMesh_w72ff"]
-size = Vector3(1, 0.2411499, 0.80859375)
+[sub_resource type="BoxMesh" id="BoxMesh_sp6a2"]
+size = Vector3(0.01761055, 0.019342422, 0.039854527)
+
+[sub_resource type="SphereMesh" id="SphereMesh_y2rur"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_ka3lg"]
+size = Vector3(0.0138549805, 0.006011963, 0.15063477)
+
+[sub_resource type="BoxMesh" id="BoxMesh_y2rur"]
+size = Vector3(0.035949707, 0.033973694, 0.03656006)
+
+[sub_resource type="BoxMesh" id="BoxMesh_imvxf"]
+size = Vector3(0.016143799, 0.0020523071, 0.10833669)
+
+[sub_resource type="Environment" id="Environment_lxmmy"]
+background_mode = 1
 
 [node name="Level0004SignedByte" type="Node3D" unique_id=98866664]
 
-[node name="ItemSg90" parent="." unique_id=368480442 instance=ExtResource("1_w72ff")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.045314584, 0, 0)
+[node name="LabTvLvl0004VictoryCondition" type="Node" parent="." unique_id=767745349 node_paths=PackedStringArray("_level_loader", "_point_a_center", "_point_a_radius", "_point_b_center", "_point_b_radius")]
+script = ExtResource("1_lxmmy")
+_level_loader = NodePath("LabTvLoadPreviousNextFollowingLevel")
+_point_a_center = NodePath("../RedDotMission/Node3D Center")
+_point_a_radius = NodePath("../RedDotMission/Node3DTip")
+_point_b_center = NodePath("../ItemSg90/RotationCenter/RotationTip/ItemSg91/RotationCenter/RotationBase/ItemSg91/RotationCenter/RotationTip/CustomTip/RedDotTip/Node3D Center")
+_point_b_radius = NodePath("../ItemSg90/RotationCenter/RotationTip/ItemSg91/RotationCenter/RotationBase/ItemSg91/RotationCenter/RotationTip/CustomTip/RedDotTip/Node3DTip")
 
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="ItemSg90/glb_sg_90" parent_id_path=PackedInt32Array(368480442, 415467261) index="1" unique_id=1652168239]
-transform = Transform3D(0.035, 0, 0, 0, 0.035, 0, 0, 0, 0.035, 0.008130718, 0.00091110263, 0.0033496097)
-mesh = SubResource("BoxMesh_w72ff")
+[node name="LabTvLoadPreviousNextFollowingLevel" type="Node" parent="LabTvLvl0004VictoryCondition" unique_id=101557360]
+script = ExtResource("2_1hf6v")
+_previous_level_to_load = "uid://b6ih4qj0pi2ne"
+_next_level_to_load = "uid://berhdqwttxgar"
+metadata/_custom_type_script = "uid://btq0mekd8c5tq"
+
+[node name="LabTvTbioListenerPlayerToGameInstance" type="Node" parent="." unique_id=220507107]
+script = ExtResource("1_sp6a2")
+metadata/_custom_type_script = "uid://c0donfqbislt2"
+
+[node name="LabTvLvl0004PackedByteArraySplitter" type="Node" parent="LabTvTbioListenerPlayerToGameInstance" unique_id=1414678205]
+script = ExtResource("2_imvxf")
+metadata/_custom_type_script = "uid://c0ckamirvxh5o"
+
+[node name="PlasticHolder2" type="MeshInstance3D" parent="." unique_id=2058644896]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0041555315, -0.022768375, 0.0060969666)
+material_override = ExtResource("3_y2rur")
+mesh = SubResource("BoxMesh_sp6a2")
+
+[node name="ItemSg90" parent="." unique_id=368480442 instance=ExtResource("1_w72ff")]
+
+[node name="IotServoMotorLocalClampAngle" parent="ItemSg90/Node" parent_id_path=PackedInt32Array(368480442, 1090794186) index="0" unique_id=1000562549]
+_inverse_body_rotation = true
+
+[node name="ItemSg91" parent="ItemSg90/RotationCenter/RotationTip" parent_id_path=PackedInt32Array(368480442, 347967162) index="2" unique_id=584722720 instance=ExtResource("1_w72ff")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, -0.09302461)
+
+[node name="IotServoMotorLocalClampAngle" parent="ItemSg90/RotationCenter/RotationTip/ItemSg91/Node" parent_id_path=PackedInt32Array(584722720, 1090794186) index="0" unique_id=1000562549]
+_use_tip_pivot_node = false
+_inverse_body_rotation = true
+
+[node name="ItemSg91" parent="ItemSg90/RotationCenter/RotationTip/ItemSg91/RotationCenter/RotationBase" parent_id_path=PackedInt32Array(584722720, 530939770) index="1" unique_id=903407460 instance=ExtResource("1_w72ff")]
+transform = Transform3D(1, -1.1920929e-07, 0, 0, -4.371139e-08, -1, 1.1920928e-07, 1, -4.371139e-08, -0.015441907, -0.024288177, 0.037575364)
+
+[node name="RedDotTip" type="MeshInstance3D" parent="ItemSg90/RotationCenter/RotationTip/ItemSg91/RotationCenter/RotationBase/ItemSg91/RotationCenter/RotationTip/CustomTip" parent_id_path=PackedInt32Array(903407460, 1028471609) index="1" unique_id=992374909]
+transform = Transform3D(-0.03, -1.5632411e-16, -6.198962e-09, 6.1989613e-09, -1.3113416e-09, -0.03, -2.709652e-16, -0.03, 1.3113416e-09, 1.2183562e-05, 0.0057178885, -0.14461558)
+material_override = ExtResource("5_ka3lg")
+mesh = SubResource("SphereMesh_y2rur")
+
+[node name="Node3D Center" type="Node3D" parent="ItemSg90/RotationCenter/RotationTip/ItemSg91/RotationCenter/RotationBase/ItemSg91/RotationCenter/RotationTip/CustomTip/RedDotTip" unique_id=1991799293]
+
+[node name="Node3DTip" type="Node3D" parent="ItemSg90/RotationCenter/RotationTip/ItemSg91/RotationCenter/RotationBase/ItemSg91/RotationCenter/RotationTip/CustomTip/RedDotTip" unique_id=1545659055]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4633586, 0, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ItemSg90/RotationCenter/RotationTip/ItemSg91/RotationCenter/RotationBase/ItemSg91/RotationCenter/RotationTip/CustomTip" parent_id_path=PackedInt32Array(903407460, 1028471609) index="2" unique_id=2078989971]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00021362118, 0.0053863823, -0.06958008)
+material_override = ExtResource("3_y2rur")
+mesh = SubResource("BoxMesh_ka3lg")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ItemSg90/RotationCenter/RotationTip/ItemSg91/RotationCenter/RotationBase" parent_id_path=PackedInt32Array(584722720, 530939770) index="2" unique_id=475341925]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.009874821, -0.030539632, 0.005126953)
+material_override = ExtResource("3_y2rur")
+mesh = SubResource("BoxMesh_y2rur")
+
+[node name="PlasticHolder" type="MeshInstance3D" parent="ItemSg90/RotationCenter/RotationTip" parent_id_path=PackedInt32Array(368480442, 347967162) index="3" unique_id=459536217]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.568564e-05, 0.0033378564, -0.04636374)
+material_override = ExtResource("3_y2rur")
+mesh = SubResource("BoxMesh_imvxf")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=393199077]
-transform = Transform3D(1, 0, 0, 0, 0.7533468, 0.6576235, 0, -0.6576235, 0.7533468, 0, 0.07631102, 0.0997694)
+transform = Transform3D(0.8579949, -0.3377937, 0.38696283, 0, 0.7533468, 0.6576234, -0.5136583, -0.56423753, 0.6463677, 0.10098463, 0.17312828, 0.05313854)
+environment = SubResource("Environment_lxmmy")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1660881500]
 transform = Transform3D(1, 0, 0, 0, 0.9467874, 0.32185966, 0, -0.32185966, 0.9467874, 0, 0.11417498, 0.08646799)
 
+[node name="RedDotMission" type="MeshInstance3D" parent="." unique_id=2023988484]
+transform = Transform3D(0.03, 0, 0, 0, 0.03, 0, 0, 0, 0.03, 0.10498047, 0.052978516, -0.11181641)
+material_override = ExtResource("5_ka3lg")
+mesh = SubResource("SphereMesh_y2rur")
+
+[node name="Node3D Center" type="Node3D" parent="RedDotMission" unique_id=102448337]
+
+[node name="Node3DTip" type="Node3D" parent="RedDotMission" unique_id=207884584]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.46590173, 0, 0)
+
+[node name="Lab TV Canvas Prefab2D Level Info" parent="." unique_id=364436903 instance=ExtResource("8_1hf6v")]
+
+[node name="Level Title" parent="Lab TV Canvas Prefab2D Level Info/Lab TV Panel Prefab 2D Level Info" parent_id_path=PackedInt32Array(364436903, 255033233) index="0" unique_id=1332115022]
+text = "Level 0004: Signed Byte"
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1009125137]
+
+[node name="Label Hint" type="Label" parent="CanvasLayer" unique_id=1166298899]
+anchors_preset = -1
+anchor_right = 0.34584373
+anchor_bottom = 0.10283334
+offset_right = 0.3199997
+offset_bottom = -0.040000916
+theme = ExtResource("9_pqpmr")
+text = "TOUCH IT"
+metadata/_edit_use_anchors_ = true
+
+[node name="Label Received Title" type="Label" parent="CanvasLayer" unique_id=1861266173]
+anchors_preset = -1
+anchor_left = 0.84375
+anchor_right = 0.9927188
+anchor_bottom = 0.086166665
+offset_right = 0.3199997
+offset_bottom = -0.040000916
+theme = ExtResource("9_pqpmr")
+text = "RECEIVED"
+horizontal_alignment = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="Label Received Byte" type="Label" parent="CanvasLayer" unique_id=950986425]
+anchors_preset = -1
+anchor_left = 0.74921876
+anchor_top = 0.094444446
+anchor_right = 0.9927187
+anchor_bottom = 0.33200002
+offset_right = 0.3199997
+offset_bottom = -0.040000916
+theme = ExtResource("9_pqpmr")
+text = "0  00000000
+0  00000000
+0  00000000"
+horizontal_alignment = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="LabTvLvl0004DisplayThreeShortValue" type="Node" parent="CanvasLayer/Label Received Byte" unique_id=2080752822]
+script = ExtResource("10_sfacj")
+metadata/_custom_type_script = "uid://b5dx5qei1v3pu"
+
+[connection signal="on_byte_request_player_to_game_instance" from="LabTvTbioListenerPlayerToGameInstance" to="LabTvTbioListenerPlayerToGameInstance/LabTvLvl0004PackedByteArraySplitter" method="push_in_packed_byte_array"]
+[connection signal="on_byte_request_player_to_game_instance" from="LabTvTbioListenerPlayerToGameInstance" to="ItemSg90/Node/IotServoMotorLocalClampAngle" method="set_with_packed_byte_array_as_signed_byte_127"]
+[connection signal="on_byte_request_player_to_game_instance" from="LabTvTbioListenerPlayerToGameInstance" to="CanvasLayer/Label Received Byte/LabTvLvl0004DisplayThreeShortValue" method="push_in_packed_byte_array"]
+[connection signal="on_received_byte_0" from="LabTvTbioListenerPlayerToGameInstance/LabTvLvl0004PackedByteArraySplitter" to="ItemSg90/Node/IotServoMotorLocalClampAngle" method="set_with_signed_value_from_a_byte_255"]
+[connection signal="on_received_byte_1" from="LabTvTbioListenerPlayerToGameInstance/LabTvLvl0004PackedByteArraySplitter" to="ItemSg90/RotationCenter/RotationTip/ItemSg91/Node/IotServoMotorLocalClampAngle" method="set_with_signed_value_from_a_byte_255"]
+[connection signal="on_received_byte_2" from="LabTvTbioListenerPlayerToGameInstance/LabTvLvl0004PackedByteArraySplitter" to="ItemSg90/RotationCenter/RotationTip/ItemSg91/RotationCenter/RotationBase/ItemSg91/Node/IotServoMotorLocalClampAngle" method="set_with_signed_value_from_a_byte_255"]
+[connection signal="on_value_changed" from="CanvasLayer/Label Received Byte/LabTvLvl0004DisplayThreeShortValue" to="CanvasLayer/Label Received Byte" method="set_text"]
+
 [editable path="ItemSg90"]
-[editable path="ItemSg90/glb_sg_90"]
+[editable path="ItemSg90/RotationCenter/RotationBase/glb_sg_90"]
+[editable path="ItemSg90/RotationCenter/RotationTip/ItemSg91"]
+[editable path="ItemSg90/RotationCenter/RotationTip/ItemSg91/RotationCenter/RotationBase/glb_sg_90"]
+[editable path="ItemSg90/RotationCenter/RotationTip/ItemSg91/RotationCenter/RotationBase/ItemSg91"]
+[editable path="ItemSg90/RotationCenter/RotationTip/ItemSg91/RotationCenter/RotationBase/ItemSg91/RotationCenter/RotationBase/glb_sg_90"]
+[editable path="Lab TV Canvas Prefab2D Level Info"]
+[editable path="Lab TV Canvas Prefab2D Level Info/Lab TV Panel Prefab 2D Level Info"]

@@ -10,8 +10,8 @@ signal on_previous_level_start_timer(seconds:float)
 signal on_previous_level_end_timer()
 
 
-@export var _previous_level_to_load:PackedScene
-@export var _next_level_to_load:PackedScene
+@export_file("*.tscn") var _previous_level_to_load:String
+@export_file("*.tscn") var _next_level_to_load:String
 @export var _default_delay_to_load_next_level:float = 2.0
 @export var _default_delay_to_load_previous_level:float = 2.0
 
@@ -21,7 +21,7 @@ func load_previous_level_without_timer():
 	_load_level_is_already_called=true
 	if _previous_level_to_load:
 		on_previous_level_called_before_loading.emit()
-		get_tree().change_scene_to_packed(_previous_level_to_load)
+		get_tree().change_scene_to_file(_previous_level_to_load)
 	else:
 		push_error("Previous level to load is not set.")
 
@@ -44,7 +44,7 @@ func load_next_level_without_timer():
 	_load_level_is_already_called=true
 	if _next_level_to_load:
 		on_next_level_called_before_loading.emit()
-		get_tree().change_scene_to_packed(_next_level_to_load)
+		get_tree().change_scene_to_file(_next_level_to_load)
 	else:
 		push_error("Next level to load is not set.")
 

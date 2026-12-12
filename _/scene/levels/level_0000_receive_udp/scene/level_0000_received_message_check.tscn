@@ -6,7 +6,6 @@
 [ext_resource type="Script" uid="uid://bq4lthoas8u3k" path="res://_/scene/levels/level_0000_receive_udp/script/labtv_lvl0000_display_bytes_as_text.gd" id="4_0auag"]
 [ext_resource type="Script" uid="uid://b3fgay80cukig" path="res://addons/2026_07_20_gdp_get_ipv4_info/script/net_fetch_get_local_ipv4.gd" id="4_0lxio"]
 [ext_resource type="PackedScene" uid="uid://l5xcevyjnvuc" path="res://_/scene/prefab/labtv_node_prefab_load_next_level.tscn" id="6_cmoys"]
-[ext_resource type="PackedScene" uid="uid://bnrllvaa044x7" path="res://_/scene/levels/level_0001_bit/level_0001_what_is_a_bit.tscn" id="7_55vp4"]
 [ext_resource type="Script" uid="uid://cbp1urxrid0by" path="res://_/scene/levels/level_0000_receive_udp/script/labtv_lvl0000_victory_condition.gd" id="8_55vp4"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_jmb2w"]
@@ -75,7 +74,7 @@ text = "-"
 label_settings = SubResource("LabelSettings_jmb2w")
 
 [node name="LabtvNodePrefabLoadNextLevel" parent="." unique_id=1261955443 instance=ExtResource("6_cmoys")]
-_next_level_to_load = ExtResource("7_55vp4")
+_next_level_to_load = "uid://bnrllvaa044x7"
 
 [node name="LabTvLvl0000VictoryCondition" type="Node" parent="LabtvNodePrefabLoadNextLevel" unique_id=531399214 node_paths=PackedStringArray("_level_loader")]
 script = ExtResource("8_55vp4")

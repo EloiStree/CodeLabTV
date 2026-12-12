@@ -2,8 +2,6 @@
 
 [ext_resource type="Script" uid="uid://boq4wnub6pr4p" path="res://_/scene/levels/level_0001_bit/script/labtv_lvl0001_victory_condition.gd" id="1_3lepr"]
 [ext_resource type="Script" uid="uid://btq0mekd8c5tq" path="res://_/script/unstored/load_next_level/labtv_load_next_following_level.gd" id="2_t8rr6"]
-[ext_resource type="PackedScene" uid="uid://cty7dvxlw3vay" path="res://_/scene/levels/level_0000_receive_udp/scene/level_0000_received_message_check.tscn" id="3_3wilc"]
-[ext_resource type="PackedScene" uid="uid://dnpj4n0k1af7v" path="res://_/scene/levels/level_0002_byte/level_0002_what_is_a_byte.tscn" id="3_j7os5"]
 [ext_resource type="PackedScene" uid="uid://b1yctfomjpw0b" path="res://addons/2026_04_11_gdp_learn_with_sensors/feature/led_color/3d/led_on_off_color/prefab_led_on_off_rgb.tscn" id="4_3wilc"]
 [ext_resource type="Script" uid="uid://bnt44cfxsxyw1" path="res://_/scene/levels/level_0001_bit/script/labtv_lvl0001_byte_to_true_or_false.gd" id="4_gyjpu"]
 [ext_resource type="PackedScene" uid="uid://1f6phpjj7pl0" path="res://_/scene/prefab/labtv_canvas_prefab_2d_level_info.tscn" id="5_7gy7i"]
@@ -36,8 +34,8 @@ metadata/_custom_type_script = "uid://boq4wnub6pr4p"
 
 [node name="LabTvLoadPreviousNextFollowingLevel" type="Node" parent="LabTvLvl0001VictoryCondition" unique_id=1272861811]
 script = ExtResource("2_t8rr6")
-_previous_level_to_load = ExtResource("3_3wilc")
-_next_level_to_load = ExtResource("3_j7os5")
+_previous_level_to_load = "res://_/scene/levels/level_0000_receive_udp/scene/level_0000_received_message_check.tscn"
+_next_level_to_load = "res://_/scene/levels/level_0002_byte/level_0002_what_is_a_byte.tscn"
 metadata/_custom_type_script = "uid://btq0mekd8c5tq"
 
 [node name="LabTvTbioListenerPlayerToGameInstance" type="Node" parent="." unique_id=313358022]

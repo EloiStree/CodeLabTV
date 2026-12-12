@@ -6,9 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://ccd25l5dy5exi" path="res://addons/2026_04_11_gdp_learn_with_sensors/feature/digit_display_8_segment/scene/prefab/digit_8_segment.tscn" id="2_fck6m"]
 [ext_resource type="Theme" uid="uid://bninle6lrfb2n" path="res://_/theme/theme_label_in_level.tres" id="3_dabms"]
 [ext_resource type="PackedScene" uid="uid://l5xcevyjnvuc" path="res://_/scene/prefab/labtv_node_prefab_load_next_level.tscn" id="3_scm2t"]
-[ext_resource type="PackedScene" uid="uid://bnrllvaa044x7" path="res://_/scene/levels/level_0001_bit/level_0001_what_is_a_bit.tscn" id="4_5i71d"]
 [ext_resource type="Script" uid="uid://oytqwk5ru2gy" path="res://_/scene/levels/level_0001_bit/script/labtv_lvl0001_display_byte_as_text.gd" id="4_6y022"]
-[ext_resource type="PackedScene" uid="uid://b6ih4qj0pi2ne" path="res://_/scene/levels/level_0003_utf8/level_0003_what_is_a_utf8_byte.tscn" id="5_2wcx5"]
 [ext_resource type="FontFile" uid="uid://xjljfqh8tl5o" path="res://_/font/impact/impact.ttf" id="9_0qhwd"]
 
 [sub_resource type="Theme" id="Theme_5i71d"]
@@ -27,8 +25,8 @@ _level_loader = NodePath("LabtvNodePrefabLoadNextLevel")
 metadata/_custom_type_script = "uid://dp75gpjfcyvva"
 
 [node name="LabtvNodePrefabLoadNextLevel" parent="LabTvTbioListenerPlayerToGameInstance/LabTvLvl0002VictoryCondition" unique_id=1261955443 instance=ExtResource("3_scm2t")]
-_previous_level_to_load = ExtResource("4_5i71d")
-_next_level_to_load = ExtResource("5_2wcx5")
+_previous_level_to_load = "res://_/scene/levels/level_0001_bit/level_0001_what_is_a_bit.tscn"
+_next_level_to_load = "uid://b6ih4qj0pi2ne"
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=529328404]
 transform = Transform3D(1, 0, 0, 0, 0.7573383, 0.65302277, 0, -0.65302277, 0.7573383, 0, 0.77370024, 1.0003577)
@@ -113,9 +111,9 @@ script = ExtResource("4_6y022")
 _label_to_display_text_as_binary = NodePath("..")
 metadata/_custom_type_script = "uid://oytqwk5ru2gy"
 
+[connection signal="on_byte_request_player_to_game_instance" from="LabTvTbioListenerPlayerToGameInstance" to="LabTvTbioListenerPlayerToGameInstance/LabTvLvl0002VictoryCondition" method="push_received_byte"]
 [connection signal="on_byte_request_player_to_game_instance" from="LabTvTbioListenerPlayerToGameInstance" to="Digit8Segment/Code/SensorSetDigit8SegmentOnOff" method="set_segment_from_a_packed_byte_array"]
 [connection signal="on_byte_request_player_to_game_instance" from="LabTvTbioListenerPlayerToGameInstance" to="CanvasLayer/Label Binary Display/LabTvLvl0002DisplayByteAsText" method="push_in_bytes_to_parse"]
-[connection signal="on_byte_request_player_to_game_instance" from="LabTvTbioListenerPlayerToGameInstance" to="LabTvTbioListenerPlayerToGameInstance/LabTvLvl0002VictoryCondition" method="push_received_byte"]
 [connection signal="on_byte_as_binary_received" from="LabTvTbioListenerPlayerToGameInstance/LabTvLvl0002VictoryCondition" to="CanvasLayer/Label Received" method="set_text"]
 [connection signal="on_success_index_changed_as_string" from="LabTvTbioListenerPlayerToGameInstance/LabTvLvl0002VictoryCondition" to="CanvasLayer/Label Index" method="set_text"]
 

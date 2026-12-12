@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://berhdqwttxgar"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_jlbr3"]
+size = Vector3(1, 1, 0.7901001)
+
+[sub_resource type="BoxMesh" id="BoxMesh_5pe5t"]
+size = Vector3(0.43206787, 1, 0.31347656)
+
+[sub_resource type="BoxMesh" id="BoxMesh_d8o7q"]
+size = Vector3(1, 1, 0.68896484)
+
+[node name="Level0005ShortNumber" type="Node3D" unique_id=1068646896]
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1797242914]
+transform = Transform3D(0.6682461, -0.30099845, 0.68032867, 0, 0.9144936, 0.4046003, -0.7439403, -0.27037257, 0.6111068, 0.03540039, 0.036991835, 0.023859061)
+near = 0.001
+
+[node name="JoystickCube" type="MeshInstance3D" parent="." unique_id=277991103]
+transform = Transform3D(0.025, 0, 0, 0, 0.025, 0, 0, 0, 0.025, 0, 0.013523065, -0.002518463)
+mesh = SubResource("BoxMesh_jlbr3")
+
+[node name="JoystickToMove" type="MeshInstance3D" parent="." unique_id=343531150]
+transform = Transform3D(0.025, 0, 0, 0, 0.025, 0, 0, 0, 0.025, 0.0014076233, 0.03171154, -0.0025268553)
+mesh = SubResource("BoxMesh_5pe5t")
+
+[node name="PotentiometerLeft" type="MeshInstance3D" parent="." unique_id=925045786]
+transform = Transform3D(0.02, 0, 0, 0, 0.02, 0, 0, 0, -0.0027708625, 0, 0.013523065, 0.008544922)
+mesh = SubResource("BoxMesh_d8o7q")
+
+[node name="PotentiometerRight" type="MeshInstance3D" parent="." unique_id=972931461]
+transform = Transform3D(-8.7422775e-10, 0, -0.0027708625, 0, 0.02, 0, -0.019999998, 0, 1.2111824e-10, 0.0138549805, 0.013645135, -0.0018310547)
+mesh = SubResource("BoxMesh_d8o7q")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=200376915]
+transform = Transform3D(0.81596303, -0.34731898, 0.46214053, 0, 0.7994072, 0.6007897, -0.5781041, -0.4902222, 0.6522867, 0.66638184, 0.6016846, 0.80023193)

@@ -19,7 +19,7 @@ boot_splash/bg_color=Color(0.08235294, 0.08235294, 0.08235294, 0)
 boot_splash/stretch_mode=3
 boot_splash/image="uid://blmqkts08jlen"
 config/icon="uid://phsmenluqmgt"
-boot_splash/minimum_display_time=4000
+boot_splash/minimum_display_time=1000
 
 [autoload]
 
@@ -35,6 +35,14 @@ window/size/initial_position_type=3
 window/size/initial_screen=2
 window/stretch/mode="canvas_items"
 window/stretch/aspect="keep_width"
+
+[file_customization]
+
+folder_colors={
+"res://_/scene/levels/": "red",
+"res://_/scene/levels/level_0004_signed_byte/": "purple",
+"res://addons/2026_04_11_gdp_learn_with_sensors/": "green"
+}
 
 [physics]
 

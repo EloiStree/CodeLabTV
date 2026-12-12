@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://vntgpnfdpti6"]
+
+[ext_resource type="Texture2D" uid="uid://o8pvul61y0vf" path="res://_/license/pizza_license_youtube_16x9.png" id="1_idipy"]
+[ext_resource type="Script" uid="uid://cdvead7asinxu" path="res://_/script/unstored/labtv_load_next_scene_with_timer.gd" id="2_st51j"]
+
+[node name="SceneLoadingLicense" type="Control" unique_id=218584319]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=859952546]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_idipy")
+expand_mode = 4
+stretch_mode = 5
+
+[node name="Load Next Level" type="Node" parent="." unique_id=1259035991]
+script = ExtResource("2_st51j")
+_scene_to_load = "uid://cty7dvxlw3vay"
