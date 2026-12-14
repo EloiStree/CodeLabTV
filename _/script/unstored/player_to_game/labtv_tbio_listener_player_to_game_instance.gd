@@ -7,6 +7,7 @@ extends Node
 signal on_byte_request_player_to_game_instance(byte_array : PackedByteArray)
 signal on_text_request_player_to_game_instance(text : String)
 
+
 @export var _instance_found_in_scene:LabTvTbioOutsidePlayerToGameInstance
 
 func _ready() -> void:

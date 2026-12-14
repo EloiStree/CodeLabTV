@@ -1,0 +1,151 @@
+[gd_scene format=3 uid="uid://dqraimupggeec"]
+
+[ext_resource type="PackedScene" uid="uid://1f6phpjj7pl0" path="res://_/scene/prefab/labtv_canvas_prefab_2d_level_info.tscn" id="1_0e5ry"]
+[ext_resource type="Script" uid="uid://c0donfqbislt2" path="res://_/script/unstored/player_to_game/labtv_tbio_listener_player_to_game_instance.gd" id="1_age4k"]
+[ext_resource type="Script" uid="uid://nnpjoakch51h" path="res://_/scene/levels/level_0006_integer/lab_tv_lvl0006_display_integer_as_binary.gd" id="2_ebp2c"]
+[ext_resource type="Script" uid="uid://baplg7xj20v0l" path="res://_/scene/levels/level_0006_integer/lab_tv_lvl0006_pack_le_int_to_date_digit.gd" id="3_ydulq"]
+[ext_resource type="Theme" uid="uid://bninle6lrfb2n" path="res://_/theme/theme_label_in_level.tres" id="4_nf8vg"]
+[ext_resource type="PackedScene" uid="uid://ccd25l5dy5exi" path="res://addons/2026_04_11_gdp_learn_with_sensors/feature/digit_display_8_segment/scene/prefab/prefab_iot_bean_digit_8_segment.tscn" id="5_lfccj"]
+[ext_resource type="Script" uid="uid://ffcngk6kxk7b" path="res://addons/2026_04_11_gdp_learn_with_sensors/feature/digit_display_8_segment/script/iot_facade_3d_group_of_digit_8_segement.gd" id="5_p2ea4"]
+
+[node name="Level0006Integer" type="Node3D" unique_id=559206746]
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=408743401]
+transform = Transform3D(1, 0, 0, 0, 0.4979222, 0.8672217, 0, -0.8672217, 0.4979222, 4.139639, 4.787472, 1.6050512)
+
+[node name="LabTvTbioListenerPlayerToGameInstance" type="Node" parent="." unique_id=1307537190]
+script = ExtResource("1_age4k")
+metadata/_custom_type_script = "uid://c0donfqbislt2"
+
+[node name="LabTvLvl0006DisplayIntegerAsBinary" type="Node" parent="LabTvTbioListenerPlayerToGameInstance" unique_id=916529714]
+script = ExtResource("2_ebp2c")
+metadata/_custom_type_script = "uid://nnpjoakch51h"
+
+[node name="LabTvLvl0006PackLeIntToDateDigit" type="Node" parent="LabTvTbioListenerPlayerToGameInstance" unique_id=509303375 node_paths=PackedStringArray("_digits_for_integer", "_digits_for_date")]
+script = ExtResource("3_ydulq")
+_digits_for_integer = NodePath("../../DigitOfInteger")
+_digits_for_date = NodePath("../../YearOfTheInteger")
+metadata/_custom_type_script = "uid://baplg7xj20v0l"
+
+[node name="Lab TV Canvas Prefab2D Level Info" parent="." unique_id=364436903 instance=ExtResource("1_0e5ry")]
+
+[node name="Level Title" parent="Lab TV Canvas Prefab2D Level Info/Lab TV Panel Prefab 2D Level Info" parent_id_path=PackedInt32Array(364436903, 255033233) index="0" unique_id=1332115022]
+text = "Level 0006: Little Endian Integer"
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=182658184]
+
+[node name="Label Hint" type="Label" parent="CanvasLayer" unique_id=141411595]
+anchors_preset = -1
+anchor_right = 0.74050003
+anchor_bottom = 0.8860556
+offset_right = 0.15997314
+offset_bottom = 0.039978027
+theme = ExtResource("4_nf8vg")
+text = "Hint: 2038 January 19 03:14:06 UTC "
+metadata/_edit_use_anchors_ = true
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=1858409806]
+anchors_preset = -1
+anchor_top = 0.083333336
+anchor_right = 0.9959688
+anchor_bottom = 0.88883334
+offset_right = 0.15997314
+offset_bottom = 0.039993286
+theme = ExtResource("4_nf8vg")
+text = "00000"
+metadata/_edit_use_anchors_ = true
+
+[node name="DigitOfInteger" type="Node3D" parent="." unique_id=939676558 node_paths=PackedStringArray("_digit8_left_right")]
+script = ExtResource("5_p2ea4")
+_digit8_left_right = [NodePath("Digit8Segment IntegerSign"), NodePath("Digit8Segment Integer1"), NodePath("Digit8Segment Integer2"), NodePath("Digit8Segment Integer3"), NodePath("Digit8Segment Integer4"), NodePath("Digit8Segment Integer5"), NodePath("Digit8Segment Integer6"), NodePath("Digit8Segment Integer7"), NodePath("Digit8Segment Integer8"), NodePath("Digit8Segment Integer9"), NodePath("Digit8Segment Integer10")]
+metadata/_custom_type_script = "uid://ffcngk6kxk7b"
+
+[node name="Digit8Segment IntegerSign" parent="DigitOfInteger" unique_id=1817956044 instance=ExtResource("5_lfccj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.019187927, 0, -0.10532856)
+
+[node name="Digit8Segment Integer1" parent="DigitOfInteger" unique_id=2135485051 instance=ExtResource("5_lfccj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.72311735, 0, -0.10532856)
+
+[node name="Digit8Segment Integer2" parent="DigitOfInteger" unique_id=269699531 instance=ExtResource("5_lfccj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3624786, 0, -0.10532856)
+
+[node name="Digit8Segment Integer3" parent="DigitOfInteger" unique_id=1798194735 instance=ExtResource("5_lfccj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9973011, 0, -0.10532856)
+
+[node name="Digit8Segment Integer4" parent="DigitOfInteger" unique_id=1792463846 instance=ExtResource("5_lfccj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6195524, 0, -0.10532856)
+
+[node name="Digit8Segment Integer5" parent="DigitOfInteger" unique_id=498944970 instance=ExtResource("5_lfccj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2551098, 0, -0.10532856)
+
+[node name="Digit8Segment Integer6" parent="DigitOfInteger" unique_id=1935813343 instance=ExtResource("5_lfccj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8670654, 0, -0.10532856)
+
+[node name="Digit8Segment Integer7" parent="DigitOfInteger" unique_id=471438256 instance=ExtResource("5_lfccj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5384727, 0, -0.10532856)
+
+[node name="Digit8Segment Integer8" parent="DigitOfInteger" unique_id=1677768815 instance=ExtResource("5_lfccj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.176862, 0, -0.10532856)
+
+[node name="Digit8Segment Integer9" parent="DigitOfInteger" unique_id=363112881 instance=ExtResource("5_lfccj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8364573, 0, -0.10532856)
+
+[node name="Digit8Segment Integer10" parent="DigitOfInteger" unique_id=1004910709 instance=ExtResource("5_lfccj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.4797897, 0, -0.10532856)
+
+[node name="YearOfTheInteger" type="Node3D" parent="." unique_id=998287995 node_paths=PackedStringArray("_digit8_left_right")]
+script = ExtResource("5_p2ea4")
+_digit8_left_right = [NodePath("Digit8Segment Year0"), NodePath("Digit8Segment Year1"), NodePath("Digit8Segment Year2"), NodePath("Digit8Segment Year3"), NodePath("Digit8Segment Month0"), NodePath("Digit8Segment Month1"), NodePath("Digit8Segment Day0"), NodePath("Digit8Segment Day1"), NodePath("Digit8Segment Hour0"), NodePath("Digit8Segment Hour1"), NodePath("Digit8Segment Minute0"), NodePath("Digit8Segment Minute1"), NodePath("Digit8Segment Second0"), NodePath("Digit8Segment Second1")]
+metadata/_custom_type_script = "uid://ffcngk6kxk7b"
+
+[node name="Digit8Segment Year0" parent="YearOfTheInteger" unique_id=1093780275 instance=ExtResource("5_lfccj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.019187927, 0, -1.2663541)
+
+[node name="Digit8Segment Year1" parent="YearOfTheInteger" unique_id=1038656572 instance=ExtResource("5_lfccj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.63300157, 0, -1.2663541)
+
+[node name="Digit8Segment Year2" parent="YearOfTheInteger" unique_id=711272662 instance=ExtResource("5_lfccj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2674251, 0, -1.2663541)
+
+[node name="Digit8Segment Year3" parent="YearOfTheInteger" unique_id=1014355246 instance=ExtResource("5_lfccj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9025588, 0, -1.2663541)
+
+[node name="Digit8Segment Month0" parent="YearOfTheInteger" unique_id=1345343156 instance=ExtResource("5_lfccj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.7458396, 0, -1.2663541)
+
+[node name="Digit8Segment Month1" parent="YearOfTheInteger" unique_id=1866816482 instance=ExtResource("5_lfccj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.366662, 0, -1.2663541)
+
+[node name="Digit8Segment Day0" parent="YearOfTheInteger" unique_id=1819502711 instance=ExtResource("5_lfccj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.138922, 0, -1.2663541)
+
+[node name="Digit8Segment Day1" parent="YearOfTheInteger" unique_id=1246176469 instance=ExtResource("5_lfccj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.769426, 0, -1.2663541)
+
+[node name="Digit8Segment Hour0" parent="YearOfTheInteger" unique_id=1166008319 instance=ExtResource("5_lfccj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.570189, 0, -1.2663541)
+
+[node name="Digit8Segment Hour1" parent="YearOfTheInteger" unique_id=1652165242 instance=ExtResource("5_lfccj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.1947527, 0, -1.2663541)
+
+[node name="Digit8Segment Minute0" parent="YearOfTheInteger" unique_id=2137298762 instance=ExtResource("5_lfccj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.099352, 0, -1.2663541)
+
+[node name="Digit8Segment Minute1" parent="YearOfTheInteger" unique_id=998497281 instance=ExtResource("5_lfccj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.711624, 0, -1.2663541)
+
+[node name="Digit8Segment Second0" parent="YearOfTheInteger" unique_id=239139629 instance=ExtResource("5_lfccj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.600399, 0, -1.2663541)
+
+[node name="Digit8Segment Second1" parent="YearOfTheInteger" unique_id=163828437 instance=ExtResource("5_lfccj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.271019, 0, -1.2663541)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1649767141]
+transform = Transform3D(0.9612583, -0.18202502, -0.20700105, 0.27564937, 0.63476706, 0.72186476, 0, -0.75095814, 0.66035014, 0, 0, 1.5984964)
+
+[connection signal="on_byte_request_player_to_game_instance" from="LabTvTbioListenerPlayerToGameInstance" to="LabTvTbioListenerPlayerToGameInstance/LabTvLvl0006DisplayIntegerAsBinary" method="push_in_packed_byte_array"]
+[connection signal="on_byte_request_player_to_game_instance" from="LabTvTbioListenerPlayerToGameInstance" to="LabTvTbioListenerPlayerToGameInstance/LabTvLvl0006PackLeIntToDateDigit" method="push_in_packed_byte_array"]
+[connection signal="on_formatted_text_updated" from="LabTvTbioListenerPlayerToGameInstance/LabTvLvl0006DisplayIntegerAsBinary" to="CanvasLayer/Label" method="set_text"]
+
+[editable path="Lab TV Canvas Prefab2D Level Info"]
+[editable path="Lab TV Canvas Prefab2D Level Info/Lab TV Panel Prefab 2D Level Info"]

@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://c0donfqbislt2" path="res://_/script/unstored/player_to_game/labtv_tbio_listener_player_to_game_instance.gd" id="1_8o8kv"]
 [ext_resource type="PackedScene" uid="uid://1f6phpjj7pl0" path="res://_/scene/prefab/labtv_canvas_prefab_2d_level_info.tscn" id="1_ga1s5"]
 [ext_resource type="Script" uid="uid://dp75gpjfcyvva" path="res://_/scene/levels/level_0002_byte/script/lab_tv_lvl0002_victory_condition.gd" id="2_2wcx5"]
-[ext_resource type="PackedScene" uid="uid://ccd25l5dy5exi" path="res://addons/2026_04_11_gdp_learn_with_sensors/feature/digit_display_8_segment/scene/prefab/digit_8_segment.tscn" id="2_fck6m"]
+[ext_resource type="PackedScene" uid="uid://ccd25l5dy5exi" path="res://addons/2026_04_11_gdp_learn_with_sensors/feature/digit_display_8_segment/scene/prefab/prefab_iot_bean_digit_8_segment.tscn" id="2_fck6m"]
 [ext_resource type="Theme" uid="uid://bninle6lrfb2n" path="res://_/theme/theme_label_in_level.tres" id="3_dabms"]
 [ext_resource type="PackedScene" uid="uid://l5xcevyjnvuc" path="res://_/scene/prefab/labtv_node_prefab_load_next_level.tscn" id="3_scm2t"]
 [ext_resource type="Script" uid="uid://oytqwk5ru2gy" path="res://_/scene/levels/level_0001_bit/script/labtv_lvl0001_display_byte_as_text.gd" id="4_6y022"]
