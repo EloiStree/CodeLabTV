@@ -43,7 +43,7 @@ folder_colors={
 "res://_/scene/levels/level_0004_signed_byte/": "red",
 "res://_/scene/levels/level_0005_short_number/": "purple",
 "res://addons/2026_04_11_gdp_learn_with_sensors/": "green",
-"res://addons/2026_04_11_gdp_learn_with_sensors/assets/3d/temp_3d/bullbit/": "red"
+"res://addons/2026_04_11_gdp_learn_with_sensors/assets/3d/temp_3d/car_servo_bullbit/": "red"
 }
 
 [physics]
