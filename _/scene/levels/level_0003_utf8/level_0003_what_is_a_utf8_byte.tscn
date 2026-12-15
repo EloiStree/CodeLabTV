@@ -9,7 +9,7 @@
 [ext_resource type="Script" uid="uid://b5yq6w2c2at06" path="res://_/scene/levels/level_0003_utf8/script/lab_tv_lvl0003_display_byte_as_text_ascii_utf8.gd" id="6_4c5mn"]
 [ext_resource type="FontFile" uid="uid://xjljfqh8tl5o" path="res://_/font/impact/impact.ttf" id="7_omphi"]
 [ext_resource type="Script" uid="uid://btq0mekd8c5tq" path="res://_/script/unstored/load_next_level/labtv_load_next_following_level.gd" id="7_qogwo"]
-[ext_resource type="ArrayMesh" uid="uid://dm7upwfp5i36n" path="res://addons/2026_04_11_gdp_learn_with_sensors/assets/3d/temp_3d/Pin4.obj" id="9_qogwo"]
+[ext_resource type="ArrayMesh" uid="uid://dm7upwfp5i36n" path="res://addons/2026_04_11_gdp_learn_with_sensors/assets/3d/temp_3d/pins/Pin4.obj" id="9_qogwo"]
 
 [sub_resource type="Environment" id="Environment_sm5qe"]
 background_mode = 1
