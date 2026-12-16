@@ -55,20 +55,38 @@ func _to_binary16(value: int) -> String:
 	return result
 
 
-func push_packed_byte_array(packed_array: PackedByteArray) -> void:
-	if packed_array.size() ==2:
-		var byte_x:int = packed_array[0]
-		var byte_y:int = packed_array[1]
-		var sbyte_x:int = byte_x - 128
-		var sbyte_y:int = byte_y - 128
-		var percent_x:float = (float(byte_x) / 255.0) * 2.0 - 1.0
-		var percent_y:float = (float(byte_y) / 255.0) * 2.0 - 1.0
-		var ushort_x:int = int((byte_x/255.0)*65535.0)
-		var ushort_y:int = int((byte_y/255.0)*65535.0)
-		var short_x:int = int((percent_x)*32767.0)
-		var short_y:int = int((percent_y)*32767.0)
+func _to_signed_percent(byte_value: int) -> float:
+	var signed_byte := byte_value - 128
+	if signed_byte < 0:
+		return float(signed_byte) / 128.0
+	if signed_byte > 0:
+		return float(signed_byte) / 127.0
+	return 0.0
 
-		var text  = String(_display_format).format({
+
+func _to_signed_short(byte_value: int) -> int:
+	var signed_byte := byte_value - 128
+	if signed_byte < 0:
+		return int((float(signed_byte) / 128.0) * 32768.0)
+	if signed_byte > 0:
+		return int((float(signed_byte) / 127.0) * 32767.0)
+	return 0
+
+
+func push_packed_byte_array(packed_array: PackedByteArray) -> void:
+	if packed_array.size() == 2:
+		var byte_x: int = packed_array[0]
+		var byte_y: int = packed_array[1]
+		var sbyte_x: int = byte_x - 128
+		var sbyte_y: int = byte_y - 128
+		var percent_x: float = _to_signed_percent(byte_x)
+		var percent_y: float = _to_signed_percent(byte_y)
+		var ushort_x: int = int((byte_x / 255.0) * 65535.0)
+		var ushort_y: int = int((byte_y / 255.0) * 65535.0)
+		var short_x: int = _to_signed_short(byte_x)
+		var short_y: int = _to_signed_short(byte_y)
+
+		var text = String(_display_format).format({
 			"byte_x": byte_x,
 			"byte_y": byte_y,
 			"sbyte_x": sbyte_x,

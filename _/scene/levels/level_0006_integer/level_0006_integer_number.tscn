@@ -3,7 +3,9 @@
 [ext_resource type="PackedScene" uid="uid://1f6phpjj7pl0" path="res://_/scene/prefab/labtv_canvas_prefab_2d_level_info.tscn" id="1_0e5ry"]
 [ext_resource type="Script" uid="uid://c0donfqbislt2" path="res://_/script/unstored/player_to_game/labtv_tbio_listener_player_to_game_instance.gd" id="1_age4k"]
 [ext_resource type="Script" uid="uid://nnpjoakch51h" path="res://_/scene/levels/level_0006_integer/lab_tv_lvl0006_display_integer_as_binary.gd" id="2_ebp2c"]
+[ext_resource type="Script" uid="uid://dkgan60ctfpra" path="res://_/scene/levels/level_0006_integer/lab_tv_lvl0006_victory_condition.gd" id="2_ja3m5"]
 [ext_resource type="Script" uid="uid://baplg7xj20v0l" path="res://_/scene/levels/level_0006_integer/lab_tv_lvl0006_pack_le_int_to_date_digit.gd" id="3_ydulq"]
+[ext_resource type="Script" uid="uid://btq0mekd8c5tq" path="res://_/script/unstored/load_next_level/labtv_load_next_following_level.gd" id="3_ytxhk"]
 [ext_resource type="Theme" uid="uid://bninle6lrfb2n" path="res://_/theme/theme_label_in_level.tres" id="4_nf8vg"]
 [ext_resource type="PackedScene" uid="uid://ccd25l5dy5exi" path="res://addons/2026_04_11_gdp_learn_with_sensors/feature/digit_display_8_segment/scene/prefab/prefab_iot_bean_digit_8_segment.tscn" id="5_lfccj"]
 [ext_resource type="Script" uid="uid://ffcngk6kxk7b" path="res://addons/2026_04_11_gdp_learn_with_sensors/feature/digit_display_8_segment/script/iot_facade_3d_group_of_digit_8_segement.gd" id="5_p2ea4"]
@@ -16,6 +18,17 @@ transform = Transform3D(1, 0, 0, 0, 0.4979222, 0.8672217, 0, -0.8672217, 0.49792
 [node name="LabTvTbioListenerPlayerToGameInstance" type="Node" parent="." unique_id=1307537190]
 script = ExtResource("1_age4k")
 metadata/_custom_type_script = "uid://c0donfqbislt2"
+
+[node name="LabTvLvl0006VictoryCondition" type="Node" parent="LabTvTbioListenerPlayerToGameInstance" unique_id=271716995 node_paths=PackedStringArray("_level_loader")]
+script = ExtResource("2_ja3m5")
+_level_loader = NodePath("LabTvLoadPreviousNextFollowingLevel")
+metadata/_custom_type_script = "uid://dkgan60ctfpra"
+
+[node name="LabTvLoadPreviousNextFollowingLevel" type="Node" parent="LabTvTbioListenerPlayerToGameInstance/LabTvLvl0006VictoryCondition" unique_id=1086446538]
+script = ExtResource("3_ytxhk")
+_previous_level_to_load = "uid://berhdqwttxgar"
+_next_level_to_load = "uid://b4uauk8lnsltg"
+metadata/_custom_type_script = "uid://btq0mekd8c5tq"
 
 [node name="LabTvLvl0006DisplayIntegerAsBinary" type="Node" parent="LabTvTbioListenerPlayerToGameInstance" unique_id=916529714]
 script = ExtResource("2_ebp2c")
@@ -146,6 +159,7 @@ transform = Transform3D(0.9612583, -0.18202502, -0.20700105, 0.27564937, 0.63476
 [connection signal="on_byte_request_player_to_game_instance" from="LabTvTbioListenerPlayerToGameInstance" to="LabTvTbioListenerPlayerToGameInstance/LabTvLvl0006DisplayIntegerAsBinary" method="push_in_packed_byte_array"]
 [connection signal="on_byte_request_player_to_game_instance" from="LabTvTbioListenerPlayerToGameInstance" to="LabTvTbioListenerPlayerToGameInstance/LabTvLvl0006PackLeIntToDateDigit" method="push_in_packed_byte_array"]
 [connection signal="on_formatted_text_updated" from="LabTvTbioListenerPlayerToGameInstance/LabTvLvl0006DisplayIntegerAsBinary" to="CanvasLayer/Label" method="set_text"]
+[connection signal="on_integer_updated" from="LabTvTbioListenerPlayerToGameInstance/LabTvLvl0006PackLeIntToDateDigit" to="LabTvTbioListenerPlayerToGameInstance/LabTvLvl0006VictoryCondition" method="push_in_integer_found"]
 
 [editable path="Lab TV Canvas Prefab2D Level Info"]
 [editable path="Lab TV Canvas Prefab2D Level Info/Lab TV Panel Prefab 2D Level Info"]

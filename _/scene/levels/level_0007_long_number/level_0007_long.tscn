@@ -31,6 +31,8 @@ metadata/_custom_type_script = "uid://ld20qnkhhqnv"
 
 [node name="LabTvLoadPreviousNextFollowingLevel" type="Node" parent="LabTvTbioListenerPlayerToGameInstance" unique_id=399314998]
 script = ExtResource("5_fj7rv")
+_previous_level_to_load = "uid://dqraimupggeec"
+_next_level_to_load = "uid://bjo8k7qse43a0"
 metadata/_custom_type_script = "uid://btq0mekd8c5tq"
 
 [node name="Lab TV Canvas Prefab2D Level Info" parent="." unique_id=364436903 instance=ExtResource("3_57c13")]

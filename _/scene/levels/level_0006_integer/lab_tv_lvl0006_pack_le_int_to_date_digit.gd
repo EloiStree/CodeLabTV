@@ -5,6 +5,7 @@ extends Node
 @export var _digits_for_integer: IotFacade3dGroupOfDigit8Segment
 @export var _digits_for_date: IotFacade3dGroupOfDigit8Segment
 
+signal on_integer_updated(value_as_integer:int)
 
 const INTEGER_DIGIT_COUNT := 10
 const DATE_DIGIT_COUNT := 14
@@ -22,6 +23,7 @@ func push_in_packed_byte_array(packed_bytes: PackedByteArray) -> void:
 		return
 
 	var integer_value := _decode_signed_int32_little_endian(packed_bytes)
+	on_integer_updated.emit(integer_value)
 	var integer_text := str(integer_value).pad_zeros(INTEGER_DIGIT_COUNT)
 	if integer_text.length() > INTEGER_DIGIT_COUNT:
 		integer_text = integer_text.substr(integer_text.length() - INTEGER_DIGIT_COUNT)

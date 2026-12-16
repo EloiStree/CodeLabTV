@@ -12,12 +12,16 @@
 
 [node name="Level0005ShortNumber" type="Node3D" unique_id=1068646896]
 
-[node name="LabTvLvl0005VictoryCondition" type="Node" parent="." unique_id=1434587121]
+[node name="LabTvLvl0005VictoryCondition" type="Node" parent="." unique_id=1434587121 node_paths=PackedStringArray("_level_loader")]
 script = ExtResource("1_c3cod")
+_level_loader = NodePath("LabTvLoadPreviousNextFollowingLevel")
+_x_ushort_expected = 16448
+_y_ushort_expected = 60909
 
 [node name="LabTvLoadPreviousNextFollowingLevel" type="Node" parent="LabTvLvl0005VictoryCondition" unique_id=1574418501]
 script = ExtResource("2_8j0wc")
 _previous_level_to_load = "uid://h7xl72xb4u5i"
+_next_level_to_load = "uid://dqraimupggeec"
 metadata/_custom_type_script = "uid://btq0mekd8c5tq"
 
 [node name="LabTvTbioListenerPlayerToGameInstance" type="Node" parent="." unique_id=1714244266]
@@ -92,6 +96,7 @@ metadata/_edit_use_anchors_ = true
 [connection signal="on_value_x_y_as_byte_255_changed" from="LabTvTbioListenerPlayerToGameInstance/LabTvLvl0005TwoSByteToShort" to="DirectionalLight3D/JoystickXyRS/Code/IotJoystickXYRotateHatAndResistance" method="set_percent_x_y_from_byte_255"]
 [connection signal="on_formatted_text_binary_update" from="LabTvTbioListenerPlayerToGameInstance/LabTvLvl0005TwoSbyteToShortXyText" to="CanvasLayer/Label Raw Binary" method="set_text"]
 [connection signal="on_formatted_text_updated" from="LabTvTbioListenerPlayerToGameInstance/LabTvLvl0005TwoSbyteToShortXyText" to="CanvasLayer/Label Raw Value" method="set_text"]
+[connection signal="on_sbyte_parsed_as_ushort" from="LabTvTbioListenerPlayerToGameInstance/LabTvLvl0005TwoSbyteToShortXyText" to="LabTvLvl0005VictoryCondition" method="check_victory"]
 
 [editable path="DirectionalLight3D/JoystickXyRS"]
 [editable path="DirectionalLight3D/JoystickXyRS/JoystickXyResistor_RS X"]

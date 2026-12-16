@@ -131,7 +131,7 @@ metadata/_edit_use_anchors_ = true
 [node name="Lab TV Canvas Prefab2D Level Info" parent="." unique_id=364436903 instance=ExtResource("7_edcrm")]
 
 [node name="Level Title" parent="Lab TV Canvas Prefab2D Level Info/Lab TV Panel Prefab 2D Level Info" parent_id_path=PackedInt32Array(364436903, 255033233) index="0" unique_id=1332115022]
-text = "Level 0008: Float and wheels"
+text = "Level 0008: Float and wheels (to replace by drone controller)"
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1622087566]
 transform = Transform3D(0.8317313, 0.2677704, -0.4863354, 0, 0.8759983, 0.48231414, 0.55517846, -0.40115574, 0.72859514, 0, 0.093795404, 0.067454755)
