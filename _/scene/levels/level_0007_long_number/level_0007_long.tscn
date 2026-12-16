@@ -1,12 +1,20 @@
 [gd_scene format=3 uid="uid://b4uauk8lnsltg"]
 
+[ext_resource type="PackedScene" uid="uid://bvvmh63qyuabw" path="res://addons/2026_04_11_gdp_learn_with_sensors/feature/matrix_8x8_ht16k33/scene/prefab/prefab_matrix_leds_8x8_ht_16k_33.tscn" id="1_57c13"]
 [ext_resource type="Script" uid="uid://c0donfqbislt2" path="res://_/script/unstored/player_to_game/labtv_tbio_listener_player_to_game_instance.gd" id="1_j287y"]
 [ext_resource type="Script" uid="uid://ocbg2h27cjmy" path="res://_/scene/levels/level_0007_long_number/lab_tv_lvl0007_packed_byte_array_to_long.gd" id="2_3ub7e"]
-[ext_resource type="Script" uid="uid://m14qexjehewh" path="res://_/scene/levels/level_0007_long_number/lab_tv_lvl0007_long_to_distance_and_seconds_light_year.gd" id="3_3ub7e"]
 [ext_resource type="PackedScene" uid="uid://1f6phpjj7pl0" path="res://_/scene/prefab/labtv_canvas_prefab_2d_level_info.tscn" id="3_57c13"]
 [ext_resource type="Theme" uid="uid://bninle6lrfb2n" path="res://_/theme/theme_label_in_level.tres" id="4_iv74s"]
+[ext_resource type="Script" uid="uid://ld20qnkhhqnv" path="res://_/scene/levels/level_0007_long_number/lab_tv_lvl0007_victory_condition.gd" id="4_rsh4j"]
+[ext_resource type="Script" uid="uid://btq0mekd8c5tq" path="res://_/script/unstored/load_next_level/labtv_load_next_following_level.gd" id="5_fj7rv"]
+
+[sub_resource type="Environment" id="Environment_iv74s"]
+background_mode = 1
 
 [node name="Level0007Ulong" type="Node3D" unique_id=1120200827]
+
+[node name="MatrixLeds8x8HT16k33" parent="." unique_id=1952723860 instance=ExtResource("1_57c13")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, 0)
 
 [node name="LabTvTbioListenerPlayerToGameInstance" type="Node" parent="." unique_id=1812073428]
 script = ExtResource("1_j287y")
@@ -16,14 +24,19 @@ metadata/_custom_type_script = "uid://c0donfqbislt2"
 script = ExtResource("2_3ub7e")
 metadata/_custom_type_script = "uid://ocbg2h27cjmy"
 
-[node name="LabTvLvl0007UlongToDistanceAndSecondsLightYear" type="Node" parent="LabTvTbioListenerPlayerToGameInstance" unique_id=1390507818]
-script = ExtResource("3_3ub7e")
-metadata/_custom_type_script = "uid://m14qexjehewh"
+[node name="LabTvLvl0007VictoryCondition" type="Node" parent="LabTvTbioListenerPlayerToGameInstance" unique_id=145555440 node_paths=PackedStringArray("_level_loader")]
+script = ExtResource("4_rsh4j")
+_level_loader = NodePath("../LabTvLoadPreviousNextFollowingLevel")
+metadata/_custom_type_script = "uid://ld20qnkhhqnv"
+
+[node name="LabTvLoadPreviousNextFollowingLevel" type="Node" parent="LabTvTbioListenerPlayerToGameInstance" unique_id=399314998]
+script = ExtResource("5_fj7rv")
+metadata/_custom_type_script = "uid://btq0mekd8c5tq"
 
 [node name="Lab TV Canvas Prefab2D Level Info" parent="." unique_id=364436903 instance=ExtResource("3_57c13")]
 
 [node name="Level Title" parent="Lab TV Canvas Prefab2D Level Info/Lab TV Panel Prefab 2D Level Info" parent_id_path=PackedInt32Array(364436903, 255033233) index="0" unique_id=1332115022]
-text = "Level 0007: ULong SPACE SHOOTER"
+text = "Level 0007: ULong Matrix 8x8"
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=686006047]
 
@@ -32,24 +45,14 @@ offset_top = -2.0
 offset_right = 963.0
 offset_bottom = 59.0
 theme = ExtResource("4_iv74s")
-text = "Hint: Send distance long in milllimeters until you reach Neptune."
+text = "Hint:   18446677844303282175  /  -66229406269441"
 
 [node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer" unique_id=392417725]
 offset_top = 69.0
 offset_right = 963.0
 offset_bottom = 637.0
 
-[node name="Label Light Year" type="Label" parent="CanvasLayer/VBoxContainer" unique_id=1416145208]
-layout_mode = 2
-theme = ExtResource("4_iv74s")
-text = "-"
-
-[node name="Label Seconds" type="Label" parent="CanvasLayer/VBoxContainer" unique_id=1046664989]
-layout_mode = 2
-theme = ExtResource("4_iv74s")
-text = "-"
-
-[node name="Label KM" type="Label" parent="CanvasLayer/VBoxContainer" unique_id=866561195]
+[node name="Label Binary Format" type="Label" parent="CanvasLayer/VBoxContainer" unique_id=916088146]
 layout_mode = 2
 theme = ExtResource("4_iv74s")
 text = "-"
@@ -59,12 +62,23 @@ layout_mode = 2
 theme = ExtResource("4_iv74s")
 text = "-"
 
+[node name="Label Ulong" type="Label" parent="CanvasLayer/VBoxContainer" unique_id=1416145208]
+layout_mode = 2
+theme = ExtResource("4_iv74s")
+text = "-"
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=866181246]
+transform = Transform3D(0.97768784, 0.023769006, -0.20871481, 0.14990316, 0.6171026, 0.77247226, 0.14715935, -0.78652364, 0.59977067, -0.010319069, 0.05130881, 0.030227333)
+environment = SubResource("Environment_iv74s")
+near = 0.001
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Camera3D" unique_id=1765887064]
+
+[connection signal="on_byte_request_player_to_game_instance" from="LabTvTbioListenerPlayerToGameInstance" to="MatrixLeds8x8HT16k33" method="set_with_packed_byte_array"]
 [connection signal="on_byte_request_player_to_game_instance" from="LabTvTbioListenerPlayerToGameInstance" to="LabTvTbioListenerPlayerToGameInstance/LabTvLvl0007PackedByteArrayToLong" method="push_in_packed_byte_array"]
-[connection signal="on_long_little_endian_updated" from="LabTvTbioListenerPlayerToGameInstance/LabTvLvl0007PackedByteArrayToLong" to="LabTvTbioListenerPlayerToGameInstance/LabTvLvl0007UlongToDistanceAndSecondsLightYear" method="push_in_milllimeter_distance"]
+[connection signal="on_long_little_endian_updated" from="LabTvTbioListenerPlayerToGameInstance/LabTvLvl0007PackedByteArrayToLong" to="LabTvTbioListenerPlayerToGameInstance/LabTvLvl0007VictoryCondition" method="push_in_last_long_found"]
 [connection signal="on_long_little_endian_updated_as_string" from="LabTvTbioListenerPlayerToGameInstance/LabTvLvl0007PackedByteArrayToLong" to="CanvasLayer/VBoxContainer/Label Long" method="set_text"]
-[connection signal="on_distance_as_light_years_as_string" from="LabTvTbioListenerPlayerToGameInstance/LabTvLvl0007UlongToDistanceAndSecondsLightYear" to="CanvasLayer/VBoxContainer/Label Light Year" method="set_text"]
-[connection signal="on_distance_in_kilometers_as_string" from="LabTvTbioListenerPlayerToGameInstance/LabTvLvl0007UlongToDistanceAndSecondsLightYear" to="CanvasLayer/VBoxContainer/Label KM" method="set_text"]
-[connection signal="on_time_past_in_seconds_as_string" from="LabTvTbioListenerPlayerToGameInstance/LabTvLvl0007UlongToDistanceAndSecondsLightYear" to="CanvasLayer/VBoxContainer/Label Seconds" method="set_text"]
+[connection signal="on_ulong_little_endian_updated_as_string" from="LabTvTbioListenerPlayerToGameInstance/LabTvLvl0007PackedByteArrayToLong" to="CanvasLayer/VBoxContainer/Label Ulong" method="set_text"]
 
 [editable path="Lab TV Canvas Prefab2D Level Info"]
 [editable path="Lab TV Canvas Prefab2D Level Info/Lab TV Panel Prefab 2D Level Info"]
