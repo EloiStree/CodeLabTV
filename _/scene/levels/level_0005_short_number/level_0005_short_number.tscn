@@ -7,7 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://1f6phpjj7pl0" path="res://_/scene/prefab/labtv_canvas_prefab_2d_level_info.tscn" id="3_oqwuh"]
 [ext_resource type="Script" uid="uid://crrpxl2gvp3cv" path="res://_/scene/levels/level_0005_short_number/lab_tv_lvl0005_two_sbyte_to_short.gd" id="3_x1suu"]
 [ext_resource type="Script" uid="uid://386n4kplcc74" path="res://_/scene/levels/level_0005_short_number/lab_tv_lvl0005_two_sbyte_to_short_x_y_text.gd" id="4_mlwjq"]
-[ext_resource type="PackedScene" uid="uid://b6ul836oxblli" path="res://addons/2026_04_11_gdp_learn_with_sensors/assets/3d/temp_3d/cap_xy_joystick/scene/prefab/prefab_joystick_x_y_rs.tscn" id="4_oqwuh"]
+[ext_resource type="PackedScene" uid="uid://b6ul836oxblli" path="res://addons/2026_04_11_gdp_learn_with_sensors/assets/3d/temp_3d/joystick_cap_x_y/scene/prefab/prefab_joystick_x_y_rs.tscn" id="4_oqwuh"]
 [ext_resource type="Theme" uid="uid://bninle6lrfb2n" path="res://_/theme/theme_label_in_level.tres" id="7_2qc5v"]
 
 [node name="Level0005ShortNumber" type="Node3D" unique_id=1068646896]

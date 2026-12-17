@@ -58,3 +58,9 @@
 [submodule "addons/2026_06_29_gdp_text_byte_in_out_layer"]
 	path = addons/2026_06_29_gdp_text_byte_in_out_layer
 	url = https://github.com/EloiStree/2026_06_29_gdp_text_byte_in_out_layer.git
+[submodule "addons/2025_10_19_gdp_kid_toy_skid_steering"]
+	path = addons/2025_10_19_gdp_kid_toy_skid_steering
+	url = https://github.com/EloiStree/2025_10_19_gdp_kid_toy_skid_steering.git
+[submodule "addons/2026_04_12_gdp_vibed_laser_cut_shader"]
+	path = addons/2026_04_12_gdp_vibed_laser_cut_shader
+	url = https://github.com/EloiStree/2026_04_12_gdp_vibed_laser_cut_shader.git

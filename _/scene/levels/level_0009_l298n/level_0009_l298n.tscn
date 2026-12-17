@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bmrev64k1imtp"]
 
 [ext_resource type="Script" uid="uid://c0donfqbislt2" path="res://_/script/unstored/player_to_game/labtv_tbio_listener_player_to_game_instance.gd" id="1_20g8h"]
-[ext_resource type="Script" uid="uid://ywucb6hrps7h" path="res://_/scene/levels/level_0008_float_number/lab_tv_level_0008_eight_byte_to_two_float.gd" id="2_i5cjk"]
+[ext_resource type="Script" uid="uid://ywucb6hrps7h" path="res://_/scene/levels/level_0008_float_number/lab_tv_level_0008_byte_as_four_float.gd" id="2_i5cjk"]
 [ext_resource type="Script" uid="uid://bo4u258fc7ev1" path="res://_/scene/levels/level_0008_float_number/lab_tv_level_0008_four_bytes_to_float32_decomposed.gd" id="3_l0opx"]
 [ext_resource type="Script" uid="uid://ch0urrh82tord" path="res://_/scene/levels/level_0008_float_number/lab_tv_level_0008_rotate_wheels_with_two_float.gd" id="4_16kej"]
 [ext_resource type="PackedScene" uid="uid://c1n3ruc3oyqmy" path="res://addons/2026_04_11_gdp_learn_with_sensors/feature/mini_motor/prefab_mini_motor.tscn" id="5_htq5j"]
@@ -79,7 +79,7 @@ anchor_bottom = 0.085
 offset_right = 0.5999756
 offset_bottom = -0.20000076
 theme = ExtResource("10_vmql5")
-text = "Hint: ⬆️ ⬇️ ↖️ ↗️ ↩️ ↪️"
+text = "Hint: ⬆️ ⬇️ ↖️ ↗️ ↩️ ↪️  with 2 floats"
 
 [node name="Label2" type="Label" parent="CanvasLayer" unique_id=1873322082]
 anchors_preset = -1
@@ -147,12 +147,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.022804067, 0, 0.03296852)
 mesh = ExtResource("12_16kej")
 
 [connection signal="on_byte_request_player_to_game_instance" from="LabTvTbioListenerPlayerToGameInstance" to="LabTvTbioListenerPlayerToGameInstance/LabTVLevel0008EightByteToSplitAsFourBytes" method="push_in_packed_byte_array"]
-[connection signal="on_first_float_four_bytes" from="LabTvTbioListenerPlayerToGameInstance/LabTVLevel0008EightByteToSplitAsFourBytes" to="LabTvTbioListenerPlayerToGameInstance/LabTVLevel0008EightByteToSplitAsFourBytes/Left" method="push_in_four_bytes_pack"]
-[connection signal="on_second_float_four_bytes" from="LabTvTbioListenerPlayerToGameInstance/LabTVLevel0008EightByteToSplitAsFourBytes" to="LabTvTbioListenerPlayerToGameInstance/LabTVLevel0008EightByteToSplitAsFourBytes/Right" method="push_in_four_bytes_pack"]
-[connection signal="on_float_decoded_by_binary_format_as_string" from="LabTvTbioListenerPlayerToGameInstance/LabTVLevel0008EightByteToSplitAsFourBytes/Left" to="CanvasLayer/Label4" method="set_text"]
-[connection signal="on_float_decoded_by_godot_found_as_string" from="LabTvTbioListenerPlayerToGameInstance/LabTVLevel0008EightByteToSplitAsFourBytes/Left" to="CanvasLayer/Label2" method="set_text"]
-[connection signal="on_float_decoded_by_binary_format_as_string" from="LabTvTbioListenerPlayerToGameInstance/LabTVLevel0008EightByteToSplitAsFourBytes/Right" to="CanvasLayer/Label5" method="set_text"]
-[connection signal="on_float_decoded_by_godot_found_as_string" from="LabTvTbioListenerPlayerToGameInstance/LabTVLevel0008EightByteToSplitAsFourBytes/Right" to="CanvasLayer/Label3" method="set_text"]
 
 [editable path="Lab TV Canvas Prefab2D Level Info"]
 [editable path="Lab TV Canvas Prefab2D Level Info/Lab TV Panel Prefab 2D Level Info"]

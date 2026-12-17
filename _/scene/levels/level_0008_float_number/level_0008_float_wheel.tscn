@@ -1,14 +1,12 @@
 [gd_scene format=3 uid="uid://bjo8k7qse43a0"]
 
 [ext_resource type="Script" uid="uid://c0donfqbislt2" path="res://_/script/unstored/player_to_game/labtv_tbio_listener_player_to_game_instance.gd" id="1_1gadc"]
-[ext_resource type="PackedScene" uid="uid://c1n3ruc3oyqmy" path="res://addons/2026_04_11_gdp_learn_with_sensors/feature/mini_motor/prefab_mini_motor.tscn" id="1_nbga1"]
-[ext_resource type="Script" uid="uid://ywucb6hrps7h" path="res://_/scene/levels/level_0008_float_number/lab_tv_level_0008_eight_byte_to_two_float.gd" id="2_1gadc"]
-[ext_resource type="Material" uid="uid://d0uhahsnc7kwl" path="res://addons/2026_04_11_gdp_learn_with_sensors/feature/ks_4036/3d/wheel/mat_ks_4036_wheel_black.tres" id="2_rwap5"]
-[ext_resource type="ArrayMesh" uid="uid://dyxmwr46idk40" path="res://addons/2026_04_11_gdp_learn_with_sensors/feature/ks_4036/3d/wheel/ks_4036_wheel.obj" id="3_edcrm"]
-[ext_resource type="Script" uid="uid://ch0urrh82tord" path="res://_/scene/levels/level_0008_float_number/lab_tv_level_0008_rotate_wheels_with_two_float.gd" id="3_j0ncp"]
+[ext_resource type="Script" uid="uid://dtssrsiapi5ka" path="res://_/scene/levels/level_0008_float_number/lab_tv_lvl0008_victory_condition.gd" id="1_xfcb0"]
+[ext_resource type="Script" uid="uid://ywucb6hrps7h" path="res://_/scene/levels/level_0008_float_number/lab_tv_level_0008_byte_as_four_float.gd" id="2_1gadc"]
+[ext_resource type="Script" uid="uid://btq0mekd8c5tq" path="res://_/script/unstored/load_next_level/labtv_load_next_following_level.gd" id="2_akwge"]
 [ext_resource type="Script" uid="uid://bo4u258fc7ev1" path="res://_/scene/levels/level_0008_float_number/lab_tv_level_0008_four_bytes_to_float32_decomposed.gd" id="3_qcq5s"]
-[ext_resource type="Material" uid="uid://cn4in8seqgn5l" path="res://addons/2026_04_11_gdp_learn_with_sensors/feature/ks_4036/3d/body/mat_ks_4036_body.tres" id="4_xfcb0"]
-[ext_resource type="ArrayMesh" uid="uid://dfwvieaagj7g0" path="res://addons/2026_04_11_gdp_learn_with_sensors/feature/ks_4036/3d/body/ks_4036_body.obj" id="5_akwge"]
+[ext_resource type="Script" uid="uid://b1ufjryapac6q" path="res://_/scene/levels/level_0008_float_number/lab_tv_level_0008_four_float_format.gd" id="6_akwge"]
+[ext_resource type="PackedScene" uid="uid://bxyx5yj7ght71" path="res://addons/2026_04_11_gdp_learn_with_sensors/assets/3d/temp_3d/joystick_drone_x_y/scene/prefab/prefab_joystick_drone_left_right_x_y.tscn" id="6_edcrm"]
 [ext_resource type="Theme" uid="uid://bninle6lrfb2n" path="res://_/theme/theme_label_in_level.tres" id="6_rwap5"]
 [ext_resource type="PackedScene" uid="uid://1f6phpjj7pl0" path="res://_/scene/prefab/labtv_canvas_prefab_2d_level_info.tscn" id="7_edcrm"]
 
@@ -16,6 +14,17 @@
 background_mode = 1
 
 [node name="Level0008FloatWheel" type="Node3D" unique_id=232638611]
+
+[node name="LabTvLvl0008VictoryCondition" type="Node" parent="." unique_id=279167279 node_paths=PackedStringArray("_level_loader")]
+script = ExtResource("1_xfcb0")
+_level_loader = NodePath("LabTvLoadPreviousNextFollowingLevel")
+metadata/_custom_type_script = "uid://dtssrsiapi5ka"
+
+[node name="LabTvLoadPreviousNextFollowingLevel" type="Node" parent="LabTvLvl0008VictoryCondition" unique_id=803672868]
+script = ExtResource("2_akwge")
+_previous_level_to_load = "uid://b4uauk8lnsltg"
+_next_level_to_load = "uid://bmrev64k1imtp"
+metadata/_custom_type_script = "uid://btq0mekd8c5tq"
 
 [node name="LabTvTbioListenerPlayerToGameInstance" type="Node" parent="." unique_id=1804005853]
 script = ExtResource("1_1gadc")
@@ -25,124 +34,83 @@ metadata/_custom_type_script = "uid://c0donfqbislt2"
 script = ExtResource("2_1gadc")
 metadata/_custom_type_script = "uid://ywucb6hrps7h"
 
-[node name="Left" type="Node" parent="LabTvTbioListenerPlayerToGameInstance/LabTVLevel0008EightByteToSplitAsFourBytes" unique_id=1036424423]
+[node name="Left x" type="Node" parent="LabTvTbioListenerPlayerToGameInstance/LabTVLevel0008EightByteToSplitAsFourBytes" unique_id=1036424423]
 script = ExtResource("3_qcq5s")
 
-[node name="Right" type="Node" parent="LabTvTbioListenerPlayerToGameInstance/LabTVLevel0008EightByteToSplitAsFourBytes" unique_id=770618470]
-script = ExtResource("3_qcq5s")
-
-[node name="LabTVLevel0008RotateWheelsWithTwoFloat" type="Node" parent="LabTvTbioListenerPlayerToGameInstance" unique_id=960657523 node_paths=PackedStringArray("_left_wheel_anchor", "_right_wheel_anchor")]
-script = ExtResource("3_j0ncp")
-_left_wheel_anchor = NodePath("../../RootAnchorLeft/RotationAnchor")
-_right_wheel_anchor = NodePath("../../RootAnchorRight/RotationAnchor")
-metadata/_custom_type_script = "uid://ch0urrh82tord"
-
-[node name="prefab_mini_motor" parent="." unique_id=1725645563 instance=ExtResource("1_nbga1")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.017051153, 0, -8.002795e-05)
-
-[node name="prefab_mini_motor2" parent="." unique_id=167944727 instance=ExtResource("1_nbga1")]
-transform = Transform3D(1.3113416e-07, 0, -1, 0, 1, 0, 1, 0, 1.3113416e-07, 0.017332058, 0, -8.003287e-05)
-
-[node name="RootAnchorLeft" type="Node3D" parent="." unique_id=1141240643]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.032117743, 0, 0)
-
-[node name="RotationAnchor" type="Node3D" parent="RootAnchorLeft" unique_id=1794450339]
-
-[node name="Ks4036Wheel" type="MeshInstance3D" parent="RootAnchorLeft/RotationAnchor" unique_id=1112640657]
-material_override = ExtResource("2_rwap5")
-mesh = ExtResource("3_edcrm")
-
-[node name="RootAnchorRight" type="Node3D" parent="." unique_id=1626732458]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.032542177, 0, 0)
-
-[node name="RotationAnchor" type="Node3D" parent="RootAnchorRight" unique_id=2128774185]
-
-[node name="Ks4036Wheel2" type="MeshInstance3D" parent="RootAnchorRight/RotationAnchor" unique_id=517886775]
-material_override = ExtResource("2_rwap5")
-mesh = ExtResource("3_edcrm")
-
-[node name="Ks4036Body" type="MeshInstance3D" parent="." unique_id=692290325]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00021430384, -0.00477246, 0.00024080649)
-material_override = ExtResource("4_xfcb0")
-mesh = ExtResource("5_akwge")
+[node name="LabTVLevel0008FourFloatFormat" type="Node" parent="LabTvTbioListenerPlayerToGameInstance/LabTVLevel0008EightByteToSplitAsFourBytes" unique_id=265606141]
+script = ExtResource("6_akwge")
+metadata/_custom_type_script = "uid://b1ufjryapac6q"
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=2000675035]
-transform = Transform3D(0.33137274, 0.4277873, -0.840946, -1.4901161e-08, 0.8913048, 0.4534047, 0.9434999, -0.15024595, 0.29535413, -0.069932245, 0.039482657, 0.029070728)
+transform = Transform3D(0.9465962, 0.21191028, -0.2430015, 0.013055459, 0.72786623, 0.68559486, 0.3221572, -0.6521539, 0.6862289, -0.055776343, 0.08285956, 0.06590814)
 environment = SubResource("Environment_j5eic")
 near = 0.001
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=434564327]
 
-[node name="Label" type="Label" parent="CanvasLayer" unique_id=966060875]
+[node name="Label Hint" type="Label" parent="CanvasLayer" unique_id=966060875]
 anchors_preset = -1
 anchor_right = 0.53000003
 anchor_bottom = 0.085
 offset_right = 0.5999756
 offset_bottom = -0.20000076
 theme = ExtResource("6_rwap5")
-text = "Hint: ⬆️ ⬇️ ↖️ ↗️ ↩️ ↪️"
+text = "Hint: 50% L↙️ R↗️ "
 
-[node name="Label2" type="Label" parent="CanvasLayer" unique_id=1873322082]
+[node name="Label Description" type="Label" parent="CanvasLayer" unique_id=1873322082]
+visible = false
 anchors_preset = -1
 anchor_top = 0.08472222
-anchor_right = 0.53000003
-anchor_bottom = 0.19333333
+anchor_right = 0.305
+anchor_bottom = 0.77944446
 offset_right = 0.5999756
 offset_bottom = -0.20000076
 theme = ExtResource("6_rwap5")
 text = "*"
 metadata/_edit_use_anchors_ = true
 
-[node name="Label4" type="Label" parent="CanvasLayer" unique_id=702482048]
+[node name="Label Four bytes Format" type="Label" parent="CanvasLayer" unique_id=44293079]
 anchors_preset = -1
-anchor_left = 0.5140625
-anchor_top = 0.08472222
-anchor_right = 0.9479688
-anchor_bottom = 0.19333333
+anchor_left = 0.01484375
+anchor_top = 0.097222224
+anchor_right = 0.25734377
+anchor_bottom = 0.8752778
 offset_right = 0.5999756
 offset_bottom = -0.20000076
 theme = ExtResource("6_rwap5")
-text = "*"
-metadata/_edit_use_anchors_ = true
-
-[node name="Label3" type="Label" parent="CanvasLayer" unique_id=1372168275]
-anchors_preset = -1
-anchor_top = 0.15416667
-anchor_right = 0.53000003
-anchor_bottom = 0.24194445
-offset_right = 0.5999756
-offset_bottom = -0.20000076
-theme = ExtResource("6_rwap5")
-text = "*"
-metadata/_edit_use_anchors_ = true
-
-[node name="Label5" type="Label" parent="CanvasLayer" unique_id=739793784]
-anchors_preset = -1
-anchor_left = 0.50859374
-anchor_top = 0.15416667
-anchor_right = 0.9534375
-anchor_bottom = 0.24194445
-offset_right = 0.5999756
-offset_bottom = -0.20000076
-theme = ExtResource("6_rwap5")
-text = "*"
+text = "1 1111"
 metadata/_edit_use_anchors_ = true
 
 [node name="Lab TV Canvas Prefab2D Level Info" parent="." unique_id=364436903 instance=ExtResource("7_edcrm")]
 
 [node name="Level Title" parent="Lab TV Canvas Prefab2D Level Info/Lab TV Panel Prefab 2D Level Info" parent_id_path=PackedInt32Array(364436903, 255033233) index="0" unique_id=1332115022]
-text = "Level 0008: Float and wheels (to replace by drone controller)"
+text = "Level 0008: Float / Gamepad"
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1622087566]
 transform = Transform3D(0.8317313, 0.2677704, -0.4863354, 0, 0.8759983, 0.48231414, 0.55517846, -0.40115574, 0.72859514, 0, 0.093795404, 0.067454755)
 
+[node name="JosytickDroneLeftRight" parent="." unique_id=2047689167 instance=ExtResource("6_edcrm")]
+
+[node name="IotJoystickDroneXYSetRotationAnchor" parent="JosytickDroneLeftRight/JoystickDroneXYLeft/Node" parent_id_path=PackedInt32Array(2047689167, 1751137947, 948194639) index="0" unique_id=1446853408]
+_percent_rotation_x_11 = 1.0
+_percent_rotation_y_11 = -0.016000000000000014
+_use_process_to_debug = true
+
+[node name="IotJoystickDroneXYSetRotationAnchor" parent="JosytickDroneLeftRight/JoystickDroneXYRight/Node" parent_id_path=PackedInt32Array(2047689167, 770298331, 948194639) index="0" unique_id=1446853408]
+_percent_rotation_x_11 = -1.0
+_percent_rotation_y_11 = 0.28600000000000003
+_use_process_to_debug = true
+
 [connection signal="on_byte_request_player_to_game_instance" from="LabTvTbioListenerPlayerToGameInstance" to="LabTvTbioListenerPlayerToGameInstance/LabTVLevel0008EightByteToSplitAsFourBytes" method="push_in_packed_byte_array"]
-[connection signal="on_first_float_four_bytes" from="LabTvTbioListenerPlayerToGameInstance/LabTVLevel0008EightByteToSplitAsFourBytes" to="LabTvTbioListenerPlayerToGameInstance/LabTVLevel0008EightByteToSplitAsFourBytes/Left" method="push_in_four_bytes_pack"]
-[connection signal="on_second_float_four_bytes" from="LabTvTbioListenerPlayerToGameInstance/LabTVLevel0008EightByteToSplitAsFourBytes" to="LabTvTbioListenerPlayerToGameInstance/LabTVLevel0008EightByteToSplitAsFourBytes/Right" method="push_in_four_bytes_pack"]
-[connection signal="on_float_decoded_by_binary_format_as_string" from="LabTvTbioListenerPlayerToGameInstance/LabTVLevel0008EightByteToSplitAsFourBytes/Left" to="CanvasLayer/Label4" method="set_text"]
-[connection signal="on_float_decoded_by_godot_found_as_string" from="LabTvTbioListenerPlayerToGameInstance/LabTVLevel0008EightByteToSplitAsFourBytes/Left" to="CanvasLayer/Label2" method="set_text"]
-[connection signal="on_float_decoded_by_binary_format_as_string" from="LabTvTbioListenerPlayerToGameInstance/LabTVLevel0008EightByteToSplitAsFourBytes/Right" to="CanvasLayer/Label5" method="set_text"]
-[connection signal="on_float_decoded_by_godot_found_as_string" from="LabTvTbioListenerPlayerToGameInstance/LabTVLevel0008EightByteToSplitAsFourBytes/Right" to="CanvasLayer/Label3" method="set_text"]
+[connection signal="on_float_left_right_x_y_received" from="LabTvTbioListenerPlayerToGameInstance/LabTVLevel0008EightByteToSplitAsFourBytes" to="JosytickDroneLeftRight" method="set_joystick_left_right_x_y"]
+[connection signal="on_float_left_right_x_y_received" from="LabTvTbioListenerPlayerToGameInstance/LabTVLevel0008EightByteToSplitAsFourBytes" to="LabTvLvl0008VictoryCondition" method="push_in_four_float_value_left_right_x_y"]
+[connection signal="on_float_left_right_x_y_received" from="LabTvTbioListenerPlayerToGameInstance/LabTVLevel0008EightByteToSplitAsFourBytes" to="LabTvTbioListenerPlayerToGameInstance/LabTVLevel0008EightByteToSplitAsFourBytes/LabTVLevel0008FourFloatFormat" method="push_in_four_float_as_text_format"]
+[connection signal="on_float_left_x_bytes" from="LabTvTbioListenerPlayerToGameInstance/LabTVLevel0008EightByteToSplitAsFourBytes" to="LabTvTbioListenerPlayerToGameInstance/LabTVLevel0008EightByteToSplitAsFourBytes/Left x" method="push_in_four_bytes_pack"]
+[connection signal="on_display_text_format" from="LabTvTbioListenerPlayerToGameInstance/LabTVLevel0008EightByteToSplitAsFourBytes/Left x" to="CanvasLayer/Label Description" method="set_text"]
+[connection signal="on_received_four_float_as_text_format" from="LabTvTbioListenerPlayerToGameInstance/LabTVLevel0008EightByteToSplitAsFourBytes/LabTVLevel0008FourFloatFormat" to="CanvasLayer/Label Four bytes Format" method="set_text"]
 
 [editable path="Lab TV Canvas Prefab2D Level Info"]
 [editable path="Lab TV Canvas Prefab2D Level Info/Lab TV Panel Prefab 2D Level Info"]
+[editable path="JosytickDroneLeftRight"]
+[editable path="JosytickDroneLeftRight/JoystickDroneXYLeft"]
+[editable path="JosytickDroneLeftRight/JoystickDroneXYRight"]
