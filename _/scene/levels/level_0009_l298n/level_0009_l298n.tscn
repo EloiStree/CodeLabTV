@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://bmrev64k1imtp"]
 
 [ext_resource type="Script" uid="uid://c0donfqbislt2" path="res://_/script/unstored/player_to_game/labtv_tbio_listener_player_to_game_instance.gd" id="1_20g8h"]
-[ext_resource type="Script" uid="uid://ywucb6hrps7h" path="res://_/scene/levels/level_0008_float_number/lab_tv_level_0008_byte_as_four_float.gd" id="2_i5cjk"]
-[ext_resource type="Script" uid="uid://bo4u258fc7ev1" path="res://_/scene/levels/level_0008_float_number/lab_tv_level_0008_four_bytes_to_float32_decomposed.gd" id="3_l0opx"]
-[ext_resource type="Script" uid="uid://ch0urrh82tord" path="res://_/scene/levels/level_0008_float_number/lab_tv_level_0008_rotate_wheels_with_two_float.gd" id="4_16kej"]
+[ext_resource type="Script" uid="uid://bgsmumhbvk4ph" path="res://_/scene/levels/level_0009_l298n/lab_tv_level_0009_byte_as_two_floats.gd" id="2_20g8h"]
+[ext_resource type="Script" uid="uid://btq0mekd8c5tq" path="res://_/script/unstored/load_next_level/labtv_load_next_following_level.gd" id="2_l0opx"]
+[ext_resource type="Script" uid="uid://ch0urrh82tord" path="res://_/scene/levels/level_0009_l298n/lab_tv_level_0009_rotate_wheels_with_two_float.gd" id="4_16kej"]
 [ext_resource type="PackedScene" uid="uid://c1n3ruc3oyqmy" path="res://addons/2026_04_11_gdp_learn_with_sensors/feature/mini_motor/prefab_mini_motor.tscn" id="5_htq5j"]
 [ext_resource type="Material" uid="uid://d0uhahsnc7kwl" path="res://addons/2026_04_11_gdp_learn_with_sensors/feature/ks_4036/3d/wheel/mat_ks_4036_wheel_black.tres" id="6_hlp6a"]
 [ext_resource type="ArrayMesh" uid="uid://dyxmwr46idk40" path="res://addons/2026_04_11_gdp_learn_with_sensors/feature/ks_4036/3d/wheel/ks_4036_wheel.obj" id="7_1xqvo"]
@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://1f6phpjj7pl0" path="res://_/scene/prefab/labtv_canvas_prefab_2d_level_info.tscn" id="11_8i7b4"]
 [ext_resource type="ArrayMesh" uid="uid://crgt4ar6kfdkf" path="res://addons/2026_04_11_gdp_learn_with_sensors/assets/3d/temp_3d/motor_driver_l298n/3d/l298n_bad_unwarp.obj" id="11_l0opx"]
 [ext_resource type="ArrayMesh" uid="uid://cwaqjyeplklq2" path="res://addons/2026_04_11_gdp_learn_with_sensors/assets/3d/temp_3d/battery_9volt/Battery9V.obj" id="12_16kej"]
+[ext_resource type="Script" uid="uid://dbkj2kjcu4kwe" path="res://_/scene/levels/level_0009_l298n/lab_tv_level_0009_victory_condition.gd" id="12_i5cjk"]
 
 [sub_resource type="Environment" id="Environment_j5eic"]
 background_mode = 1
@@ -19,23 +20,26 @@ background_mode = 1
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bymg4"]
 albedo_texture = ExtResource("10_i5cjk")
 
-[node name="Level0008FloatWheel" type="Node3D" unique_id=232638611]
+[node name="Level0009FloatWheel" type="Node3D" unique_id=232638611]
+
+[node name="LabTVLevel0009VictoryCondition" type="Node" parent="." unique_id=1796007431]
+script = ExtResource("12_i5cjk")
+metadata/_custom_type_script = "uid://dbkj2kjcu4kwe"
+
+[node name="LabTvLoadPreviousNextFollowingLevel" type="Node" parent="LabTVLevel0009VictoryCondition" unique_id=7825411]
+script = ExtResource("2_l0opx")
+_next_level_to_load = "uid://sthmnmdsj5w8"
+metadata/_custom_type_script = "uid://btq0mekd8c5tq"
 
 [node name="LabTvTbioListenerPlayerToGameInstance" type="Node" parent="." unique_id=1804005853]
 script = ExtResource("1_20g8h")
 metadata/_custom_type_script = "uid://c0donfqbislt2"
 
-[node name="LabTVLevel0008EightByteToSplitAsFourBytes" type="Node" parent="LabTvTbioListenerPlayerToGameInstance" unique_id=1253599174]
-script = ExtResource("2_i5cjk")
-metadata/_custom_type_script = "uid://ywucb6hrps7h"
+[node name="LabTVLevel0009ByteAsTwoFloats" type="Node" parent="LabTvTbioListenerPlayerToGameInstance" unique_id=2135860474]
+script = ExtResource("2_20g8h")
+metadata/_custom_type_script = "uid://bgsmumhbvk4ph"
 
-[node name="Left" type="Node" parent="LabTvTbioListenerPlayerToGameInstance/LabTVLevel0008EightByteToSplitAsFourBytes" unique_id=1036424423]
-script = ExtResource("3_l0opx")
-
-[node name="Right" type="Node" parent="LabTvTbioListenerPlayerToGameInstance/LabTVLevel0008EightByteToSplitAsFourBytes" unique_id=770618470]
-script = ExtResource("3_l0opx")
-
-[node name="LabTVLevel0008RotateWheelsWithTwoFloat" type="Node" parent="LabTvTbioListenerPlayerToGameInstance" unique_id=960657523 node_paths=PackedStringArray("_left_wheel_anchor", "_right_wheel_anchor")]
+[node name="LabTVLevel0009RotateWheelsWithTwoFloat" type="Node" parent="LabTvTbioListenerPlayerToGameInstance" unique_id=960657523 node_paths=PackedStringArray("_left_wheel_anchor", "_right_wheel_anchor")]
 script = ExtResource("4_16kej")
 _left_wheel_anchor = NodePath("../../RootAnchorLeft/RotationAnchor")
 _right_wheel_anchor = NodePath("../../RootAnchorRight/RotationAnchor")
@@ -146,7 +150,9 @@ mesh = ExtResource("11_l0opx")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.022804067, 0, 0.03296852)
 mesh = ExtResource("12_16kej")
 
-[connection signal="on_byte_request_player_to_game_instance" from="LabTvTbioListenerPlayerToGameInstance" to="LabTvTbioListenerPlayerToGameInstance/LabTVLevel0008EightByteToSplitAsFourBytes" method="push_in_packed_byte_array"]
+[connection signal="on_byte_request_player_to_game_instance" from="LabTvTbioListenerPlayerToGameInstance" to="LabTvTbioListenerPlayerToGameInstance/LabTVLevel0009ByteAsTwoFloats" method="push_in_packed_byte_array"]
+[connection signal="on_left_right_motor_value_received" from="LabTvTbioListenerPlayerToGameInstance/LabTVLevel0009ByteAsTwoFloats" to="LabTvTbioListenerPlayerToGameInstance/LabTVLevel0009RotateWheelsWithTwoFloat" method="set_left_right_wheels"]
+[connection signal="on_left_right_motor_value_received" from="LabTvTbioListenerPlayerToGameInstance/LabTVLevel0009ByteAsTwoFloats" to="LabTVLevel0009VictoryCondition" method="push_in_two_float"]
 
 [editable path="Lab TV Canvas Prefab2D Level Info"]
 [editable path="Lab TV Canvas Prefab2D Level Info/Lab TV Panel Prefab 2D Level Info"]
