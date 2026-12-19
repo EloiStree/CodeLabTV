@@ -1,8 +1,14 @@
 [gd_scene format=3 uid="uid://sthmnmdsj5w8"]
 
 [ext_resource type="Script" uid="uid://btq0mekd8c5tq" path="res://_/script/unstored/load_next_level/labtv_load_next_following_level.gd" id="1_lfr40"]
+[ext_resource type="Script" uid="uid://c0donfqbislt2" path="res://_/script/unstored/player_to_game/labtv_tbio_listener_player_to_game_instance.gd" id="1_neaad"]
+[ext_resource type="PackedScene" uid="uid://1f6phpjj7pl0" path="res://_/scene/prefab/labtv_canvas_prefab_2d_level_info.tscn" id="2_gtkdh"]
 
 [node name="Level0010Unicode" type="Node3D" unique_id=222940959]
+
+[node name="LabTvTbioListenerPlayerToGameInstance" type="Node" parent="." unique_id=1287079596]
+script = ExtResource("1_neaad")
+metadata/_custom_type_script = "uid://c0donfqbislt2"
 
 [node name="LabTvLoadPreviousNextFollowingLevel" type="Node" parent="." unique_id=2108191361]
 script = ExtResource("1_lfr40")
@@ -13,4 +19,12 @@ metadata/_custom_type_script = "uid://btq0mekd8c5tq"
 one_shot = true
 autostart = true
 
+[node name="Lab TV Canvas Prefab2D Level Info" parent="." unique_id=364436903 instance=ExtResource("2_gtkdh")]
+
+[node name="Level Title" parent="Lab TV Canvas Prefab2D Level Info/Lab TV Panel Prefab 2D Level Info" parent_id_path=PackedInt32Array(364436903, 255033233) index="0" unique_id=1332115022]
+text = "Level 0010: Unicode"
+
 [connection signal="timeout" from="Timer" to="LabTvLoadPreviousNextFollowingLevel" method="load_previous_level_with_inspector_delay"]
+
+[editable path="Lab TV Canvas Prefab2D Level Info"]
+[editable path="Lab TV Canvas Prefab2D Level Info/Lab TV Panel Prefab 2D Level Info"]

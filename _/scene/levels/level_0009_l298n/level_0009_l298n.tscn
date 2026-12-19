@@ -20,6 +20,9 @@ background_mode = 1
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bymg4"]
 albedo_texture = ExtResource("10_i5cjk")
 
+[sub_resource type="BoxMesh" id="BoxMesh_l0opx"]
+size = Vector3(0.06479263, 0.21237183, 0.046951294)
+
 [node name="Level0009FloatWheel" type="Node3D" unique_id=232638611]
 
 [node name="LabTVLevel0009VictoryCondition" type="Node" parent="." unique_id=1796007431]
@@ -146,13 +149,25 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.021944294, 0, 0.019943006)
 material_override = SubResource("StandardMaterial3D_bymg4")
 mesh = ExtResource("11_l0opx")
 
+[node name="PinsJoin" type="MeshInstance3D" parent="Node3D" unique_id=1677321601]
+transform = Transform3D(0.061801527, 0, 0, 0, 0.008975289, 0, 0, 0, 0.027163332, -0.011725845, 0.008290627, 0.010319505)
+mesh = SubResource("BoxMesh_l0opx")
+
+[node name="PinsJoin2" type="MeshInstance3D" parent="Node3D" unique_id=195097839]
+transform = Transform3D(-2.7014306e-09, 0, -0.027163332, 0, 0.008975288, 0, 0.06180152, 0, -1.1873469e-09, 0.0032520015, 0.008290627, 0.015933394)
+mesh = SubResource("BoxMesh_l0opx")
+
+[node name="PinsJoin3" type="MeshInstance3D" parent="Node3D" unique_id=1093924463]
+transform = Transform3D(-2.7014306e-09, 0, -0.027163332, 0, 0.008975288, 0, 0.06180152, 0, -1.1873469e-09, 0.015722828, 0.008290627, 0.015933394)
+mesh = SubResource("BoxMesh_l0opx")
+
 [node name="Battery9v" type="MeshInstance3D" parent="." unique_id=1390509724]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.022804067, 0, 0.03296852)
 mesh = ExtResource("12_16kej")
 
 [connection signal="on_byte_request_player_to_game_instance" from="LabTvTbioListenerPlayerToGameInstance" to="LabTvTbioListenerPlayerToGameInstance/LabTVLevel0009ByteAsTwoFloats" method="push_in_packed_byte_array"]
-[connection signal="on_left_right_motor_value_received" from="LabTvTbioListenerPlayerToGameInstance/LabTVLevel0009ByteAsTwoFloats" to="LabTvTbioListenerPlayerToGameInstance/LabTVLevel0009RotateWheelsWithTwoFloat" method="set_left_right_wheels"]
 [connection signal="on_left_right_motor_value_received" from="LabTvTbioListenerPlayerToGameInstance/LabTVLevel0009ByteAsTwoFloats" to="LabTVLevel0009VictoryCondition" method="push_in_two_float"]
+[connection signal="on_left_right_motor_value_received" from="LabTvTbioListenerPlayerToGameInstance/LabTVLevel0009ByteAsTwoFloats" to="LabTvTbioListenerPlayerToGameInstance/LabTVLevel0009RotateWheelsWithTwoFloat" method="set_left_right_wheels"]
 
 [editable path="Lab TV Canvas Prefab2D Level Info"]
 [editable path="Lab TV Canvas Prefab2D Level Info/Lab TV Panel Prefab 2D Level Info"]

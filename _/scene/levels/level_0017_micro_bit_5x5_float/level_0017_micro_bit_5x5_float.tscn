@@ -1,3 +1,71 @@
 [gd_scene format=3 uid="uid://cnu4a6xsofluj"]
 
+[ext_resource type="PackedScene" uid="uid://dy8hswnukpf4i" path="res://addons/2026_04_11_gdp_learn_with_sensors/assets/3d/temp_3d/micro_bit_leds_and_shape/scene/prefab/prefab_micro_bit_shape_and_leds_5x5.tscn" id="1_0cc8t"]
+[ext_resource type="Script" uid="uid://c27jcuwnup1jt" path="res://_/scene/levels/level_0017_micro_bit_5x5_float/script/lab_tv_lvl_victory_condition.gd" id="1_cndcb"]
+[ext_resource type="Script" uid="uid://c0donfqbislt2" path="res://_/script/unstored/player_to_game/labtv_tbio_listener_player_to_game_instance.gd" id="1_qtybp"]
+[ext_resource type="Script" uid="uid://btq0mekd8c5tq" path="res://_/script/unstored/load_next_level/labtv_load_next_following_level.gd" id="2_2pxdx"]
+[ext_resource type="Theme" uid="uid://bninle6lrfb2n" path="res://_/theme/theme_label_in_level.tres" id="3_244s3"]
+
+[sub_resource type="Environment" id="Environment_2pxdx"]
+background_mode = 1
+
 [node name="Level0017MicroBit5x5Float" type="Node3D" unique_id=547574125]
+
+[node name="LabTvLvl0017VictoryCondition" type="Node" parent="." unique_id=448456902 node_paths=PackedStringArray("_load_next_level")]
+script = ExtResource("1_cndcb")
+_load_next_level = NodePath("LabTvLoadPreviousNextFollowingLevel")
+metadata/_custom_type_script = "uid://c27jcuwnup1jt"
+
+[node name="LabTvLoadPreviousNextFollowingLevel" type="Node" parent="LabTvLvl0017VictoryCondition" unique_id=2050671016]
+script = ExtResource("2_2pxdx")
+_next_level_to_load = "uid://bv3gnd1s3osfe"
+metadata/_custom_type_script = "uid://btq0mekd8c5tq"
+
+[node name="LabTvTbioListenerPlayerToGameInstance" type="Node" parent="." unique_id=401852365]
+script = ExtResource("1_qtybp")
+metadata/_custom_type_script = "uid://c0donfqbislt2"
+
+[node name="MicroBitShapeAndLeds5x5" parent="." unique_id=1634930241 instance=ExtResource("1_0cc8t")]
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=673099746]
+transform = Transform3D(0.9983493, 0.024086986, -0.05213932, 0.042620357, 0.29782283, 0.9536694, 0.038499277, -0.9543173, 0.29630452, 0.017307915, 0.035762783, -0.008939865)
+environment = SubResource("Environment_2pxdx")
+near = 0.001
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1840674604]
+transform = Transform3D(0.9398281, 0, -0.3416477, 0.19606596, 0.818937, 0.5393518, 0.27978796, -0.5738834, 0.76966006, -0.016918, 0.026708081, 0.03811268)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1854786313]
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=422485864]
+anchors_preset = -1
+anchor_left = 0.045
+anchor_top = 0.193
+anchor_right = 0.13000001
+anchor_bottom = 0.344
+offset_left = 0.3999977
+offset_top = 0.039993286
+offset_right = 0.59999084
+offset_bottom = 0.31999207
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/ColorRect" unique_id=193767131]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.1
+anchor_top = 0.1
+anchor_right = 0.9
+anchor_bottom = 0.9
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=853864958]
+offset_right = 40.0
+offset_bottom = 23.0
+theme = ExtResource("3_244s3")
+text = "Hint: Border around 50%,  Center 100%, Rest 0%"
+
+[connection signal="on_byte_request_player_to_game_instance" from="LabTvTbioListenerPlayerToGameInstance" to="MicroBitShapeAndLeds5x5" method="set_from_packed_byte_array"]
+[connection signal="on_byte_request_player_to_game_instance" from="LabTvTbioListenerPlayerToGameInstance" to="MicroBitShapeAndLeds5x5" method="refresh_leds_texture" unbinds=1]
+[connection signal="on_texture_updated" from="MicroBitShapeAndLeds5x5/MicroBitLeds5x5/Code/IotMicroBitSet5x5LedsTexture" to="CanvasLayer/ColorRect/TextureRect" method="set_texture"]
+
+[editable path="MicroBitShapeAndLeds5x5"]
+[editable path="MicroBitShapeAndLeds5x5/MicroBitShape"]
+[editable path="MicroBitShapeAndLeds5x5/MicroBitLeds5x5"]

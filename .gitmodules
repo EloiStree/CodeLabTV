@@ -64,3 +64,6 @@
 [submodule "addons/2026_04_12_gdp_vibed_laser_cut_shader"]
 	path = addons/2026_04_12_gdp_vibed_laser_cut_shader
 	url = https://github.com/EloiStree/2026_04_12_gdp_vibed_laser_cut_shader.git
+[submodule "addons/2026_03_20_gdp_hello_micro_bit"]
+	path = addons/2026_03_20_gdp_hello_micro_bit
+	url = https://github.com/EloiStree/2026_03_20_gdp_hello_micro_bit.git
