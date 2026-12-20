@@ -1,6 +1,28 @@
 [gd_scene format=3 uid="uid://cjrrisco5xo51"]
 
+[ext_resource type="PackedScene" uid="uid://ce8uv8ubhmr7r" path="res://addons/2026_04_11_gdp_learn_with_sensors/assets/3d/temp_3d/matrix_nxn_hub75/16x16/scene/prefab/prefab_green_cross_rgb_flat_1x1_dot_16x16.tscn" id="1_qxi8r"]
+[ext_resource type="Script" uid="uid://c0donfqbislt2" path="res://_/script/unstored/player_to_game/labtv_tbio_listener_player_to_game_instance.gd" id="1_vlxfj"]
+
+[sub_resource type="Environment" id="Environment_wsjab"]
+background_mode = 1
+background_color = Color(0.09375, 0.09375, 0.09375, 1)
+
 [node name="Level0019GreenCrossMatrix" type="Node3D" unique_id=932104124]
 
-[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1198815925]
-color = Color(0.1353147, 1, 0.73432624, 1)
+[node name="LabTvTbioListenerPlayerToGameInstance" type="Node" parent="." unique_id=1735608676]
+script = ExtResource("1_vlxfj")
+metadata/_custom_type_script = "uid://c0donfqbislt2"
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1075482123]
+transform = Transform3D(0.955601, 0.06200823, -0.28806555, 0.26267135, 0.26375574, 0.9281362, 0.13353106, -0.96259433, 0.23575746, 0.5974295, 1.2414683, -0.503438)
+environment = SubResource("Environment_wsjab")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=290858247]
+transform = Transform3D(0.7789751, 0.27952752, -0.5613039, 0, 0.89514333, 0.44577843, 0.6270548, -0.3472503, 0.6972944, -0.7947323, 0.08934307, -0.028020142)
+
+[node name="GreenCrossRgbFlat1x1Dot16x16" parent="." unique_id=151262438 instance=ExtResource("1_qxi8r")]
+
+[node name="DirectionalLight3D2" type="DirectionalLight3D" parent="." unique_id=369673572]
+transform = Transform3D(0.8232942, 0, -0.5676149, 0.30150375, 0.8472612, 0.4373146, 0.48091805, -0.53117657, 0.6975452, 0, 0, 0)
+
+[connection signal="on_byte_request_player_to_game_instance" from="LabTvTbioListenerPlayerToGameInstance" to="GreenCrossRgbFlat1x1Dot16x16" method="set_with_packed_byte_array"]

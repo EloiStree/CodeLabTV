@@ -4,11 +4,9 @@
 [ext_resource type="PackedScene" uid="uid://1f6phpjj7pl0" path="res://_/scene/prefab/labtv_canvas_prefab_2d_level_info.tscn" id="2_i14gn"]
 [ext_resource type="FontFile" uid="uid://yqo88k0jdcgp" path="res://addons/2025_01_01_gdp_square_color_telemetry/font/vertical_6_bits_b64.ttf" id="3_5248u"]
 [ext_resource type="Theme" uid="uid://bninle6lrfb2n" path="res://_/theme/theme_label_in_level.tres" id="3_ihff8"]
-[ext_resource type="FontFile" path="res://addons/2025_01_01_gdp_square_color_telemetry/font/font_four_bits_rgb_bcei_to_eight_bits.ttf" id="4_51jev"]
 [ext_resource type="FontFile" uid="uid://cb1fdm4r50fes" path="res://addons/2025_01_01_gdp_square_color_telemetry/font/vertical_4_bits_a_to_p.ttf" id="4_b5moo"]
-[ext_resource type="FontFile" path="res://addons/2025_01_01_gdp_square_color_telemetry/font/font_vertical_byte_from_b58_0Aa.ttf" id="5_16itq"]
 [ext_resource type="Script" uid="uid://q1yl26djylu5" path="res://addons/2025_01_01_gdp_square_color_telemetry/script/colormetry_packed_byte_to_text_emit.gd" id="6_pskts"]
-[ext_resource type="FontFile" path="res://_/scene/levels/level_0011_font/font_barcode_fre3of9x.ttf" id="6_qhq22"]
+[ext_resource type="FontFile" uid="uid://b8t8ynffo7e8c" path="res://addons/2025_01_01_gdp_square_color_telemetry/font/font_barcode_fre3of9x.ttf" id="6_qhq22"]
 [ext_resource type="Script" uid="uid://c0donfqbislt2" path="res://_/script/unstored/player_to_game/labtv_tbio_listener_player_to_game_instance.gd" id="7_51jev"]
 [ext_resource type="FontFile" uid="uid://dpibo14ibvg6f" path="res://_/scene/levels/level_0011_font/xbox_360_on_of_input.ttf" id="9_mos12"]
 
@@ -185,18 +183,6 @@ layout_mode = 2
 theme = ExtResource("3_ihff8")
 text = " abcdefghijklmnop"
 
-[node name="Label Font No Color" type="Label" parent="CanvasLayer/VBoxContainer" unique_id=1453311971]
-layout_mode = 2
-theme_override_fonts/font = ExtResource("4_51jev")
-theme_override_font_sizes/font_size = 32
-text = " abcdefghijklmnop "
-
-[node name="Label B58" type="Label" parent="CanvasLayer/VBoxContainer" unique_id=1653400427]
-layout_mode = 2
-theme_override_fonts/font = ExtResource("5_16itq")
-theme_override_font_sizes/font_size = 48
-text = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"
-
 [node name="Label Bar Code" type="Label" parent="CanvasLayer/VBoxContainer" unique_id=1104722208]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("6_qhq22")
@@ -223,7 +209,7 @@ metadata/_custom_type_script = "uid://c0donfqbislt2"
 
 [node name="ColormetryPackedByteToTextEmit" type="Node" parent="LabTvTbioListenerPlayerToGameInstance" unique_id=1162860036 node_paths=PackedStringArray("_labels")]
 script = ExtResource("6_pskts")
-_labels = [NodePath("../../CanvasLayer/VBoxContainer/Label B58"), NodePath("../../CanvasLayer/VBoxContainer/Label Bar Code"), NodePath("../../CanvasLayer/VBoxContainer/Label Vertical Base64 6Bit"), NodePath("../../CanvasLayer/VBoxContainer/Label Font No Color"), NodePath("../../CanvasLayer/VBoxContainer/Label Text Display"), NodePath("../../CanvasLayer/Label Char")]
+_labels = [NodePath("../../CanvasLayer/VBoxContainer/Label Bar Code"), NodePath("../../CanvasLayer/VBoxContainer/Label Vertical Base64 6Bit"), NodePath("../../CanvasLayer/VBoxContainer/Label Text Display"), NodePath("../../CanvasLayer/Label Char")]
 metadata/_custom_type_script = "uid://q1yl26djylu5"
 
 [connection signal="timeout" from="LabTvLoadPreviousNextFollowingLevel/Timer" to="LabTvLoadPreviousNextFollowingLevel" method="load_previous_level_with_inspector_delay"]
