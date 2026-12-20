@@ -1,3 +1,24 @@
+Wiki: https://github.com/EloiStree/WikiCodeLabTV/releases
+
+Solution
+- Python: https://github.com/EloiStree/SolutionCodeLabTV/tree/python
+- Godot: https://github.com/EloiStree/SolutionCodeLabTV/tree/godot
+- Rust: https://github.com/EloiStree/SolutionCodeLabTV/tree/rust
+- C#: https://github.com/EloiStree/SolutionCodeLabTV/tree/csharp
+
+Download the game:    
+https://github.com/EloiStree/CodeLabTV/releases   
+
+Download the code
+```
+git clone --recursive https://github.com/EloiStree/CodeLabTV.git
+cd CodeLabTV
+git submodule foreach 'git switch main'
+```
+
+
+Download the code
+
 **Ideal Workflow:** [Create for TV](https://github.com/EloiStree/CodeLabTV) > [Test on XR](https://github.com/EloiStree/CodeLabXR)  > [Tournament in Cinema](https://github.com/EloiStree/CodeLabCinema)
 
 **Coded:** On Steam Machine 📦   
@@ -28,14 +49,6 @@ The code Lab XR is an introduction to tournament in cinema.
 
 
 ----------
-
-Clone on your computer:
-```
-git clone --recursive https://github.com/EloiStree/CodeLabTV.git
-cd CodeLabTV
-git submodule foreach 'git switch main'
-
-```
 
  
  
