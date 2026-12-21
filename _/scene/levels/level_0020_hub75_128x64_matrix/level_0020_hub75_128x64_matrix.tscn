@@ -1,3 +1,34 @@
 [gd_scene format=3 uid="uid://ddbrbo28s2she"]
 
+[ext_resource type="Script" uid="uid://btq0mekd8c5tq" path="res://_/script/unstored/load_next_level/labtv_load_next_following_level.gd" id="1_cesxn"]
+[ext_resource type="Script" uid="uid://c0donfqbislt2" path="res://_/script/unstored/player_to_game/labtv_tbio_listener_player_to_game_instance.gd" id="1_ub13s"]
+[ext_resource type="PackedScene" uid="uid://bt66rw4tuakyn" path="res://addons/2026_04_11_gdp_learn_with_sensors/assets/3d/temp_3d/matrix_nxn_hub75/128x64/prefab_matrix_led_rgb_flat_1x1_dot_128x64.tscn" id="2_cesxn"]
+
+[sub_resource type="Environment" id="Environment_dcu37"]
+background_mode = 1
+background_color = Color(0.09765625, 0.09765625, 0.09765625, 1)
+
 [node name="Level0020Hub75128x64Matrix" type="Node3D" unique_id=1934858280]
+
+[node name="LabTvLoadPreviousNextFollowingLevel" type="Node" parent="." unique_id=151527264]
+script = ExtResource("1_cesxn")
+_previous_level_to_load = "uid://cjrrisco5xo51"
+metadata/_custom_type_script = "uid://btq0mekd8c5tq"
+
+[node name="LabTvTbioListenerPlayerToGameInstance" type="Node" parent="." unique_id=338752140]
+script = ExtResource("1_ub13s")
+metadata/_custom_type_script = "uid://c0donfqbislt2"
+
+[node name="MatrixLedRgbFlat1x1Dot128x64" parent="." unique_id=818438037 instance=ExtResource("2_cesxn")]
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1913897365]
+transform = Transform3D(1, 0, 0, 0, 0.06383324, 0.99796057, 0, -0.99796057, 0.06383324, 0.9822204, 0.9828043, -0.4352063)
+environment = SubResource("Environment_dcu37")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=842265891]
+transform = Transform3D(1, 0, 0, 0, -0.85408294, 0.52013725, 0, -0.52013725, -0.85408294, 0, 0, 0)
+
+[connection signal="on_byte_request_player_to_game_instance" from="LabTvTbioListenerPlayerToGameInstance" to="MatrixLedRgbFlat1x1Dot128x64/Code/IotMatrixNxNChangeLedsTextureOnMaterial" method="set_next_frame_with_packed_byte_array"]
+[connection signal="on_byte_request_player_to_game_instance" from="LabTvTbioListenerPlayerToGameInstance" to="MatrixLedRgbFlat1x1Dot128x64/Code/IotMatrixNxNChangeLedsTextureOnMaterial" method="refresh_texture_with_temporary_color_array" unbinds=1]
+
+[editable path="MatrixLedRgbFlat1x1Dot128x64"]

@@ -2,6 +2,8 @@
 
 [ext_resource type="PackedScene" uid="uid://ce8uv8ubhmr7r" path="res://addons/2026_04_11_gdp_learn_with_sensors/assets/3d/temp_3d/matrix_nxn_hub75/16x16/scene/prefab/prefab_green_cross_rgb_flat_1x1_dot_16x16.tscn" id="1_qxi8r"]
 [ext_resource type="Script" uid="uid://c0donfqbislt2" path="res://_/script/unstored/player_to_game/labtv_tbio_listener_player_to_game_instance.gd" id="1_vlxfj"]
+[ext_resource type="PackedScene" uid="uid://1f6phpjj7pl0" path="res://_/scene/prefab/labtv_canvas_prefab_2d_level_info.tscn" id="3_t22hm"]
+[ext_resource type="Theme" uid="uid://bninle6lrfb2n" path="res://_/theme/theme_label_in_level.tres" id="4_dcu37"]
 
 [sub_resource type="Environment" id="Environment_wsjab"]
 background_mode = 1
@@ -14,15 +16,37 @@ script = ExtResource("1_vlxfj")
 metadata/_custom_type_script = "uid://c0donfqbislt2"
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1075482123]
-transform = Transform3D(0.955601, 0.06200823, -0.28806555, 0.26267135, 0.26375574, 0.9281362, 0.13353106, -0.96259433, 0.23575746, 0.5974295, 1.2414683, -0.503438)
+transform = Transform3D(0.955601, 0.06200823, -0.28806555, 0.26267135, 0.26375574, 0.9281362, 0.13353106, -0.96259433, 0.23575746, 0.41556415, 1.8274317, -0.35459647)
 environment = SubResource("Environment_wsjab")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=290858247]
 transform = Transform3D(0.7789751, 0.27952752, -0.5613039, 0, 0.89514333, 0.44577843, 0.6270548, -0.3472503, 0.6972944, -0.7947323, 0.08934307, -0.028020142)
 
 [node name="GreenCrossRgbFlat1x1Dot16x16" parent="." unique_id=151262438 instance=ExtResource("1_qxi8r")]
+_led_color_high = Color(0, 1, 0.12173247, 1)
+_led_color_low = Color(0.11879509, 0.2, 0.11881995, 1)
 
 [node name="DirectionalLight3D2" type="DirectionalLight3D" parent="." unique_id=369673572]
 transform = Transform3D(0.8232942, 0, -0.5676149, 0.30150375, 0.8472612, 0.4373146, 0.48091805, -0.53117657, 0.6975452, 0, 0, 0)
 
+[node name="Lab TV Canvas Prefab2D Level Info" parent="." unique_id=364436903 instance=ExtResource("3_t22hm")]
+
+[node name="Level Title" parent="Lab TV Canvas Prefab2D Level Info/Lab TV Panel Prefab 2D Level Info" parent_id_path=PackedInt32Array(364436903, 255033233) index="0" unique_id=1332115022]
+text = "Level 0019: Unconventinoal Array"
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1542674812]
+
+[node name="Label Hint" type="Label" parent="CanvasLayer" unique_id=179121636]
+anchors_preset = -1
+anchor_right = 0.39018756
+anchor_bottom = 0.11661112
+offset_right = -0.44006348
+offset_bottom = 0.039993286
+theme = ExtResource("4_dcu37")
+text = "Hint: 160/1280/3840 bytes / yellow cross border"
+metadata/_edit_use_anchors_ = true
+
 [connection signal="on_byte_request_player_to_game_instance" from="LabTvTbioListenerPlayerToGameInstance" to="GreenCrossRgbFlat1x1Dot16x16" method="set_with_packed_byte_array"]
+
+[editable path="Lab TV Canvas Prefab2D Level Info"]
+[editable path="Lab TV Canvas Prefab2D Level Info/Lab TV Panel Prefab 2D Level Info"]

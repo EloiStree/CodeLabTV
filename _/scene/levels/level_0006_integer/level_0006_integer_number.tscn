@@ -10,10 +10,18 @@
 [ext_resource type="PackedScene" uid="uid://ccd25l5dy5exi" path="res://addons/2026_04_11_gdp_learn_with_sensors/feature/digit_display_8_segment/scene/prefab/prefab_iot_bean_digit_8_segment.tscn" id="5_lfccj"]
 [ext_resource type="Script" uid="uid://ffcngk6kxk7b" path="res://addons/2026_04_11_gdp_learn_with_sensors/feature/digit_display_8_segment/script/iot_facade_3d_group_of_digit_8_segement.gd" id="5_p2ea4"]
 
+[sub_resource type="Environment" id="Environment_ja3m5"]
+background_mode = 1
+
 [node name="Level0006Integer" type="Node3D" unique_id=559206746]
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=408743401]
 transform = Transform3D(1, 0, 0, 0, 0.4979222, 0.8672217, 0, -0.8672217, 0.4979222, 4.139639, 4.787472, 1.6050512)
+environment = SubResource("Environment_ja3m5")
+near = 0.001
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1649767141]
+transform = Transform3D(0.9612583, -0.18202506, -0.2070011, 0.27564937, 0.6347669, 0.7218646, 0, -0.75095797, 0.66034997, 0, 0, 1.5984964)
 
 [node name="LabTvTbioListenerPlayerToGameInstance" type="Node" parent="." unique_id=1307537190]
 script = ExtResource("1_age4k")
@@ -152,9 +160,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.600399, 0, -1.2663541)
 
 [node name="Digit8Segment Second1" parent="YearOfTheInteger" unique_id=163828437 instance=ExtResource("5_lfccj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.271019, 0, -1.2663541)
-
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1649767141]
-transform = Transform3D(0.9612583, -0.18202502, -0.20700105, 0.27564937, 0.63476706, 0.72186476, 0, -0.75095814, 0.66035014, 0, 0, 1.5984964)
 
 [connection signal="on_byte_request_player_to_game_instance" from="LabTvTbioListenerPlayerToGameInstance" to="LabTvTbioListenerPlayerToGameInstance/LabTvLvl0006DisplayIntegerAsBinary" method="push_in_packed_byte_array"]
 [connection signal="on_byte_request_player_to_game_instance" from="LabTvTbioListenerPlayerToGameInstance" to="LabTvTbioListenerPlayerToGameInstance/LabTvLvl0006PackLeIntToDateDigit" method="push_in_packed_byte_array"]

@@ -3,12 +3,12 @@
 importer="font_data_dynamic"
 type="FontFile"
 uid="uid://dpibo14ibvg6f"
-path="res://.godot/imported/xbox_360_on_of_input.ttf-1b8375f275fc1e885ee48fb17fd4e216.fontdata"
+path="res://.godot/imported/xbox_360_on_off_input.ttf-1c5f8f7db133133d4e9bf924411d1c16.fontdata"
 
 [deps]
 
-source_file="res://_/scene/levels/level_0011_font/xbox_360_on_of_input.ttf"
-dest_files=["res://.godot/imported/xbox_360_on_of_input.ttf-1b8375f275fc1e885ee48fb17fd4e216.fontdata"]
+source_file="res://_/scene/levels/level_0011_font/xbox_360_on_off_input.ttf"
+dest_files=["res://.godot/imported/xbox_360_on_off_input.ttf-1c5f8f7db133133d4e9bf924411d1c16.fontdata"]
 
 [params]
 

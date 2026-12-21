@@ -25,13 +25,14 @@ size = Vector3(0.06479263, 0.21237183, 0.046951294)
 
 [node name="Level0009FloatWheel" type="Node3D" unique_id=232638611]
 
-[node name="LabTVLevel0009VictoryCondition" type="Node" parent="." unique_id=1796007431]
+[node name="LabTVLevel0009VictoryCondition" type="Node" parent="." unique_id=1796007431 node_paths=PackedStringArray("_level_loader")]
 script = ExtResource("12_i5cjk")
+_level_loader = NodePath("LabTvLoadPreviousNextFollowingLevel")
 metadata/_custom_type_script = "uid://dbkj2kjcu4kwe"
 
 [node name="LabTvLoadPreviousNextFollowingLevel" type="Node" parent="LabTVLevel0009VictoryCondition" unique_id=7825411]
 script = ExtResource("2_l0opx")
-_next_level_to_load = "uid://sthmnmdsj5w8"
+_next_level_to_load = "uid://cjrrisco5xo51"
 metadata/_custom_type_script = "uid://btq0mekd8c5tq"
 
 [node name="LabTvTbioListenerPlayerToGameInstance" type="Node" parent="." unique_id=1804005853]
@@ -134,10 +135,23 @@ theme = ExtResource("10_vmql5")
 text = "*"
 metadata/_edit_use_anchors_ = true
 
+[node name="Label State Index" type="Label" parent="CanvasLayer" unique_id=2091967936]
+anchors_preset = -1
+anchor_left = 0.65625
+anchor_top = 0.023611112
+anchor_right = 0.98078126
+anchor_bottom = 0.096111104
+offset_right = 0.5999756
+offset_bottom = -0.20000076
+theme = ExtResource("10_vmql5")
+text = "0"
+horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
+
 [node name="Lab TV Canvas Prefab2D Level Info" parent="." unique_id=364436903 instance=ExtResource("11_8i7b4")]
 
 [node name="Level Title" parent="Lab TV Canvas Prefab2D Level Info/Lab TV Panel Prefab 2D Level Info" parent_id_path=PackedInt32Array(364436903, 255033233) index="0" unique_id=1332115022]
-text = "Level 0008: Float and wheels"
+text = "Level 0009: Float and wheels"
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1622087566]
 transform = Transform3D(0.8317313, 0.2677704, -0.4863354, 0, 0.8759983, 0.48231414, 0.55517846, -0.40115574, 0.72859514, 0, 0.093795404, 0.067454755)
@@ -165,6 +179,7 @@ mesh = SubResource("BoxMesh_l0opx")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.022804067, 0, 0.03296852)
 mesh = ExtResource("12_16kej")
 
+[connection signal="on_display_victory_index_as_string" from="LabTVLevel0009VictoryCondition" to="CanvasLayer/Label State Index" method="set_text"]
 [connection signal="on_byte_request_player_to_game_instance" from="LabTvTbioListenerPlayerToGameInstance" to="LabTvTbioListenerPlayerToGameInstance/LabTVLevel0009ByteAsTwoFloats" method="push_in_packed_byte_array"]
 [connection signal="on_left_right_motor_value_received" from="LabTvTbioListenerPlayerToGameInstance/LabTVLevel0009ByteAsTwoFloats" to="LabTVLevel0009VictoryCondition" method="push_in_two_float"]
 [connection signal="on_left_right_motor_value_received" from="LabTvTbioListenerPlayerToGameInstance/LabTVLevel0009ByteAsTwoFloats" to="LabTvTbioListenerPlayerToGameInstance/LabTVLevel0009RotateWheelsWithTwoFloat" method="set_left_right_wheels"]

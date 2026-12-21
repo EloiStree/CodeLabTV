@@ -1,3 +1,26 @@
 [gd_scene format=3 uid="uid://cxbaargflj0b8"]
 
+[ext_resource type="Script" uid="uid://c0donfqbislt2" path="res://_/script/unstored/player_to_game/labtv_tbio_listener_player_to_game_instance.gd" id="1_l8s6h"]
+[ext_resource type="Script" uid="uid://btq0mekd8c5tq" path="res://_/script/unstored/load_next_level/labtv_load_next_following_level.gd" id="2_e32g1"]
+
+[sub_resource type="TorusMesh" id="TorusMesh_e32g1"]
+
 [node name="Level0021Hue360" type="Node3D" unique_id=889340293]
+
+[node name="LabTvTbioListenerPlayerToGameInstance" type="Node" parent="." unique_id=53635942]
+script = ExtResource("1_l8s6h")
+metadata/_custom_type_script = "uid://c0donfqbislt2"
+
+[node name="LabTvLoadPreviousNextFollowingLevel" type="Node" parent="." unique_id=205874107]
+script = ExtResource("2_e32g1")
+metadata/_custom_type_script = "uid://btq0mekd8c5tq"
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=34309228]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 1.2524139, -5.474475e-08)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1174559181]
+transform = Transform3D(0.9488462, 0, -0.31573856, 0.26602304, 0.5386305, 0.79944295, 0.17006642, -0.8425421, 0.5110775, 0, 0.6223475, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=2052286684]
+transform = Transform3D(0.41082358, 0, 0, 0, 0.14666092, 0, 0, 0, 0.36145985, 0, -0.23012769, 0)
+mesh = SubResource("TorusMesh_e32g1")

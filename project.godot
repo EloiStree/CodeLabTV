@@ -12,7 +12,7 @@ config_version=5
 
 config/name="Code Lab TV"
 config/description="An application to learn code from mini game on Android TVs. No input, only code."
-config/version="2026.7.31"
+config/version="2026.12.20"
 run/main_scene="uid://7xjq4lq55ovt"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 boot_splash/bg_color=Color(0.08235294, 0.08235294, 0.08235294, 0)

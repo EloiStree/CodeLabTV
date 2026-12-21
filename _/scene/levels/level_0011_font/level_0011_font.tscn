@@ -8,7 +8,7 @@
 [ext_resource type="Script" uid="uid://q1yl26djylu5" path="res://addons/2025_01_01_gdp_square_color_telemetry/script/colormetry_packed_byte_to_text_emit.gd" id="6_pskts"]
 [ext_resource type="FontFile" uid="uid://b8t8ynffo7e8c" path="res://addons/2025_01_01_gdp_square_color_telemetry/font/font_barcode_fre3of9x.ttf" id="6_qhq22"]
 [ext_resource type="Script" uid="uid://c0donfqbislt2" path="res://_/script/unstored/player_to_game/labtv_tbio_listener_player_to_game_instance.gd" id="7_51jev"]
-[ext_resource type="FontFile" uid="uid://dpibo14ibvg6f" path="res://_/scene/levels/level_0011_font/xbox_360_on_of_input.ttf" id="9_mos12"]
+[ext_resource type="FontFile" uid="uid://dpibo14ibvg6f" path="res://_/scene/levels/level_0011_font/xbox_360_on_off_input.ttf" id="9_mos12"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_51jev"]
 
