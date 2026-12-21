@@ -68,6 +68,8 @@ The first challenge starts in the main menu, where you must send a "Hello, World
   
 _Following the same philosophy, [CodeLabCinema](https://github.com/EloiStree/CodeLabCinema) is designed for games with 16 to 256 players on a single screen, making it ideal for organizing coding tournaments and multiplayer events in cinema venues._    
 
+_You need to play [CodeLabTV](https://github.com/EloiStree/CodeLabTV) before [CodeLabCinema](https://github.com/EloiStree/CodeLabXR) and [CodeLabCinema](https://github.com/EloiStree/CodeLabCinema) because you need to learn how to send and received bytes to the games through WiFi_
+
 **Discord:** https://eloistree.github.io/r/discord   
 **GitHub Rlease:** ~https://github.com/EloiStree/CodeLabTV/releases~   
 **Itch.io:** https://eloistree.itch.io/codelabtv   
