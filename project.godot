@@ -26,6 +26,7 @@ boot_splash/minimum_display_time=1000
 PrefabLabtvSpaceToQuit="*uid://cyj4h7i3faf4n"
 PrefabEscapeToMenu="*uid://dgpojr82qxow4"
 LabtvPrefabNetworkBridgeTbio="*uid://b6gu80bku3grc"
+LabTvPrefabCheatCodeNextLevel="*uid://chm8rf6gunecj"
 
 [display]
 

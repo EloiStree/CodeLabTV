@@ -1,0 +1,144 @@
+[gd_scene format=3 uid="uid://djnwi7iignf23"]
+
+[ext_resource type="Script" uid="uid://btq0mekd8c5tq" path="res://_/script/unstored/load_next_level/labtv_load_next_following_level.gd" id="1_758n3"]
+[ext_resource type="Script" uid="uid://c0donfqbislt2" path="res://_/script/unstored/player_to_game/labtv_tbio_listener_player_to_game_instance.gd" id="1_gelr3"]
+[ext_resource type="PackedScene" uid="uid://drbtxia3cj2ct" path="res://addons/2026_04_11_gdp_learn_with_sensors/feature/step_motor/item/28_byj/prefab_sm_28_byj_body.tscn" id="1_t174t"]
+[ext_resource type="Script" uid="uid://duw3nw3ot4qm5" path="res://_/scene/levels/level_0032_step_motor_euler_rotation/lab_tv_level_0032_euler_yxz.gd" id="2_odbis"]
+[ext_resource type="Material" uid="uid://vvpb2shsq7de" path="res://_/scene/levels/level_0032_step_motor_euler_rotation/material_level_00032_black_plastic.tres" id="2_sotwe"]
+[ext_resource type="PackedScene" uid="uid://la4if14u182s" path="res://addons/2026_04_11_gdp_learn_with_sensors/feature/laser_module/3d/prefab_laser_module.tscn" id="3_gelr3"]
+[ext_resource type="Theme" uid="uid://bninle6lrfb2n" path="res://_/theme/theme_label_in_level.tres" id="6_odbis"]
+[ext_resource type="PackedScene" uid="uid://1f6phpjj7pl0" path="res://_/scene/prefab/labtv_canvas_prefab_2d_level_info.tscn" id="7_kfe8l"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_f805u"]
+size = Vector3(1, 1, 1.0161133)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_t174t"]
+shading_mode = 0
+albedo_color = Color(1, 0, 0.14736366, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_t174t"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_odbis"]
+size = Vector3(1, 0.4404297, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gelr3"]
+albedo_color = Color(1, 0, 0.11635113, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_t174t"]
+material = SubResource("StandardMaterial3D_gelr3")
+
+[node name="Level0032StepMotorEulerRotation" type="Node3D" unique_id=780285244]
+
+[node name="LabTvLoadPreviousNextFollowingLevel" type="Node" parent="." unique_id=264052680]
+script = ExtResource("1_758n3")
+_next_level_to_load = "uid://c168g2fbum8um"
+metadata/_custom_type_script = "uid://btq0mekd8c5tq"
+
+[node name="LabTvTbioListenerPlayerToGameInstance" type="Node" parent="." unique_id=1419057976]
+script = ExtResource("1_gelr3")
+metadata/_custom_type_script = "uid://c0donfqbislt2"
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=232005121]
+transform = Transform3D(1, 0, 0, 0, 0.8340781, 0.5516465, 0, -0.5516465, 0.8340781, 0, 0.15668218, 0.12454204)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1811682729]
+
+[node name="LearnEulerWithStepMotor XYZ" type="Node3D" parent="." unique_id=933948121]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+
+[node name="LabTVLevel0032EulerYXZ" type="Node" parent="LearnEulerWithStepMotor XYZ" unique_id=1390272543 node_paths=PackedStringArray("_rotation_node_y", "_rotation_node_x", "_rotation_node_z")]
+script = ExtResource("2_odbis")
+_rotation_node_y = NodePath("../VerticalAxisY")
+_rotation_node_x = NodePath("../VerticalAxisY/HorizontalAxisX")
+_rotation_node_z = NodePath("../VerticalAxisY/HorizontalAxisX/FrontAxisZ")
+_step_x = 90
+_use_process_for_debugging = true
+metadata/_custom_type_script = "uid://duw3nw3ot4qm5"
+
+[node name="Mesh" type="Node3D" parent="LearnEulerWithStepMotor XYZ" unique_id=1020295883]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.3283064e-10)
+
+[node name="prefab_sm_28byj_body" parent="LearnEulerWithStepMotor XYZ/Mesh" unique_id=1665543974 instance=ExtResource("1_t174t")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.0077337846, 2.3283064e-10)
+
+[node name="VerticalAxisY" type="Node3D" parent="LearnEulerWithStepMotor XYZ" unique_id=1377831061]
+
+[node name="Mesh" type="Node3D" parent="LearnEulerWithStepMotor XYZ/VerticalAxisY" unique_id=771173599]
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="LearnEulerWithStepMotor XYZ/VerticalAxisY/Mesh" unique_id=1363209959]
+transform = Transform3D(0.039794352, 0, 0, 0, 0.011955125, 0.0008378844, 0, -0.000622506, 0.016091432, 0.01658849, 0.0016124994, -0.00014402432)
+material_override = ExtResource("2_sotwe")
+mesh = SubResource("BoxMesh_f805u")
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="LearnEulerWithStepMotor XYZ/VerticalAxisY/Mesh" unique_id=530693092]
+transform = Transform3D(0.017044056, 0, 0, 0, 0.052906625, 0.0008378844, 0, -0.0027548594, 0.016091432, 0.039987847, 0.0226393, -0.0012388946)
+material_override = ExtResource("2_sotwe")
+mesh = SubResource("BoxMesh_f805u")
+
+[node name="prefab_sm_28byj_body2" parent="LearnEulerWithStepMotor XYZ/VerticalAxisY/Mesh" unique_id=811382002 instance=ExtResource("1_t174t")]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, -2.220446e-16, 1, 0.03222412, 0.070261836, -3.619789e-10)
+
+[node name="HorizontalAxisX" type="Node3D" parent="LearnEulerWithStepMotor XYZ/VerticalAxisY" unique_id=611973832]
+transform = Transform3D(1, 0, 0, 0, 0.9986471, 0.051999766, 0, -0.051999766, 0.9986471, 0, 0.07060945, 0)
+
+[node name="Mesh" type="Node3D" parent="LearnEulerWithStepMotor XYZ/VerticalAxisY/HorizontalAxisX" unique_id=1611540829]
+
+[node name="prefab_sm_28byj_body3" parent="LearnEulerWithStepMotor XYZ/VerticalAxisY/HorizontalAxisX/Mesh" unique_id=1411187203 instance=ExtResource("1_t174t")]
+transform = Transform3D(1.9106855e-15, 4.371139e-08, -1, 1, -4.4703484e-08, -2.220446e-16, -4.4703484e-08, -1, -4.371139e-08, -2.6077032e-08, -0.00085408986, 0.024654392)
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="LearnEulerWithStepMotor XYZ/VerticalAxisY/HorizontalAxisX/Mesh" unique_id=1619597693]
+transform = Transform3D(0.05924902, 0, 0, 0, 0.0024400747, 1.1641532e-10, 0, -1.4551915e-11, 0.0285552, 0.002552527, -0.008896124, 0.042833023)
+material_override = ExtResource("2_sotwe")
+mesh = SubResource("BoxMesh_f805u")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="LearnEulerWithStepMotor XYZ/VerticalAxisY/HorizontalAxisX/Mesh" unique_id=1056167576]
+transform = Transform3D(0.021157946, 0, 0, 0, 0.0024400747, 0, 0, -1.4551915e-11, 0.046857655, 0.021715425, -0.008896124, 0.004563257)
+material_override = ExtResource("2_sotwe")
+mesh = SubResource("BoxMesh_f805u")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="LearnEulerWithStepMotor XYZ/VerticalAxisY/HorizontalAxisX/Mesh" unique_id=2017409250]
+transform = Transform3D(0.0072299, 0, 0, 0, 0.015369194, 0, 0, -5.820766e-11, 0.016113237, 0.025312703, -0.0030493364, -0.00019475841)
+material_override = ExtResource("2_sotwe")
+mesh = SubResource("BoxMesh_f805u")
+
+[node name="FrontAxisZ" type="Node3D" parent="LearnEulerWithStepMotor XYZ/VerticalAxisY/HorizontalAxisX" unique_id=1139770824]
+
+[node name="Mesh" type="Node3D" parent="LearnEulerWithStepMotor XYZ/VerticalAxisY/HorizontalAxisX/FrontAxisZ" unique_id=214238573]
+
+[node name="prefab_laser_module" parent="LearnEulerWithStepMotor XYZ/VerticalAxisY/HorizontalAxisX/FrontAxisZ/Mesh" unique_id=1016990913 instance=ExtResource("3_gelr3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.00020195544, 0)
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="LearnEulerWithStepMotor XYZ/VerticalAxisY/HorizontalAxisX/FrontAxisZ/Mesh/prefab_laser_module" unique_id=925004753]
+transform = Transform3D(0.001, 0, 0, 0, 0.001, 0, 0, 0, 1, 0, 0, -0.4923738)
+material_override = SubResource("StandardMaterial3D_t174t")
+mesh = SubResource("BoxMesh_t174t")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LearnEulerWithStepMotor XYZ/VerticalAxisY/HorizontalAxisX/FrontAxisZ/Mesh" unique_id=155370302]
+transform = Transform3D(0.019522782, 0, 0, 0, 0.005970126, 0, 0, 0, 0.019670492, 0, -0.006658107, 0.0073466357)
+material_override = ExtResource("2_sotwe")
+mesh = SubResource("BoxMesh_odbis")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="LearnEulerWithStepMotor XYZ/VerticalAxisY/HorizontalAxisX/FrontAxisZ/Mesh" unique_id=505785233]
+transform = Transform3D(0.008398528, 0, 0, 0, 0.021482347, 0, 0, 0, 0.0085428255, 0, -0.003703639, 0.01899897)
+material_override = ExtResource("2_sotwe")
+mesh = SubResource("BoxMesh_odbis")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=738095878]
+transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, 0.1194458, 0.117614746, -0.15209961)
+mesh = SubResource("SphereMesh_t174t")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1851208597]
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=1787565593]
+offset_right = 40.0
+offset_bottom = 23.0
+theme = ExtResource("6_odbis")
+text = "Hint: Aim at the red dot."
+
+[node name="Lab TV Canvas Prefab2D Level Info" parent="." unique_id=364436903 instance=ExtResource("7_kfe8l")]
+
+[node name="Level Title" parent="Lab TV Canvas Prefab2D Level Info/Lab TV Panel Prefab 2D Level Info" parent_id_path=PackedInt32Array(364436903, 255033233) index="0" unique_id=1332115022]
+text = "Level 00032: Euler XYZ"
+
+[editable path="Lab TV Canvas Prefab2D Level Info"]
+[editable path="Lab TV Canvas Prefab2D Level Info/Lab TV Panel Prefab 2D Level Info"]

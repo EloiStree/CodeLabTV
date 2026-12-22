@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://chm8rf6gunecj"]
+
+[ext_resource type="Script" uid="uid://dmpxvhpyggkgp" path="res://_/scene/autoload/cheat_code_next_level/lab_tv_cheat_code_next_level.gd" id="1_pd6kg"]
+
+[node name="LabTvPrefabCheatCodeNextLevel" type="Node" unique_id=971510395]
+script = ExtResource("1_pd6kg")

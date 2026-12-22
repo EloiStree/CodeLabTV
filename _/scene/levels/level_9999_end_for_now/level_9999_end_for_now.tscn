@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://c168g2fbum8um"]
+
+[ext_resource type="Script" uid="uid://c0donfqbislt2" path="res://_/script/unstored/player_to_game/labtv_tbio_listener_player_to_game_instance.gd" id="1_nooqm"]
+[ext_resource type="PackedScene" uid="uid://1f6phpjj7pl0" path="res://_/scene/prefab/labtv_canvas_prefab_2d_level_info.tscn" id="2_8gbqo"]
+[ext_resource type="FontFile" uid="uid://xjljfqh8tl5o" path="res://_/font/impact/impact.ttf" id="2_41gny"]
+
+[sub_resource type="Theme" id="Theme_jy8p6"]
+default_font = ExtResource("2_41gny")
+default_font_size = 46
+
+[node name="Level9999EndForNow" type="Node3D" unique_id=1033127588]
+
+[node name="LabTvTbioListenerPlayerToGameInstance" type="Node" parent="." unique_id=1578885930]
+script = ExtResource("1_nooqm")
+metadata/_custom_type_script = "uid://c0donfqbislt2"
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1140641043]
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=761196509]
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 0.84700006
+offset_bottom = 0.15997314
+theme = SubResource("Theme_jy8p6")
+text = "You have reached the end of the current game.
+
+Send the GUID bytes in a sized of 12345 byte array.
+It is the cheat code to load level...
+
+And the secrets one ;)"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Lab TV Canvas Prefab2D Level Info" parent="." unique_id=364436903 instance=ExtResource("2_8gbqo")]
+
+[node name="Level Title" parent="Lab TV Canvas Prefab2D Level Info/Lab TV Panel Prefab 2D Level Info" parent_id_path=PackedInt32Array(364436903, 255033233) index="0" unique_id=1332115022]
+text = "Level 9999: To be continued..."
+
+[editable path="Lab TV Canvas Prefab2D Level Info"]
+[editable path="Lab TV Canvas Prefab2D Level Info/Lab TV Panel Prefab 2D Level Info"]
