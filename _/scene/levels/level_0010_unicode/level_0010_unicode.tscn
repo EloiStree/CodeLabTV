@@ -3,6 +3,17 @@
 [ext_resource type="Script" uid="uid://btq0mekd8c5tq" path="res://_/script/unstored/load_next_level/labtv_load_next_following_level.gd" id="1_lfr40"]
 [ext_resource type="Script" uid="uid://c0donfqbislt2" path="res://_/script/unstored/player_to_game/labtv_tbio_listener_player_to_game_instance.gd" id="1_neaad"]
 [ext_resource type="PackedScene" uid="uid://1f6phpjj7pl0" path="res://_/scene/prefab/labtv_canvas_prefab_2d_level_info.tscn" id="2_gtkdh"]
+[ext_resource type="Script" uid="uid://d1icg4nd0hjou" path="res://_/scene/levels/level_0010_unicode/script/lab_tv_level_0010_bytes_to_unicode.gd" id="2_tei0e"]
+[ext_resource type="Script" uid="uid://f1w7ev2a7pk0" path="res://_/scene/levels/level_0010_unicode/script/lab_tv_level_0010_subview_to_black_white_texture.gd" id="3_uqt3w"]
+[ext_resource type="Script" uid="uid://dcjfces0rcxqw" path="res://_/scene/levels/level_0010_unicode/script/lab_tv_level_0010_victory_condition.gd" id="3_yrs1r"]
+[ext_resource type="Script" uid="uid://digqpf6vdulrv" path="res://_/scene/levels/level_0010_unicode/script/lab_tv_level_0010_bytes_to_display_debug.gd" id="4_cw0j4"]
+[ext_resource type="Theme" uid="uid://bninle6lrfb2n" path="res://_/theme/theme_label_in_level.tres" id="5_8khyj"]
+[ext_resource type="PackedScene" uid="uid://cwnvghdliqos1" path="res://addons/2026_04_11_gdp_learn_with_sensors/assets/3d/temp_3d/matrix_nxn_hub75/16x16/scene/prefab/prefab_matrix_led_rgb_16x16_3d.tscn" id="8_yrs1r"]
+
+[sub_resource type="Environment" id="Environment_neaad"]
+background_mode = 1
+
+[sub_resource type="Environment" id="Environment_8khyj"]
 
 [node name="Level0010Unicode" type="Node3D" unique_id=222940959]
 
@@ -10,10 +21,24 @@
 script = ExtResource("1_neaad")
 metadata/_custom_type_script = "uid://c0donfqbislt2"
 
-[node name="LabTvLoadPreviousNextFollowingLevel" type="Node" parent="." unique_id=2108191361]
+[node name="LabTVLevel0010BytesToUnicode" type="Node" parent="LabTvTbioListenerPlayerToGameInstance" unique_id=1635319929]
+script = ExtResource("2_tei0e")
+metadata/_custom_type_script = "uid://d1icg4nd0hjou"
+
+[node name="LabTvLevel0010VictoryCondition" type="Node" parent="LabTvTbioListenerPlayerToGameInstance" unique_id=1593211438 node_paths=PackedStringArray("_load_scene_on_victory")]
+script = ExtResource("3_yrs1r")
+_load_scene_on_victory = NodePath("LabTvLoadPreviousNextFollowingLevel")
+metadata/_custom_type_script = "uid://dcjfces0rcxqw"
+
+[node name="LabTvLoadPreviousNextFollowingLevel" type="Node" parent="LabTvTbioListenerPlayerToGameInstance/LabTvLevel0010VictoryCondition" unique_id=1568867198]
 script = ExtResource("1_lfr40")
 _next_level_to_load = "uid://t0sc3wxf7uol"
 metadata/_custom_type_script = "uid://btq0mekd8c5tq"
+
+[node name="LabTvLevel0010BytesToDisplayDebug" type="Node" parent="LabTvTbioListenerPlayerToGameInstance" unique_id=1604666631 node_paths=PackedStringArray("_label_to_display")]
+script = ExtResource("4_cw0j4")
+_label_to_display = NodePath("../../CanvasLayer/Label Debug")
+metadata/_custom_type_script = "uid://digqpf6vdulrv"
 
 [node name="Timer" type="Timer" parent="." unique_id=596150085]
 one_shot = true
@@ -24,7 +49,106 @@ autostart = true
 [node name="Level Title" parent="Lab TV Canvas Prefab2D Level Info/Lab TV Panel Prefab 2D Level Info" parent_id_path=PackedInt32Array(364436903, 255033233) index="0" unique_id=1332115022]
 text = "Level 0010: Unicode"
 
-[connection signal="timeout" from="Timer" to="LabTvLoadPreviousNextFollowingLevel" method="load_previous_level_with_inspector_delay"]
+[node name="Camera3D" type="Camera3D" parent="." unique_id=957819771]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.10097343, 0, 0.42708245)
+environment = SubResource("Environment_neaad")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1682194158]
+
+[node name="Label Hint" type="Label" parent="CanvasLayer" unique_id=391888141]
+anchors_preset = -1
+anchor_right = 0.541
+anchor_bottom = 0.178
+offset_right = -0.47998047
+offset_bottom = -0.16000366
+theme = ExtResource("5_8khyj")
+theme_override_font_sizes/font_size = 73
+text = "Hint: 🍻 [123,243,1,0]"
+
+[node name="TextureRect16x16" type="TextureRect" parent="CanvasLayer" unique_id=1433395812]
+anchors_preset = -1
+anchor_left = 0.841
+anchor_right = 0.99500006
+anchor_bottom = 0.31100002
+offset_left = 3.5200195
+offset_right = -0.60009766
+offset_bottom = -4.468231
+expand_mode = 4
+stretch_mode = 4
+
+[node name="TextureRect8x8" type="TextureRect" parent="CanvasLayer" unique_id=453905321]
+anchors_preset = -1
+anchor_left = 0.6779375
+anchor_top = 0.011111111
+anchor_right = 0.7871876
+anchor_bottom = 0.14827779
+offset_left = 0.23999023
+offset_right = -0.60009766
+offset_bottom = 0.23999023
+expand_mode = 4
+stretch_mode = 4
+metadata/_edit_use_anchors_ = true
+
+[node name="Label Debug" type="Label" parent="CanvasLayer" unique_id=905308344]
+anchors_preset = -1
+anchor_top = 0.19744445
+anchor_right = 0.246
+anchor_bottom = 0.8430001
+offset_top = -0.16000366
+offset_right = 0.11999512
+offset_bottom = 0.039978027
+theme = ExtResource("5_8khyj")
+metadata/_edit_use_anchors_ = true
+
+[node name="Label3D" type="Label3D" parent="." unique_id=803251421]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.00037031248)
+text = "A"
+font_size = 80
+outline_size = 0
+
+[node name="SubViewport16x16" type="SubViewport" parent="." unique_id=936566054]
+size = Vector2i(16, 16)
+
+[node name="LabTvLevel0010SubviewToBlackWhiteTexture" type="Node" parent="SubViewport16x16" unique_id=1915983160 node_paths=PackedStringArray("_subview_node", "_texture_rectangle")]
+script = ExtResource("3_uqt3w")
+_subview_node = NodePath("..")
+_texture_rectangle = NodePath("../../CanvasLayer/TextureRect16x16")
+metadata/_custom_type_script = "uid://f1w7ev2a7pk0"
+
+[node name="Camera3D" type="Camera3D" parent="SubViewport16x16" unique_id=1110184992]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.2842379)
+environment = SubResource("Environment_8khyj")
+
+[node name="SubViewport8x8" type="SubViewport" parent="." unique_id=2139915492]
+size = Vector2i(8, 8)
+
+[node name="LabTvLevel0010SubviewToBlackWhiteTexture2" type="Node" parent="SubViewport8x8" unique_id=2649556 node_paths=PackedStringArray("_subview_node", "_texture_rectangle")]
+script = ExtResource("3_uqt3w")
+_subview_node = NodePath("..")
+_texture_rectangle = NodePath("../../CanvasLayer/TextureRect8x8")
+metadata/_custom_type_script = "uid://f1w7ev2a7pk0"
+
+[node name="Camera3D" type="Camera3D" parent="SubViewport8x8" unique_id=1248937591]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.2842379)
+environment = SubResource("Environment_8khyj")
+
+[node name="MatrixLedRgb16x16" parent="." unique_id=1400363824 instance=ExtResource("8_yrs1r")]
+transform = Transform3D(2.6209784, -1.4902005, -7.1054274e-15, -6.513874e-08, -1.1456661e-07, -3.015, 1.4902005, 2.6209784, -1.3178985e-07, 0.19248036, -0.11204854, 0.045050323)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1376805960]
+transform = Transform3D(0.41653693, 0.2847954, -0.8633589, 0, 0.94966567, 0.31326535, 0.9091188, -0.1304866, 0.39557087, 0, 0, 0)
+
+[connection signal="on_byte_request_player_to_game_instance" from="LabTvTbioListenerPlayerToGameInstance" to="LabTvTbioListenerPlayerToGameInstance/LabTVLevel0010BytesToUnicode" method="push_in_packed_byte_array"]
+[connection signal="on_parsed_string" from="LabTvTbioListenerPlayerToGameInstance/LabTVLevel0010BytesToUnicode" to="LabTvTbioListenerPlayerToGameInstance/LabTvLevel0010VictoryCondition" method="push_in_text_to_verify"]
+[connection signal="on_parsed_string" from="LabTvTbioListenerPlayerToGameInstance/LabTVLevel0010BytesToUnicode" to="LabTvTbioListenerPlayerToGameInstance/LabTvLevel0010BytesToDisplayDebug" method="push_in_char_received"]
+[connection signal="on_parsed_string" from="LabTvTbioListenerPlayerToGameInstance/LabTVLevel0010BytesToUnicode" to="Label3D" method="set_text"]
+[connection signal="on_parsed_string" from="LabTvTbioListenerPlayerToGameInstance/LabTVLevel0010BytesToUnicode" to="SubViewport16x16/LabTvLevel0010SubviewToBlackWhiteTexture" method="refresh_texture" unbinds=1]
+[connection signal="on_parsed_string" from="LabTvTbioListenerPlayerToGameInstance/LabTVLevel0010BytesToUnicode" to="SubViewport8x8/LabTvLevel0010SubviewToBlackWhiteTexture2" method="refresh_texture" unbinds=1]
+[connection signal="on_packed_byte_black_and_white_binary" from="SubViewport16x16/LabTvLevel0010SubviewToBlackWhiteTexture" to="MatrixLedRgb16x16/Node/SetLedFront" method="set_next_and_refresh_frame_with_packed_byte_array"]
+[connection signal="on_refresh_texture_updated" from="SubViewport16x16/LabTvLevel0010SubviewToBlackWhiteTexture" to="CanvasLayer/TextureRect16x16" method="set_texture"]
+[connection signal="on_refresh_texture_updated" from="SubViewport8x8/LabTvLevel0010SubviewToBlackWhiteTexture2" to="CanvasLayer/TextureRect8x8" method="set_texture"]
 
 [editable path="Lab TV Canvas Prefab2D Level Info"]
 [editable path="Lab TV Canvas Prefab2D Level Info/Lab TV Panel Prefab 2D Level Info"]
+[editable path="MatrixLedRgb16x16"]
+[editable path="MatrixLedRgb16x16/MatrixLedRgb16x16NoFace3D"]

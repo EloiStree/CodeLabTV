@@ -17,13 +17,19 @@ signal on_previous_level_end_timer()
 
 var _load_level_is_already_called:bool=false
 
+func _init() -> void:
+	## Just to be sure
+	_load_level_is_already_called=false
+
+func _ready() -> void:
+	## Just to be sure
+	_load_level_is_already_called=false
+	
 func load_previous_level_without_timer():
 	_load_level_is_already_called=true
 	if _previous_level_to_load:
 		on_previous_level_called_before_loading.emit()
 		get_tree().change_scene_to_file(_previous_level_to_load)
-	else:
-		push_error("Previous level to load is not set.")
 
 func load_previous_level_with_inspector_delay():
 	if _load_level_is_already_called:
