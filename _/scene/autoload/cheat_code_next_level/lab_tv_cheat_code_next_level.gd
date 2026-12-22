@@ -33,10 +33,10 @@ func _refresh_scene_references() -> void:
 
 func _on_cheat_code_entered(pack:PackedByteArray) -> void:
 	if pack.size() == _package_size_next:
-		_next_level_loader.load_next_level_with_inspector_delay()
+		_next_level_loader.load_next_level_in_seconds(0.1)
 	
 	elif pack.size() == _package_size_previous:
-		_next_level_loader.load_previous_level_with_inspector_delay()
+		_next_level_loader.load_previous_level_in_seconds(0.1)
 
 
 func look_in_scene_for_player_input() -> void:

@@ -16,6 +16,7 @@
 
 [node name="LabTvLoadPreviousNextFollowingLevel" type="Node" parent="." unique_id=1037879140]
 script = ExtResource("1_h1sms")
+_next_level_to_load = "uid://08kpt5cd5jf8"
 metadata/_custom_type_script = "uid://btq0mekd8c5tq"
 
 [node name="Timer" type="Timer" parent="LabTvLoadPreviousNextFollowingLevel" unique_id=735781044]

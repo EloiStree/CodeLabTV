@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://ce8uv8ubhmr7r" path="res://addons/2026_04_11_gdp_learn_with_sensors/assets/3d/temp_3d/matrix_nxn_hub75/16x16/scene/prefab/prefab_green_cross_rgb_flat_1x1_dot_16x16.tscn" id="1_qxi8r"]
 [ext_resource type="Script" uid="uid://c0donfqbislt2" path="res://_/script/unstored/player_to_game/labtv_tbio_listener_player_to_game_instance.gd" id="1_vlxfj"]
+[ext_resource type="Script" uid="uid://btq0mekd8c5tq" path="res://_/script/unstored/load_next_level/labtv_load_next_following_level.gd" id="2_d4i4u"]
 [ext_resource type="PackedScene" uid="uid://1f6phpjj7pl0" path="res://_/scene/prefab/labtv_canvas_prefab_2d_level_info.tscn" id="3_t22hm"]
 [ext_resource type="Theme" uid="uid://bninle6lrfb2n" path="res://_/theme/theme_label_in_level.tres" id="4_dcu37"]
 
@@ -14,6 +15,11 @@ background_color = Color(0.09375, 0.09375, 0.09375, 1)
 [node name="LabTvTbioListenerPlayerToGameInstance" type="Node" parent="." unique_id=1735608676]
 script = ExtResource("1_vlxfj")
 metadata/_custom_type_script = "uid://c0donfqbislt2"
+
+[node name="LabTvLoadPreviousNextFollowingLevel" type="Node" parent="." unique_id=1129319406]
+script = ExtResource("2_d4i4u")
+_next_level_to_load = "uid://ddbrbo28s2she"
+metadata/_custom_type_script = "uid://btq0mekd8c5tq"
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1075482123]
 transform = Transform3D(0.955601, 0.06200823, -0.28806555, 0.26267135, 0.26375574, 0.9281362, 0.13353106, -0.96259433, 0.23575746, 0.41556415, 1.8274317, -0.35459647)

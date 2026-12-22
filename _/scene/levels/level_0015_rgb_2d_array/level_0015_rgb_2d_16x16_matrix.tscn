@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://cc17li0643w3s"]
+
+[ext_resource type="Script" uid="uid://btq0mekd8c5tq" path="res://_/script/unstored/load_next_level/labtv_load_next_following_level.gd" id="1_oaldk"]
+
+[node name="Level0015Rgb2d16x16Matrix" type="Node3D" unique_id=121882109]
+
+[node name="LabTvLoadPreviousNextFollowingLevel" type="Node" parent="." unique_id=916626528]
+script = ExtResource("1_oaldk")
+_next_level_to_load = "uid://dg845dghkq3nr"
+metadata/_custom_type_script = "uid://btq0mekd8c5tq"
