@@ -5,6 +5,7 @@
 [ext_resource type="FontFile" uid="uid://yqo88k0jdcgp" path="res://addons/2025_01_01_gdp_square_color_telemetry/font/vertical_6_bits_b64.ttf" id="3_5248u"]
 [ext_resource type="Theme" uid="uid://bninle6lrfb2n" path="res://_/theme/theme_label_in_level.tres" id="3_ihff8"]
 [ext_resource type="FontFile" uid="uid://cb1fdm4r50fes" path="res://addons/2025_01_01_gdp_square_color_telemetry/font/vertical_4_bits_a_to_p.ttf" id="4_b5moo"]
+[ext_resource type="FontFile" uid="uid://btygrm57r80ek" path="res://addons/2025_01_01_gdp_square_color_telemetry/font/vertical_8_bits_257.ttf" id="5_qhq22"]
 [ext_resource type="Script" uid="uid://q1yl26djylu5" path="res://addons/2025_01_01_gdp_square_color_telemetry/script/colormetry_packed_byte_to_text_emit.gd" id="6_pskts"]
 [ext_resource type="FontFile" uid="uid://b8t8ynffo7e8c" path="res://addons/2025_01_01_gdp_square_color_telemetry/font/font_barcode_fre3of9x.ttf" id="6_qhq22"]
 [ext_resource type="Script" uid="uid://c0donfqbislt2" path="res://_/script/unstored/player_to_game/labtv_tbio_listener_player_to_game_instance.gd" id="7_51jev"]
@@ -24,22 +25,105 @@ metadata/_custom_type_script = "uid://btq0mekd8c5tq"
 [node name="Lab TV Canvas Prefab2D Level Info" parent="." unique_id=364436903 instance=ExtResource("2_i14gn")]
 
 [node name="Level Title" parent="Lab TV Canvas Prefab2D Level Info/Lab TV Panel Prefab 2D Level Info" parent_id_path=PackedInt32Array(364436903, 255033233) index="0" unique_id=1332115022]
-text = "Level 0011: B64 Font "
+text = "Level 0011: LiFi Font B64 "
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=723198125]
 
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=1965658686]
+anchors_preset = -1
+anchor_right = 0.61700004
+anchor_bottom = 0.068
+offset_right = 0.2399292
+offset_bottom = 0.0399971
+theme = ExtResource("3_ihff8")
+text = "Hint: 111110"
+
+[node name="Panel Byte As RGB 6Bit2" type="Panel" parent="CanvasLayer" unique_id=947427492]
+custom_minimum_size = Vector2(0, 58)
+offset_left = 807.0
+offset_top = 266.0
+offset_right = 1239.0
+offset_bottom = 496.0
+theme_override_styles/panel = SubResource("StyleBoxEmpty_51jev")
+
+[node name="Label Black" type="Label" parent="CanvasLayer/Panel Byte As RGB 6Bit2" unique_id=1611937459]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.09, 0.09, 0.09, 1)
+theme_override_fonts/font = ExtResource("3_5248u")
+theme_override_font_sizes/font_size = 256
+text = "AABCEIQg}"
+ellipsis_char = ""
+
+[node name="Label Red" type="Label" parent="CanvasLayer/Panel Byte As RGB 6Bit2" unique_id=873966556]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0, 0.07121277, 1)
+theme_override_fonts/font = ExtResource("3_5248u")
+theme_override_font_sizes/font_size = 256
+text = "AAABCEIQg}"
+ellipsis_char = ""
+
+[node name="Label Green" type="Label" parent="CanvasLayer/Panel Byte As RGB 6Bit2" unique_id=822899135]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.033380985, 1, 0, 1)
+theme_override_fonts/font = ExtResource("3_5248u")
+theme_override_font_sizes/font_size = 256
+text = "AAAABCEIQg}"
+ellipsis_char = ""
+
+[node name="Label Blue" type="Label" parent="CanvasLayer/Panel Byte As RGB 6Bit2" unique_id=860423554]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.05724907, 0, 1, 1)
+theme_override_fonts/font = ExtResource("3_5248u")
+theme_override_font_sizes/font_size = 256
+text = "AAAAABCEIQg}"
+ellipsis_char = ""
+
+[node name="Label Line" type="Label" parent="CanvasLayer/Panel Byte As RGB 6Bit2" unique_id=302274292]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("3_5248u")
+theme_override_font_sizes/font_size = 256
+text = "|AAAAAAAAAAA|"
+ellipsis_char = ""
+
 [node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer" unique_id=139439899]
 anchors_preset = -1
-anchor_right = 1.0
-anchor_bottom = 0.43100002
-offset_right = -3.0
-offset_bottom = -0.32000732
+anchor_top = 0.165
+anchor_right = 0.998
+anchor_bottom = 0.85400003
+offset_top = 0.19999695
+offset_right = -0.44006348
+offset_bottom = 0.11999512
 
-[node name="Label Vertical Base64 6Bit" type="Label" parent="CanvasLayer/VBoxContainer" unique_id=155645355]
+[node name="Label Vertical Base64 4Bit" type="Label" parent="CanvasLayer/VBoxContainer" unique_id=155645355]
 layout_mode = 2
-theme_override_fonts/font = ExtResource("3_5248u")
+theme_override_fonts/font = ExtResource("4_b5moo")
 theme_override_font_sizes/font_size = 48
-text = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+_"
+text = "abcdefghijklmnop"
 
 [node name="Panel Byte As RGB" type="Panel" parent="CanvasLayer/VBoxContainer" unique_id=230967916]
 custom_minimum_size = Vector2(0, 58)
@@ -56,7 +140,7 @@ grow_vertical = 2
 theme_override_colors/font_color = Color(0.09, 0.09, 0.09, 1)
 theme_override_fonts/font = ExtResource("4_b5moo")
 theme_override_font_sizes/font_size = 48
-text = "p000bceibceibceibceibceibcei"
+text = "p0bcei"
 ellipsis_char = ""
 
 [node name="Label Red" type="Label" parent="CanvasLayer/VBoxContainer/Panel Byte As RGB" unique_id=956895426]
@@ -69,7 +153,7 @@ grow_vertical = 2
 theme_override_colors/font_color = Color(1, 0, 0.07121277, 1)
 theme_override_fonts/font = ExtResource("4_b5moo")
 theme_override_font_sizes/font_size = 48
-text = "p00bceibceibceibceibceibc"
+text = "p00bceip"
 ellipsis_char = ""
 
 [node name="Label Green" type="Label" parent="CanvasLayer/VBoxContainer/Panel Byte As RGB" unique_id=1971273399]
@@ -82,7 +166,7 @@ grow_vertical = 2
 theme_override_colors/font_color = Color(0.033380985, 1, 0, 1)
 theme_override_fonts/font = ExtResource("4_b5moo")
 theme_override_font_sizes/font_size = 48
-text = "p0bceibceibceibceibceibcei"
+text = "p000bceip"
 ellipsis_char = ""
 
 [node name="Label Blue" type="Label" parent="CanvasLayer/VBoxContainer/Panel Byte As RGB" unique_id=1021424107]
@@ -95,7 +179,7 @@ grow_vertical = 2
 theme_override_colors/font_color = Color(0.05724907, 0, 1, 1)
 theme_override_fonts/font = ExtResource("4_b5moo")
 theme_override_font_sizes/font_size = 48
-text = "pbceibceibceibceibceibcei"
+text = "p0000bceip"
 ellipsis_char = ""
 
 [node name="Label Line" type="Label" parent="CanvasLayer/VBoxContainer/Panel Byte As RGB" unique_id=1674250076]
@@ -107,15 +191,21 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_fonts/font = ExtResource("4_b5moo")
 theme_override_font_sizes/font_size = 48
-text = "p0000000000000000000000000p"
+text = "p00000bceip"
 ellipsis_char = ""
 
-[node name="Panel Byte As RGB2" type="Panel" parent="CanvasLayer/VBoxContainer" unique_id=387265075]
+[node name="Label Vertical Base64 6Bit" type="Label" parent="CanvasLayer/VBoxContainer" unique_id=156402222]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_5248u")
+theme_override_font_sizes/font_size = 48
+text = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+_"
+
+[node name="Panel Byte As RGB 6Bit" type="Panel" parent="CanvasLayer/VBoxContainer" unique_id=387265075]
 custom_minimum_size = Vector2(0, 58)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxEmpty_51jev")
 
-[node name="Label Black" type="Label" parent="CanvasLayer/VBoxContainer/Panel Byte As RGB2" unique_id=247196418]
+[node name="Label Black" type="Label" parent="CanvasLayer/VBoxContainer/Panel Byte As RGB 6Bit" unique_id=247196418]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -125,10 +215,10 @@ grow_vertical = 2
 theme_override_colors/font_color = Color(0.09, 0.09, 0.09, 1)
 theme_override_fonts/font = ExtResource("3_5248u")
 theme_override_font_sizes/font_size = 48
-text = "AABCEIQg"
+text = "AABCEIQg}"
 ellipsis_char = ""
 
-[node name="Label Red" type="Label" parent="CanvasLayer/VBoxContainer/Panel Byte As RGB2" unique_id=84140989]
+[node name="Label Red" type="Label" parent="CanvasLayer/VBoxContainer/Panel Byte As RGB 6Bit" unique_id=84140989]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -138,10 +228,10 @@ grow_vertical = 2
 theme_override_colors/font_color = Color(1, 0, 0.07121277, 1)
 theme_override_fonts/font = ExtResource("3_5248u")
 theme_override_font_sizes/font_size = 48
-text = "AAABCEIQg"
+text = "AAABCEIQg}"
 ellipsis_char = ""
 
-[node name="Label Green" type="Label" parent="CanvasLayer/VBoxContainer/Panel Byte As RGB2" unique_id=957098899]
+[node name="Label Green" type="Label" parent="CanvasLayer/VBoxContainer/Panel Byte As RGB 6Bit" unique_id=957098899]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -151,10 +241,10 @@ grow_vertical = 2
 theme_override_colors/font_color = Color(0.033380985, 1, 0, 1)
 theme_override_fonts/font = ExtResource("3_5248u")
 theme_override_font_sizes/font_size = 48
-text = "AAAABCEIQg"
+text = "AAAABCEIQg}"
 ellipsis_char = ""
 
-[node name="Label Blue" type="Label" parent="CanvasLayer/VBoxContainer/Panel Byte As RGB2" unique_id=490229041]
+[node name="Label Blue" type="Label" parent="CanvasLayer/VBoxContainer/Panel Byte As RGB 6Bit" unique_id=490229041]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -164,10 +254,10 @@ grow_vertical = 2
 theme_override_colors/font_color = Color(0.05724907, 0, 1, 1)
 theme_override_fonts/font = ExtResource("3_5248u")
 theme_override_font_sizes/font_size = 48
-text = "AAAAABCEIQg"
+text = "AAAAABCEIQg}"
 ellipsis_char = ""
 
-[node name="Label Line" type="Label" parent="CanvasLayer/VBoxContainer/Panel Byte As RGB2" unique_id=332192641]
+[node name="Label Line" type="Label" parent="CanvasLayer/VBoxContainer/Panel Byte As RGB 6Bit" unique_id=332192641]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -179,6 +269,189 @@ theme_override_font_sizes/font_size = 48
 text = "|AAAAAAAAAAA|"
 ellipsis_char = ""
 
+[node name="Label Vertical Base64 8Bit" type="Label" parent="CanvasLayer/VBoxContainer" unique_id=1975503880]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_qhq22")
+theme_override_font_sizes/font_size = 48
+text = "ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖ×ØÙÚÛÜÝB"
+
+[node name="Panel Byte As RGB 8Bit" type="Panel" parent="CanvasLayer/VBoxContainer" unique_id=1288733575]
+custom_minimum_size = Vector2(0, 58)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_51jev")
+
+[node name="Label Black" type="Label" parent="CanvasLayer/VBoxContainer/Panel Byte As RGB 8Bit" unique_id=120460010]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.09, 0.09, 0.09, 1)
+theme_override_fonts/font = ExtResource("5_qhq22")
+theme_override_font_sizes/font_size = 48
+text = "90123456789"
+ellipsis_char = ""
+
+[node name="Label Red" type="Label" parent="CanvasLayer/VBoxContainer/Panel Byte As RGB 8Bit" unique_id=1195863191]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0, 0.07121277, 1)
+theme_override_fonts/font = ExtResource("5_qhq22")
+theme_override_font_sizes/font_size = 48
+text = "900123456789"
+ellipsis_char = ""
+
+[node name="Label Green" type="Label" parent="CanvasLayer/VBoxContainer/Panel Byte As RGB 8Bit" unique_id=1374841560]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.033380985, 1, 0, 1)
+theme_override_fonts/font = ExtResource("5_qhq22")
+theme_override_font_sizes/font_size = 48
+text = "9000123456789"
+ellipsis_char = ""
+
+[node name="Label Blue" type="Label" parent="CanvasLayer/VBoxContainer/Panel Byte As RGB 8Bit" unique_id=2000074682]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.05724907, 0, 1, 1)
+theme_override_fonts/font = ExtResource("5_qhq22")
+theme_override_font_sizes/font_size = 48
+text = "90000123456789"
+ellipsis_char = ""
+
+[node name="Label Line" type="Label" parent="CanvasLayer/VBoxContainer/Panel Byte As RGB 8Bit" unique_id=1657421054]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("5_qhq22")
+theme_override_font_sizes/font_size = 48
+text = "900000123456789"
+ellipsis_char = ""
+
+[node name="Panel Byte As BRGBYCPW 8Bit" type="Panel" parent="CanvasLayer/VBoxContainer" unique_id=475511169]
+custom_minimum_size = Vector2(0, 58)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_51jev")
+
+[node name="Label Black" type="Label" parent="CanvasLayer/VBoxContainer/Panel Byte As BRGBYCPW 8Bit" unique_id=65950843]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.09, 0.09, 0.09, 1)
+theme_override_fonts/font = ExtResource("5_qhq22")
+theme_override_font_sizes/font_size = 48
+text = "90123456789"
+ellipsis_char = ""
+
+[node name="Label Red" type="Label" parent="CanvasLayer/VBoxContainer/Panel Byte As BRGBYCPW 8Bit" unique_id=1353311310]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0, 0.07121277, 1)
+theme_override_fonts/font = ExtResource("5_qhq22")
+theme_override_font_sizes/font_size = 48
+text = "900123456789"
+ellipsis_char = ""
+
+[node name="Label Green" type="Label" parent="CanvasLayer/VBoxContainer/Panel Byte As BRGBYCPW 8Bit" unique_id=1694683166]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.033380985, 1, 0, 1)
+theme_override_fonts/font = ExtResource("5_qhq22")
+theme_override_font_sizes/font_size = 48
+text = "9000123456789"
+ellipsis_char = ""
+
+[node name="Label Blue" type="Label" parent="CanvasLayer/VBoxContainer/Panel Byte As BRGBYCPW 8Bit" unique_id=1794150637]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.05724907, 0, 1, 1)
+theme_override_fonts/font = ExtResource("5_qhq22")
+theme_override_font_sizes/font_size = 48
+text = "90000123456789"
+ellipsis_char = ""
+
+[node name="Label Yellow" type="Label" parent="CanvasLayer/VBoxContainer/Panel Byte As BRGBYCPW 8Bit" unique_id=256294635]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0.8333334, 0, 1)
+theme_override_fonts/font = ExtResource("5_qhq22")
+theme_override_font_sizes/font_size = 48
+text = "900000123456789"
+ellipsis_char = ""
+
+[node name="Label Cyan" type="Label" parent="CanvasLayer/VBoxContainer/Panel Byte As BRGBYCPW 8Bit" unique_id=1370852225]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 1, 1, 1)
+theme_override_fonts/font = ExtResource("5_qhq22")
+theme_override_font_sizes/font_size = 48
+text = "9000000123456789"
+ellipsis_char = ""
+
+[node name="Label Purple" type="Label" parent="CanvasLayer/VBoxContainer/Panel Byte As BRGBYCPW 8Bit" unique_id=1834136802]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0, 1, 1)
+theme_override_fonts/font = ExtResource("5_qhq22")
+theme_override_font_sizes/font_size = 48
+text = "90000000123456789"
+ellipsis_char = ""
+
+[node name="Label White" type="Label" parent="CanvasLayer/VBoxContainer/Panel Byte As BRGBYCPW 8Bit" unique_id=1429085236]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("5_qhq22")
+theme_override_font_sizes/font_size = 48
+text = "900000000123456789"
+ellipsis_char = ""
+
 [node name="Label Text Display" type="Label" parent="CanvasLayer/VBoxContainer" unique_id=652641970]
 layout_mode = 2
 theme = ExtResource("3_ihff8")
@@ -188,21 +461,23 @@ text = " abcdefghijklmnop"
 layout_mode = 2
 theme_override_fonts/font = ExtResource("6_qhq22")
 theme_override_font_sizes/font_size = 48
-text = "A"
+text = " abcdef"
 
 [node name="Label Char" type="Label" parent="CanvasLayer" unique_id=1790536842]
 anchors_preset = -1
-anchor_left = 0.656
+anchor_left = 0.93100005
 anchor_top = 0.037
 anchor_right = 0.98100007
-anchor_bottom = 0.39200002
+anchor_bottom = 0.11400001
 offset_left = 0.3199463
 offset_top = 0.3600006
 offset_right = 0.3199463
-offset_bottom = -0.24002075
+offset_bottom = -0.08000183
 theme_override_fonts/font = ExtResource("9_mos12")
-theme_override_font_sizes/font_size = 256
+theme_override_font_sizes/font_size = 64
 text = "A"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="LabTvTbioListenerPlayerToGameInstance" type="Node" parent="." unique_id=1105574450]
 script = ExtResource("7_51jev")
@@ -210,7 +485,7 @@ metadata/_custom_type_script = "uid://c0donfqbislt2"
 
 [node name="ColormetryPackedByteToTextEmit" type="Node" parent="LabTvTbioListenerPlayerToGameInstance" unique_id=1162860036 node_paths=PackedStringArray("_labels")]
 script = ExtResource("6_pskts")
-_labels = [NodePath("../../CanvasLayer/VBoxContainer/Label Bar Code"), NodePath("../../CanvasLayer/VBoxContainer/Label Vertical Base64 6Bit"), NodePath("../../CanvasLayer/VBoxContainer/Label Text Display"), NodePath("../../CanvasLayer/Label Char")]
+_labels = [NodePath("../../CanvasLayer/VBoxContainer/Label Bar Code"), NodePath("../../CanvasLayer/VBoxContainer/Label Vertical Base64 4Bit"), NodePath("../../CanvasLayer/VBoxContainer/Label Text Display"), NodePath("../../CanvasLayer/Label Char")]
 metadata/_custom_type_script = "uid://q1yl26djylu5"
 
 [connection signal="timeout" from="LabTvLoadPreviousNextFollowingLevel/Timer" to="LabTvLoadPreviousNextFollowingLevel" method="load_previous_level_with_inspector_delay"]
