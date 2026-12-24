@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cpnyaqyn3lbas"]
 
 [ext_resource type="Script" uid="uid://btq0mekd8c5tq" path="res://_/script/unstored/load_next_level/labtv_load_next_following_level.gd" id="1_6bamj"]
+[ext_resource type="PackedScene" uid="uid://cuox48riv87g1" path="res://addons/2026_04_11_gdp_learn_with_sensors/feature/led_color/3d/led_strip_rgb/prefab_led_strip_rgb_hight.tscn" id="2_r4qis"]
 
 [node name="Level0014Rgb1dLine" type="Node3D" unique_id=1343692832]
 
@@ -8,3 +9,44 @@
 script = ExtResource("1_6bamj")
 _next_level_to_load = "uid://cc17li0643w3s"
 metadata/_custom_type_script = "uid://btq0mekd8c5tq"
+
+[node name="prefab_led_strip_rgb_hight" parent="." unique_id=951544849 instance=ExtResource("2_r4qis")]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0.036631197, 0, -0.061197698)
+
+[node name="prefab_led_strip_rgb_hight2" parent="." unique_id=1142407275 instance=ExtResource("2_r4qis")]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0.10833484, 0, -0.061197698)
+
+[node name="prefab_led_strip_rgb_hight3" parent="." unique_id=1220017048 instance=ExtResource("2_r4qis")]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0.18159722, 0, -0.061197698)
+
+[node name="prefab_led_strip_rgb_hight4" parent="." unique_id=277775318 instance=ExtResource("2_r4qis")]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0.25330085, 0, -0.061197698)
+
+[node name="prefab_led_strip_rgb_hight5" parent="." unique_id=1643596142 instance=ExtResource("2_r4qis")]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0.32422513, 0, -0.061197698)
+
+[node name="prefab_led_strip_rgb_hight6" parent="." unique_id=261011380 instance=ExtResource("2_r4qis")]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0.39592874, 0, -0.061197698)
+
+[node name="prefab_led_strip_rgb_hight7" parent="." unique_id=2128142660 instance=ExtResource("2_r4qis")]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0.46553463, 0, -0.061197698)
+
+[node name="prefab_led_strip_rgb_hight8" parent="." unique_id=1373570791 instance=ExtResource("2_r4qis")]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0.53723824, 0, -0.061197698)
+
+[node name="prefab_led_strip_rgb_hight9" parent="." unique_id=857120149 instance=ExtResource("2_r4qis")]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0.60990274, 0, -0.061197698)
+
+[node name="prefab_led_strip_rgb_hight10" parent="." unique_id=2127414715 instance=ExtResource("2_r4qis")]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0.68160635, 0, -0.061197698)
+
+[editable path="prefab_led_strip_rgb_hight"]
+[editable path="prefab_led_strip_rgb_hight2"]
+[editable path="prefab_led_strip_rgb_hight3"]
+[editable path="prefab_led_strip_rgb_hight4"]
+[editable path="prefab_led_strip_rgb_hight5"]
+[editable path="prefab_led_strip_rgb_hight6"]
+[editable path="prefab_led_strip_rgb_hight7"]
+[editable path="prefab_led_strip_rgb_hight8"]
+[editable path="prefab_led_strip_rgb_hight9"]
+[editable path="prefab_led_strip_rgb_hight10"]

@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://dx5q3n6cbvgm3"]
+
+[ext_resource type="Script" uid="uid://btq0mekd8c5tq" path="res://_/script/unstored/load_next_level/labtv_load_next_following_level.gd" id="1_ho03r"]
+[ext_resource type="PackedScene" uid="uid://1f6phpjj7pl0" path="res://_/scene/prefab/labtv_canvas_prefab_2d_level_info.tscn" id="2_8pelf"]
+
+[node name="Level0013RgbaCube" type="Node3D" unique_id=325947223]
+
+[node name="LabTvLoadPreviousNextFollowingLevel" type="Node" parent="." unique_id=1634664594]
+script = ExtResource("1_ho03r")
+_next_level_to_load = "uid://cpnyaqyn3lbas"
+metadata/_custom_type_script = "uid://btq0mekd8c5tq"
+
+[node name="Lab TV Canvas Prefab2D Level Info" parent="." unique_id=364436903 instance=ExtResource("2_8pelf")]
+
+[node name="Lab TV Panel Prefab 2D Level Info" parent="Lab TV Canvas Prefab2D Level Info" index="0" unique_id=255033233]
+metadata/_edit_use_anchors_ = true
+
+[node name="Level Title" parent="Lab TV Canvas Prefab2D Level Info/Lab TV Panel Prefab 2D Level Info" index="0" unique_id=1332115022]
+text = "Level 0013: Alpha and Vertex Color"
+
+[editable path="Lab TV Canvas Prefab2D Level Info"]
+[editable path="Lab TV Canvas Prefab2D Level Info/Lab TV Panel Prefab 2D Level Info"]

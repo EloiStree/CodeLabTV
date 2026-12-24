@@ -67,3 +67,6 @@
 [submodule "addons/2026_03_20_gdp_hello_micro_bit"]
 	path = addons/2026_03_20_gdp_hello_micro_bit
 	url = https://github.com/EloiStree/2026_03_20_gdp_hello_micro_bit.git
+[submodule "addons/2026_05_19_gdp_gizmo_debug"]
+	path = addons/2026_05_19_gdp_gizmo_debug
+	url = https://github.com/EloiStree/2026_05_19_gdp_gizmo_debug.git
