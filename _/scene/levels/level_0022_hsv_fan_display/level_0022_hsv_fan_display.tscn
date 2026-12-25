@@ -1,0 +1,88 @@
+[gd_scene format=3 uid="uid://drwwvskomip12"]
+
+[ext_resource type="Script" uid="uid://c0donfqbislt2" path="res://_/script/unstored/player_to_game/labtv_tbio_listener_player_to_game_instance.gd" id="1_cf4q6"]
+[ext_resource type="Script" uid="uid://btq0mekd8c5tq" path="res://_/script/unstored/load_next_level/labtv_load_next_following_level.gd" id="1_rykv1"]
+[ext_resource type="Script" uid="uid://c8xukew4umd3a" path="res://_/scene/levels/level_0022_hsv_fan_display/script/lab_tv_level_0022_redirect_bytes.gd" id="2_unhih"]
+[ext_resource type="PackedScene" uid="uid://bts5kkbgx2h3y" path="res://addons/2026_12_24_gdp_rotating_display_shader/slow_sub_viewport_version/scene/prefab/prefab_v_0_rotating_leds_display.tscn" id="2_xdc45"]
+[ext_resource type="Script" uid="uid://cob2ygv03qape" path="res://_/scene/levels/level_0022_hsv_fan_display/script/lab_tv_level_0022_victory_condition.gd" id="3_h35b1"]
+[ext_resource type="PackedScene" uid="uid://1f6phpjj7pl0" path="res://_/scene/prefab/labtv_canvas_prefab_2d_level_info.tscn" id="4_02sb6"]
+[ext_resource type="Theme" uid="uid://bninle6lrfb2n" path="res://_/theme/theme_label_in_level.tres" id="5_r7xqe"]
+
+[sub_resource type="Environment" id="Environment_cf4q6"]
+background_mode = 1
+background_color = Color(0.2734375, 0.2734375, 0.2734375, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_r7xqe"]
+albedo_color = Color(0.32421875, 0.32421875, 0.32421875, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_02sb6"]
+material = SubResource("StandardMaterial3D_r7xqe")
+top_radius = 0.025
+bottom_radius = 0.025
+
+[node name="Level0022HsvCylinder" type="Node3D" unique_id=1996328368]
+
+[node name="LabTvTbioListenerPlayerToGameInstance" type="Node" parent="." unique_id=1919773695]
+script = ExtResource("1_cf4q6")
+metadata/_custom_type_script = "uid://c0donfqbislt2"
+
+[node name="LabTVLevel0022RedirectBytes" type="Node" parent="LabTvTbioListenerPlayerToGameInstance" unique_id=741794309]
+script = ExtResource("2_unhih")
+metadata/_custom_type_script = "uid://c8xukew4umd3a"
+
+[node name="LabTVLevel0022VictoryCondition" type="Node" parent="LabTvTbioListenerPlayerToGameInstance" unique_id=238941730 node_paths=PackedStringArray("_load_scene")]
+script = ExtResource("3_h35b1")
+_load_scene = NodePath("../../LabTvLoadPreviousNextFollowingLevel")
+metadata/_custom_type_script = "uid://cob2ygv03qape"
+
+[node name="LabTvLoadPreviousNextFollowingLevel" type="Node" parent="." unique_id=210853855]
+script = ExtResource("1_rykv1")
+_next_level_to_load = "uid://djnwi7iignf23"
+metadata/_custom_type_script = "uid://btq0mekd8c5tq"
+
+[node name="RotatingLedsDisplay" parent="." unique_id=1217019152 instance=ExtResource("2_xdc45")]
+
+[node name="PledsRotateNode" parent="RotatingLedsDisplay/RotatingAnchor" parent_id_path=PackedInt32Array(1217019152, 301727487) index="0" unique_id=1425627583]
+_rotation_speed_in_degrees = 80.0
+
+[node name="PledsDefaultLedsBarTexture" parent="RotatingLedsDisplay/RotatingAnchor" parent_id_path=PackedInt32Array(1217019152, 301727487) index="3" unique_id=1690177208]
+_lerp_min_color = Color(0.3046875, 0.20057517, 0.21886288, 1)
+_off_color = Color(0.30588236, 0.2, 0.21960784, 1)
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=303869174]
+transform = Transform3D(0.97777945, -0.039188776, 0.20594071, 0, 0.98237187, 0.18693703, -0.20963621, -0.1827832, 0.960543, 0.22125742, 0.24388105, 0.87663305)
+environment = SubResource("Environment_cf4q6")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Camera3D" unique_id=1691751567]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=9197054]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.96555173, -0.055894107)
+mesh = SubResource("CylinderMesh_02sb6")
+
+[node name="Lab TV Canvas Prefab2D Level Info" parent="." unique_id=364436903 instance=ExtResource("4_02sb6")]
+
+[node name="Level Title" parent="Lab TV Canvas Prefab2D Level Info/Lab TV Panel Prefab 2D Level Info" parent_id_path=PackedInt32Array(364436903, 255033233) index="0" unique_id=1332115022]
+text = "Level 0022: HSV Fan Display"
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=919904798]
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=1033344912]
+anchors_preset = -1
+anchor_right = 0.471625
+anchor_bottom = 0.12683333
+offset_right = 0.3199997
+offset_bottom = -17.32
+theme = ExtResource("5_r7xqe")
+text = "Hint: Outter  🔴 , Inner  🟡, 0B reset, 4B float speed "
+metadata/_edit_use_anchors_ = true
+
+[connection signal="on_byte_request_player_to_game_instance" from="LabTvTbioListenerPlayerToGameInstance" to="LabTvTbioListenerPlayerToGameInstance/LabTVLevel0022RedirectBytes" method="push_in_packed_byte_array"]
+[connection signal="on_integer_degree_per_seconds_found" from="LabTvTbioListenerPlayerToGameInstance/LabTVLevel0022RedirectBytes" to="RotatingLedsDisplay/RotatingAnchor/PledsRotateNode" method="set_speed_rotation_in_degree_integer"]
+[connection signal="on_leds_destination_packed_found" from="LabTvTbioListenerPlayerToGameInstance/LabTVLevel0022RedirectBytes" to="RotatingLedsDisplay/RotatingAnchor/PledsDefaultLedsBarTexture" method="set_leds_from_packed_byte_array"]
+[connection signal="on_leds_destination_packed_found" from="LabTvTbioListenerPlayerToGameInstance/LabTVLevel0022RedirectBytes" to="LabTvTbioListenerPlayerToGameInstance/LabTVLevel0022VictoryCondition" method="push_in_packed_byte_array_to_check_victory"]
+[connection signal="on_one_bytes_found" from="LabTvTbioListenerPlayerToGameInstance/LabTVLevel0022RedirectBytes" to="RotatingLedsDisplay/RotatingAnchor/PledsRotateNode" method="reset_rotation_to_zero"]
+[connection signal="on_zero_bytes_found" from="LabTvTbioListenerPlayerToGameInstance/LabTVLevel0022RedirectBytes" to="RotatingLedsDisplay/RotatingAnchor/PledsRotateNode" method="reset_rotation_to_zero"]
+
+[editable path="RotatingLedsDisplay"]
+[editable path="Lab TV Canvas Prefab2D Level Info"]
+[editable path="Lab TV Canvas Prefab2D Level Info/Lab TV Panel Prefab 2D Level Info"]
