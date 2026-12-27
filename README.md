@@ -5,6 +5,7 @@ Solution
 - Godot: https://github.com/EloiStree/SolutionCodeLabTV/tree/godot
 - Rust: https://github.com/EloiStree/SolutionCodeLabTV/tree/rust
 - C#: https://github.com/EloiStree/SolutionCodeLabTV/tree/csharp
+- Unity: https://github.com/EloiStree/SolutionCodeLabTV/tree/unity
 
 Download the game:    
 https://github.com/EloiStree/CodeLabTV/releases   
