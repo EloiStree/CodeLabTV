@@ -34,8 +34,7 @@ metadata/_custom_type_script = "uid://boq4wnub6pr4p"
 
 [node name="LabTvLoadPreviousNextFollowingLevel" type="Node" parent="LabTvLvl0001VictoryCondition" unique_id=1272861811]
 script = ExtResource("2_t8rr6")
-_previous_level_to_load = "res://_/scene/levels/level_0000_receive_udp/scene/level_0000_received_message_check.tscn"
-_next_level_to_load = "res://_/scene/levels/level_0002_byte/level_0002_what_is_a_byte.tscn"
+_next_level_to_load = "uid://dnpj4n0k1af7v"
 metadata/_custom_type_script = "uid://btq0mekd8c5tq"
 
 [node name="LabTvTbioListenerPlayerToGameInstance" type="Node" parent="." unique_id=313358022]

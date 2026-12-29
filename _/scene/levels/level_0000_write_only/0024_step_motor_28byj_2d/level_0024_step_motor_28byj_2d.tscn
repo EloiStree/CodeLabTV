@@ -1,0 +1,322 @@
+[gd_scene format=3 uid="uid://ukdjg5lhre6i"]
+
+[ext_resource type="Script" uid="uid://c0donfqbislt2" path="res://_/script/unstored/player_to_game/labtv_tbio_listener_player_to_game_instance.gd" id="1_qk4ii"]
+[ext_resource type="Script" uid="uid://b24bbe56v7xdu" path="res://_/scene/levels/level_0000_write_only/0024_step_motor_28byj_2d/lab_tv_level_0024_packed_byte_splitter.gd" id="2_0u2fv"]
+[ext_resource type="PackedScene" uid="uid://buysv2msce2ss" path="res://addons/2026_04_11_gdp_learn_with_sensors/assets/3d/temp_3d/rail_and_gear_28byj/prefab/prefab_28_byj_rail_line.tscn" id="2_2dkke"]
+[ext_resource type="PackedScene" uid="uid://queo2xoc3qjh" path="res://addons/2026_04_11_gdp_learn_with_sensors/feature/servo_motor/servo_motor_clamp/item/sg90/scene/prefab_sg_90.tscn" id="3_0u2fv"]
+[ext_resource type="PackedScene" uid="uid://b6n6cesmokn88" path="res://addons/2026_04_11_gdp_learn_with_sensors/assets/3d/temp_3d/rail_and_gear_28byj/prefab/prefab_servo_pen_holder.tscn" id="4_qnrsq"]
+[ext_resource type="Material" uid="uid://jqroialh2gqu" path="res://addons/2026_04_11_gdp_learn_with_sensors/assets/3d/temp_3d/rail_and_gear_28byj/material/material_stabilo_orange.tres" id="5_pun3k"]
+[ext_resource type="PackedScene" uid="uid://drbtxia3cj2ct" path="res://addons/2026_04_11_gdp_learn_with_sensors/feature/step_motor/item/28_byj/prefab_sm_28_byj_body.tscn" id="6_isy7d"]
+[ext_resource type="PackedScene" uid="uid://cej3m6r5jk48l" path="res://addons/2026_04_11_gdp_learn_with_sensors/assets/3d/temp_3d/rail_and_gear_28byj/prefab/prefab_28_byj_rail_gear.tscn" id="7_nrvxf"]
+[ext_resource type="Script" uid="uid://btq0mekd8c5tq" path="res://_/script/unstored/load_next_level/labtv_load_next_following_level.gd" id="8_kom50"]
+[ext_resource type="PackedScene" uid="uid://d2tthswo8xepi" path="res://addons/2026_12_28_gdp_a4_blueprint/scene/prefab/prefab_a_4_d_210_x_297.tscn" id="9_68ouu"]
+[ext_resource type="PackedScene" uid="uid://dr50n45kap50p" path="res://addons/2026_12_28_gdp_a4_blueprint/scene/prefab/prefab_a_5_d_148_x_210.tscn" id="10_tdq8a"]
+[ext_resource type="Theme" uid="uid://bninle6lrfb2n" path="res://_/theme/theme_label_in_level.tres" id="11_o4iji"]
+[ext_resource type="PackedScene" uid="uid://1f6phpjj7pl0" path="res://_/scene/prefab/labtv_canvas_prefab_2d_level_info.tscn" id="12_l4xve"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qvf4x"]
+albedo_color = Color(1, 0.062369823, 0.07729125, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ghvl5"]
+material = SubResource("StandardMaterial3D_qvf4x")
+size = Vector3(0.01, 0.010371094, 0.010371094)
+
+[sub_resource type="Environment" id="Environment_i0ayq"]
+background_mode = 1
+background_color = Color(0.1015625, 0.1015625, 0.1015625, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_onmbu"]
+shading_mode = 0
+albedo_color = Color(1, 0.08386558, 0, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_ghvl5"]
+material = SubResource("StandardMaterial3D_onmbu")
+radius = 0.001
+height = 0.002
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_22ssl"]
+top_radius = 0.004
+bottom_radius = 0.004
+height = 0.175
+radial_segments = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6uiki"]
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_88cey"]
+top_radius = 0.001
+bottom_radius = 0.001
+height = 0.03
+radial_segments = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ghvl5"]
+albedo_color = Color(0.53515625, 0.53515625, 0.53515625, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_n4few"]
+material = SubResource("StandardMaterial3D_ghvl5")
+size = Vector3(0.00239209, 0.003979004, 0.16542968)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qolkx"]
+
+[node name="Level0024StepMotorNema2d" type="Node3D" unique_id=241533010]
+
+[node name="LabTvTbioListenerPlayerToGameInstance" type="Node" parent="." unique_id=41974595]
+script = ExtResource("1_qk4ii")
+metadata/_custom_type_script = "uid://c0donfqbislt2"
+
+[node name="LabTVLevel0024PackedByteSpliter" type="Node" parent="LabTvTbioListenerPlayerToGameInstance" unique_id=1325331736]
+script = ExtResource("2_0u2fv")
+metadata/_custom_type_script = "uid://b24bbe56v7xdu"
+
+[node name="RootMotorY" type="Node3D" parent="." unique_id=324881508]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0034355372, 0, -0.04611386)
+
+[node name="StartPointY" type="Node3D" parent="RootMotorY" unique_id=812899597]
+
+[node name="DirectionY" type="Node3D" parent="RootMotorY/StartPointY" unique_id=288503435]
+
+[node name="28ByjRailLine" parent="RootMotorY" unique_id=1618764142 instance=ExtResource("2_2dkke")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.009378362)
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="RootMotorY/28ByjRailLine" unique_id=287203168]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0046642814, 0.004817705, 0.0053306893)
+mesh = SubResource("BoxMesh_ghvl5")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="RootMotorY/28ByjRailLine" unique_id=257321011]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0052016824, 0.004817705, -0.17106545)
+mesh = SubResource("BoxMesh_ghvl5")
+
+[node name="28ByjRailLine2" parent="RootMotorY" unique_id=1431333464 instance=ExtResource("2_2dkke")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.17393218, 0, 0.009378362)
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="RootMotorY/28ByjRailLine2" unique_id=1475053432]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0045333505, 0.004817705, 0.0053306893)
+mesh = SubResource("BoxMesh_ghvl5")
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="RootMotorY/28ByjRailLine2" unique_id=1499129113]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.005070746, 0.004817705, -0.17106545)
+mesh = SubResource("BoxMesh_ghvl5")
+
+[node name="AnchorMotorY" type="Node3D" parent="RootMotorY" unique_id=1427349795]
+
+[node name="Camera3D" type="Camera3D" parent="RootMotorY/AnchorMotorY" unique_id=1249955702]
+transform = Transform3D(0.986586, -0.06914119, 0.14787705, 0, 0.9058733, 0.42354882, -0.16324253, -0.41786733, 0.8937219, 0.14797437, 0.073145844, 0.0951772)
+environment = SubResource("Environment_i0ayq")
+near = 0.001
+
+[node name="SectionMotorX" type="Node3D" parent="RootMotorY/AnchorMotorY" unique_id=1562971390]
+
+[node name="28ByjRailLine3" parent="RootMotorY/AnchorMotorY/SectionMotorX" unique_id=539018389 instance=ExtResource("2_2dkke")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.03387826, 0.030980665, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RootMotorY/AnchorMotorY/SectionMotorX/28ByjRailLine3" unique_id=31613892]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.004119191, 0.0050810613, 0.004937671)
+mesh = SubResource("BoxMesh_ghvl5")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="RootMotorY/AnchorMotorY/SectionMotorX/28ByjRailLine3" unique_id=1529705071]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.004119183, 0.0050810613, -0.1703241)
+mesh = SubResource("BoxMesh_ghvl5")
+
+[node name="OffsetRight" type="Node3D" parent="RootMotorY/AnchorMotorY/SectionMotorX" unique_id=773883836]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.013217207, 0, 0)
+
+[node name="StartPoint" type="Node3D" parent="RootMotorY/AnchorMotorY/SectionMotorX/OffsetRight" unique_id=1679391443]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.028002892, 0, 0)
+
+[node name="MoveDirection" type="Node3D" parent="RootMotorY/AnchorMotorY/SectionMotorX/OffsetRight/StartPoint" unique_id=1886702925]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.003, 0, 0)
+
+[node name="AnchorMotorX" type="Node3D" parent="RootMotorY/AnchorMotorY/SectionMotorX/OffsetRight" unique_id=1970458786]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.028002892, 0, 0)
+
+[node name="RootServoMotor" type="Node3D" parent="RootMotorY/AnchorMotorY/SectionMotorX/OffsetRight/AnchorMotorX" unique_id=1385442421]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.003954485, 0.045559473, 0.022572063)
+
+[node name="AnchorServoMotor" type="Node3D" parent="RootMotorY/AnchorMotorY/SectionMotorX/OffsetRight/AnchorMotorX/RootServoMotor" unique_id=837451716]
+
+[node name="ItemSg90Clamped" parent="RootMotorY/AnchorMotorY/SectionMotorX/OffsetRight/AnchorMotorX/RootServoMotor" unique_id=368480442 instance=ExtResource("3_0u2fv")]
+transform = Transform3D(-4.371139e-08, 1, 4.371139e-08, 0, -4.371139e-08, 1, 1, 4.371139e-08, 1.9106855e-15, -0.0062537827, 0, -0.007341858)
+
+[node name="ServoPenHolder" parent="RootMotorY/AnchorMotorY/SectionMotorX/OffsetRight/AnchorMotorX/RootServoMotor/ItemSg90Clamped/RotationCenter/RotationTip" parent_id_path=PackedInt32Array(368480442, 347967162) index="2" unique_id=1376873601 instance=ExtResource("4_qnrsq")]
+transform = Transform3D(-3.8376832e-08, 0.3439723, -0.9389798, -1, -2.6008603e-08, 3.1343156e-08, -1.3640374e-08, 0.9389798, 0.3439723, 5.9321523e-05, 0.0072027817, -0.0013299212)
+
+[node name="PenDrawingPoint" type="Node3D" parent="RootMotorY/AnchorMotorY/SectionMotorX/OffsetRight/AnchorMotorX/RootServoMotor/ItemSg90Clamped/RotationCenter/RotationTip/ServoPenHolder" unique_id=426732459]
+transform = Transform3D(-1, 3.007101e-08, -8.2088214e-08, 1.7763568e-15, 0.9389797, 0.34397227, 8.742278e-08, 0.34397227, -0.9389797, 0.019378763, -0.03478627, -0.03371998)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RootMotorY/AnchorMotorY/SectionMotorX/OffsetRight/AnchorMotorX/RootServoMotor/ItemSg90Clamped/RotationCenter/RotationTip/ServoPenHolder/PenDrawingPoint" unique_id=1199849254]
+mesh = SubResource("SphereMesh_ghvl5")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RootMotorY/AnchorMotorY/SectionMotorX/OffsetRight/AnchorMotorX/RootServoMotor/ItemSg90Clamped/RotationCenter/RotationTip/ServoPenHolder" unique_id=409709536]
+transform = Transform3D(-1, 3.007101e-08, -8.2088214e-08, 1.7763568e-15, 0.9389797, 0.34397227, 8.742278e-08, 0.34397227, -0.9389797, 0.019378766, 0.06041598, 0.0011550328)
+material_override = ExtResource("5_pun3k")
+mesh = SubResource("CylinderMesh_22ssl")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="RootMotorY/AnchorMotorY/SectionMotorX/OffsetRight/AnchorMotorX/RootServoMotor/ItemSg90Clamped/RotationCenter/RotationTip/ServoPenHolder" unique_id=307459218]
+transform = Transform3D(-1, 3.007101e-08, -8.2088214e-08, 1.7763568e-15, 0.9389797, 0.34397227, 8.742278e-08, 0.34397227, -0.9389797, 0.019378763, -0.020445624, -0.028466634)
+material_override = SubResource("StandardMaterial3D_6uiki")
+mesh = SubResource("CylinderMesh_88cey")
+
+[node name="StepMotorX" type="Node3D" parent="RootMotorY/AnchorMotorY/SectionMotorX/OffsetRight/AnchorMotorX" unique_id=1811492113]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.0028572385, 0.046164416, -0.0042007277)
+
+[node name="prefab_sm_28byj_body" parent="RootMotorY/AnchorMotorY/SectionMotorX/OffsetRight/AnchorMotorX/StepMotorX" unique_id=1665543974 instance=ExtResource("6_isy7d")]
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="StepToRawValue" parent="RootMotorY/AnchorMotorY/SectionMotorX/OffsetRight/AnchorMotorX/StepMotorX/prefab_sm_28byj_body/Code" parent_id_path=PackedInt32Array(1665543974, 1651245693) index="0" unique_id=1606048448]
+_number_of_half_steps = 416
+_use_process_refresh = true
+_use_half_steps_clamp = true
+_min_half_steps = 0
+_max_half_steps = 1260
+
+[node name="Rotate" parent="RootMotorY/AnchorMotorY/SectionMotorX/OffsetRight/AnchorMotorX/StepMotorX/prefab_sm_28byj_body/Code/StepToRawValue" index="0" unique_id=2020944874]
+_inverse_rotation = true
+
+[node name="Move" parent="RootMotorY/AnchorMotorY/SectionMotorX/OffsetRight/AnchorMotorX/StepMotorX/prefab_sm_28byj_body/Code/StepToRawValue" index="1" unique_id=1005577003 node_paths=PackedStringArray("_start_node", "_direction_node", "_nodes_to_move")]
+_start_node = NodePath("../../../../../../StartPoint")
+_direction_node = NodePath("../../../../../../StartPoint/MoveDirection")
+_nodes_to_move = [NodePath("../../../../..")]
+_max_distance_in_meter = 0.148
+
+[node name="HatRadiusPoint" parent="RootMotorY/AnchorMotorY/SectionMotorX/OffsetRight/AnchorMotorX/StepMotorX/prefab_sm_28byj_body/RotationRoot/HatCenterPoint" parent_id_path=PackedInt32Array(1665543974, 979653622) index="0" unique_id=1129964081]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0072872676, 0, 0)
+
+[node name="28ByjRailGear" parent="RootMotorY/AnchorMotorY/SectionMotorX/OffsetRight/AnchorMotorX/StepMotorX/prefab_sm_28byj_body/RotationRoot/AnchorToRotate" parent_id_path=PackedInt32Array(1665543974, 897894619) index="1" unique_id=102757078 instance=ExtResource("7_nrvxf")]
+transform = Transform3D(1.9106855e-15, -1, 4.371139e-08, -4.371139e-08, -4.371139e-08, -1, 1, 0, -4.371139e-08, 0, 0.00084894896, 0)
+
+[node name="StepMotorY" type="Node3D" parent="RootMotorY/AnchorMotorY" unique_id=2120794204]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.004, 0.015607594, -0.0008103857)
+
+[node name="prefab_sm_28byj_body" parent="RootMotorY/AnchorMotorY/StepMotorY" unique_id=220905983 instance=ExtResource("6_isy7d")]
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="StepToRawValue" parent="RootMotorY/AnchorMotorY/StepMotorY/prefab_sm_28byj_body/Code" parent_id_path=PackedInt32Array(220905983, 1651245693) index="0" unique_id=1606048448]
+_use_process_refresh = true
+_min_half_steps = 0
+_max_half_steps = 1260
+
+[node name="Rotate" parent="RootMotorY/AnchorMotorY/StepMotorY/prefab_sm_28byj_body/Code/StepToRawValue" index="0" unique_id=2020944874]
+_inverse_rotation = true
+
+[node name="Move" parent="RootMotorY/AnchorMotorY/StepMotorY/prefab_sm_28byj_body/Code/StepToRawValue" index="1" unique_id=1005577003 node_paths=PackedStringArray("_start_node", "_direction_node", "_nodes_to_move")]
+_start_node = NodePath("../../../../../../StartPointY")
+_direction_node = NodePath("../../../../../../StartPointY/DirectionY")
+_nodes_to_move = [NodePath("../../../../..")]
+
+[node name="HatRadiusPoint" parent="RootMotorY/AnchorMotorY/StepMotorY/prefab_sm_28byj_body/RotationRoot/HatCenterPoint" parent_id_path=PackedInt32Array(220905983, 979653622) index="0" unique_id=1129964081]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.007454319, 0, 0)
+
+[node name="28ByjRailGear2" parent="RootMotorY/AnchorMotorY/StepMotorY/prefab_sm_28byj_body/RotationRoot/AnchorToRotate/head" parent_id_path=PackedInt32Array(220905983, 620706957) index="0" unique_id=1695834266 instance=ExtResource("7_nrvxf")]
+transform = Transform3D(1.9106855e-15, -1, 4.371139e-08, -4.371139e-08, -4.371139e-08, -1, 1, 0, -4.371139e-08, -7.450581e-09, 0.17366454, 0)
+
+[node name="28ByjRailGear" parent="RootMotorY/AnchorMotorY/StepMotorY/prefab_sm_28byj_body/RotationRoot/AnchorToRotate/head" parent_id_path=PackedInt32Array(220905983, 620706957) index="1" unique_id=107259976 instance=ExtResource("7_nrvxf")]
+transform = Transform3D(1.9106855e-15, -1, 4.371139e-08, -4.371139e-08, -4.371139e-08, -1, 1, 0, -4.371139e-08, 0, 0, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RootMotorY/AnchorMotorY/StepMotorY/prefab_sm_28byj_body/RotationRoot/AnchorToRotate/head" parent_id_path=PackedInt32Array(220905983, 620706957) index="2" unique_id=1985917309]
+transform = Transform3D(1.9106855e-15, -1, 4.371139e-08, -4.371139e-08, -4.371139e-08, -1, 1, 0, -4.371139e-08, -8.569844e-05, 0.09354171, -0.00034155324)
+mesh = SubResource("BoxMesh_n4few")
+
+[node name="Node" type="Node" parent="." unique_id=1011257654]
+
+[node name="LabTvLoadPreviousNextFollowingLevel" type="Node" parent="." unique_id=1867015247]
+script = ExtResource("8_kom50")
+_next_level_to_load = "uid://ukdjg5lhre6i"
+metadata/_custom_type_script = "uid://btq0mekd8c5tq"
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=485576220]
+transform = Transform3D(0.7242311, 0, 0.6895573, -0.20666456, 0.9540316, 0.21705651, -0.65785944, -0.29970613, 0.69093937, 0, 0.10722814, 0)
+
+[node name="A4D210x297" parent="." unique_id=1421756913 instance=ExtResource("9_68ouu")]
+
+[node name="A5D148x210" parent="." unique_id=560995788 instance=ExtResource("10_tdq8a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.014341906, -0.0012469143, -0.01129297)
+
+[node name="A5D148X210" parent="A5D148x210" index="0" unique_id=337515286]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0070323832, 0.002, 0)
+material_override = SubResource("StandardMaterial3D_qolkx")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1866381236]
+
+[node name="Label Hint" type="Label" parent="CanvasLayer" unique_id=1952483307]
+anchors_preset = -1
+anchor_right = 0.46600002
+anchor_bottom = 0.117000006
+offset_right = 0.5199585
+offset_bottom = -0.2400055
+theme = ExtResource("11_o4iji")
+text = "Hint: 🔴 ↖️↗️↘️↙️"
+
+[node name="Control Devtool" type="Control" parent="CanvasLayer" unique_id=592876139]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HSlider" type="HSlider" parent="CanvasLayer/Control Devtool" unique_id=167931006]
+layout_mode = 0
+offset_left = 239.0
+offset_top = 82.0
+offset_right = 619.0
+offset_bottom = 155.0
+max_value = 1500.0
+
+[node name="HSlider2" type="HSlider" parent="CanvasLayer/Control Devtool" unique_id=945705415]
+layout_mode = 0
+offset_left = 241.0
+offset_top = 26.0
+offset_right = 621.0
+offset_bottom = 99.0
+max_value = 1500.0
+
+[node name="VSlider" type="VSlider" parent="CanvasLayer/Control Devtool" unique_id=1324513731]
+layout_mode = 0
+offset_left = 590.0
+offset_top = 171.0
+offset_right = 683.0
+offset_bottom = 378.0
+max_value = 1.0
+step = 0.001
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1930182125]
+anchors_preset = -1
+anchor_left = 0.8722501
+anchor_top = 0.021000002
+anchor_right = 0.98109376
+anchor_bottom = 0.26933336
+offset_left = -0.48010254
+offset_top = -0.12000084
+offset_right = 0.19995117
+offset_bottom = 0.07998657
+metadata/_edit_use_anchors_ = true
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/ColorRect" unique_id=1347522473]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Lab TV Canvas Prefab2D Level Info" parent="." unique_id=364436903 instance=ExtResource("12_l4xve")]
+
+[node name="Level Title" parent="Lab TV Canvas Prefab2D Level Info/Lab TV Panel Prefab 2D Level Info" parent_id_path=PackedInt32Array(364436903, 255033233) index="0" unique_id=1332115022]
+text = "Level 0024: Vector 2D"
+
+[connection signal="on_byte_request_player_to_game_instance" from="LabTvTbioListenerPlayerToGameInstance" to="LabTvTbioListenerPlayerToGameInstance/LabTVLevel0024PackedByteSpliter" method="push_in_packed_byte_array_to_split"]
+[connection signal="on_byte_integer_found" from="LabTvTbioListenerPlayerToGameInstance/LabTVLevel0024PackedByteSpliter" to="RootMotorY/AnchorMotorY/SectionMotorX/OffsetRight/AnchorMotorX/RootServoMotor/ItemSg90Clamped/Node/IotServoMotorLocalClampAngle" method="set_with_analog_255"]
+[connection signal="on_first_integer_found" from="LabTvTbioListenerPlayerToGameInstance/LabTVLevel0024PackedByteSpliter" to="RootMotorY/AnchorMotorY/SectionMotorX/OffsetRight/AnchorMotorX/StepMotorX/prefab_sm_28byj_body/Code/StepToRawValue" method="set_number_with_half_steps"]
+[connection signal="on_second_integer_found" from="LabTvTbioListenerPlayerToGameInstance/LabTVLevel0024PackedByteSpliter" to="RootMotorY/AnchorMotorY/StepMotorY/prefab_sm_28byj_body/Code/StepToRawValue" method="set_number_with_half_steps"]
+[connection signal="value_changed" from="CanvasLayer/Control Devtool/HSlider" to="RootMotorY/AnchorMotorY/SectionMotorX/OffsetRight/AnchorMotorX/StepMotorX/prefab_sm_28byj_body/Code/StepToRawValue" method="set_number_with_half_steps_with_float"]
+[connection signal="value_changed" from="CanvasLayer/Control Devtool/HSlider2" to="RootMotorY/AnchorMotorY/StepMotorY/prefab_sm_28byj_body/Code/StepToRawValue" method="set_number_with_half_steps_with_float"]
+[connection signal="value_changed" from="CanvasLayer/Control Devtool/VSlider" to="RootMotorY/AnchorMotorY/SectionMotorX/OffsetRight/AnchorMotorX/RootServoMotor/ItemSg90Clamped/Node/IotServoMotorLocalClampAngle" method="set_with_percent_0_1"]
+
+[editable path="RootMotorY/AnchorMotorY/SectionMotorX/OffsetRight/AnchorMotorX/RootServoMotor/ItemSg90Clamped"]
+[editable path="RootMotorY/AnchorMotorY/SectionMotorX/OffsetRight/AnchorMotorX/RootServoMotor/ItemSg90Clamped/RotationCenter/RotationBase/glb_sg_90"]
+[editable path="RootMotorY/AnchorMotorY/SectionMotorX/OffsetRight/AnchorMotorX/StepMotorX/prefab_sm_28byj_body"]
+[editable path="RootMotorY/AnchorMotorY/StepMotorY/prefab_sm_28byj_body"]
+[editable path="A5D148x210"]
+[editable path="Lab TV Canvas Prefab2D Level Info"]
+[editable path="Lab TV Canvas Prefab2D Level Info/Lab TV Panel Prefab 2D Level Info"]

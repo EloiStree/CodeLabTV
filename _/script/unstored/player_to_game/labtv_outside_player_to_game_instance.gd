@@ -12,6 +12,8 @@ func _init() -> void:
 	_instance_in_scene = self
 
 
+
+
 signal on_byte_request_player_to_game( byte_array : PackedByteArray)
 
 signal on_text_request_player_to_game( text : String)
@@ -26,6 +28,9 @@ signal on_text_request_game_to_player( text : String)
 @export var _last_byte_game_to_player : PackedByteArray
 @export var _last_text_game_to_player : String
 
+
+static func get_instance_in_scene():
+	return _instance_in_scene
 
 func send_byte_to_player_from_the_game(byte_array : PackedByteArray):
 	_last_byte_game_to_player = byte_array

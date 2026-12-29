@@ -2,6 +2,42 @@
 
 [ext_resource type="Script" uid="uid://btq0mekd8c5tq" path="res://_/script/unstored/load_next_level/labtv_load_next_following_level.gd" id="1_ho03r"]
 [ext_resource type="PackedScene" uid="uid://1f6phpjj7pl0" path="res://_/scene/prefab/labtv_canvas_prefab_2d_level_info.tscn" id="2_8pelf"]
+[ext_resource type="ArrayMesh" uid="uid://djsk0hmci4g7s" path="res://_/scene/levels/level_0000_write_only/0013_rgba/color_vertex_cube.obj" id="4_usqql"]
+[ext_resource type="Shader" uid="uid://brnmewynxsqgt" path="res://_/scene/levels/level_0000_write_only/0013_rgba/level_0013_rgba_vertex_color_back.gdshader" id="4_wfsb6"]
+[ext_resource type="Shader" uid="uid://i0eaenh7m1r5" path="res://_/scene/levels/level_0000_write_only/0013_rgba/level_0013_rgba_vertex_color_front.gdshader" id="5_boehc"]
+[ext_resource type="Script" uid="uid://7exyj20ylfk0" path="res://_/scene/levels/level_0000_write_only/0013_rgba/lab_tv_lvl0013_color_point_with_position.gd" id="5_usqql"]
+[ext_resource type="Material" uid="uid://sgisk23t8cjm" path="res://_/scene/levels/level_0000_write_only/0013_rgba/material_level_0013_yellow_circle.tres" id="7_8xeh4"]
+[ext_resource type="Script" uid="uid://bys7vswaol7w7" path="res://_/scene/levels/level_0000_write_only/0013_rgba/lab_tv_level_0013_face_camera.gd" id="7_cme6k"]
+[ext_resource type="Script" uid="uid://c0donfqbislt2" path="res://_/script/unstored/player_to_game/labtv_tbio_listener_player_to_game_instance.gd" id="7_sfinf"]
+[ext_resource type="Theme" uid="uid://bninle6lrfb2n" path="res://_/theme/theme_label_in_level.tres" id="8_wfsb6"]
+
+[sub_resource type="Environment" id="Environment_cme6k"]
+background_mode = 1
+background_color = Color(0.1171875, 0.1171875, 0.1171875, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_sfinf"]
+render_priority = 0
+shader = ExtResource("4_wfsb6")
+shader_parameter/transparency_percent = 0.7790000370025
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_av1ul"]
+render_priority = 0
+shader = ExtResource("5_boehc")
+shader_parameter/transparency_percent = 0.5670000269325
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_boehc"]
+transparency = 1
+cull_mode = 2
+shading_mode = 0
+albedo_texture_force_srgb = true
+disable_receive_shadows = true
+
+[sub_resource type="SphereMesh" id="SphereMesh_usqql"]
+material = SubResource("StandardMaterial3D_boehc")
+radius = 0.05
+height = 0.1
+
+[sub_resource type="QuadMesh" id="QuadMesh_j4n4j"]
 
 [node name="Level0013RgbaCube" type="Node3D" unique_id=325947223]
 
@@ -17,6 +53,64 @@ metadata/_edit_use_anchors_ = true
 
 [node name="Level Title" parent="Lab TV Canvas Prefab2D Level Info/Lab TV Panel Prefab 2D Level Info" index="0" unique_id=1332115022]
 text = "Level 0013: Alpha and Vertex Color"
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1380706896]
+transform = Transform3D(0.86352676, -0.017770175, 0.5039898, -0.058833826, 0.9890049, 0.13567613, -0.50085926, -0.14681162, 0.8529867, 1.3833739, 0.7011209, 0.7174544)
+environment = SubResource("Environment_cme6k")
+
+[node name="ColorVertexCube2" type="MeshInstance3D" parent="." unique_id=575360741]
+visible = false
+mesh = ExtResource("4_usqql")
+surface_material_override/0 = SubResource("ShaderMaterial_sfinf")
+
+[node name="ColorVertexCube" type="MeshInstance3D" parent="." unique_id=114807984]
+mesh = ExtResource("4_usqql")
+surface_material_override/0 = SubResource("ShaderMaterial_av1ul")
+
+[node name="ColorPoint" type="MeshInstance3D" parent="ColorVertexCube" unique_id=756476851]
+transform = Transform3D(1.0000001, 0, 0, 0, 1.0000001, 0, 0, 0, 1.0000001, 0, 0, 0)
+mesh = SubResource("SphereMesh_usqql")
+
+[node name="LabTVLvl0013ColorPointWithPosition" type="Node" parent="ColorVertexCube/ColorPoint" unique_id=1753874875 node_paths=PackedStringArray("_node_to_move_as_local", "_linked_mesh")]
+script = ExtResource("5_usqql")
+_node_to_move_as_local = NodePath("..")
+_linked_mesh = NodePath("..")
+metadata/_custom_type_script = "uid://7exyj20ylfk0"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ColorVertexCube/ColorPoint" unique_id=1774483125]
+transform = Transform3D(0.16, 0, 0, 0, 0.16, 0, 0, 0, 0.16, 0, 0, 0)
+material_override = ExtResource("7_8xeh4")
+mesh = SubResource("QuadMesh_j4n4j")
+
+[node name="LabTVLevel0013FaceCamera" type="Node" parent="ColorVertexCube/ColorPoint/MeshInstance3D" unique_id=221298067 node_paths=PackedStringArray("_quad_mesh_instance_target", "_camera_target")]
+script = ExtResource("7_cme6k")
+_quad_mesh_instance_target = NodePath("..")
+_camera_target = NodePath("../../../../Camera3D")
+
+[node name="LabTvTbioListenerPlayerToGameInstance" type="Node" parent="." unique_id=1588280848]
+script = ExtResource("7_sfinf")
+metadata/_custom_type_script = "uid://c0donfqbislt2"
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1979260658]
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=1558693303]
+offset_right = 184.0
+offset_bottom = 40.0
+theme = ExtResource("8_wfsb6")
+text = "Hint: Pink 50%"
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1612584667]
+anchors_preset = -1
+anchor_left = 0.90234375
+anchor_top = 0.016666668
+anchor_right = 0.9903126
+anchor_bottom = 0.156
+offset_right = -0.60009766
+offset_bottom = -0.3199997
+metadata/_edit_use_anchors_ = true
+
+[connection signal="on_color_updated" from="ColorVertexCube/ColorPoint/LabTVLvl0013ColorPointWithPosition" to="CanvasLayer/ColorRect" method="set_color"]
+[connection signal="on_byte_request_player_to_game_instance" from="LabTvTbioListenerPlayerToGameInstance" to="ColorVertexCube/ColorPoint/LabTVLvl0013ColorPointWithPosition" method="set_with_packed_byte_array"]
 
 [editable path="Lab TV Canvas Prefab2D Level Info"]
 [editable path="Lab TV Canvas Prefab2D Level Info/Lab TV Panel Prefab 2D Level Info"]

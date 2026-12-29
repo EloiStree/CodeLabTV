@@ -37,7 +37,7 @@ metadata/_custom_type_script = "uid://cob2ygv03qape"
 
 [node name="LabTvLoadPreviousNextFollowingLevel" type="Node" parent="." unique_id=210853855]
 script = ExtResource("4_lt274")
-_next_level_to_load = "uid://djnwi7iignf23"
+_next_level_to_load = "uid://bggpvjvsd8a1r"
 metadata/_custom_type_script = "uid://btq0mekd8c5tq"
 
 [node name="RotatingLedsDisplay" parent="." unique_id=1217019152 instance=ExtResource("5_5dl8c")]

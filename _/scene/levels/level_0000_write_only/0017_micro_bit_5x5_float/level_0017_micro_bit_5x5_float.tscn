@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://c0donfqbislt2" path="res://_/script/unstored/player_to_game/labtv_tbio_listener_player_to_game_instance.gd" id="1_qtybp"]
 [ext_resource type="Script" uid="uid://btq0mekd8c5tq" path="res://_/script/unstored/load_next_level/labtv_load_next_following_level.gd" id="2_2pxdx"]
 [ext_resource type="Theme" uid="uid://bninle6lrfb2n" path="res://_/theme/theme_label_in_level.tres" id="3_244s3"]
+[ext_resource type="PackedScene" uid="uid://1f6phpjj7pl0" path="res://_/scene/prefab/labtv_canvas_prefab_2d_level_info.tscn" id="6_t767s"]
 
 [sub_resource type="Environment" id="Environment_2pxdx"]
 background_mode = 1
@@ -62,6 +63,11 @@ offset_bottom = 23.0
 theme = ExtResource("3_244s3")
 text = "Hint: Border around 50%,  Center 100%, Rest 0%"
 
+[node name="Lab TV Canvas Prefab2D Level Info" parent="." unique_id=364436903 instance=ExtResource("6_t767s")]
+
+[node name="Level Title" parent="Lab TV Canvas Prefab2D Level Info/Lab TV Panel Prefab 2D Level Info" parent_id_path=PackedInt32Array(364436903, 255033233) index="0" unique_id=1332115022]
+text = "Level 0017: Micro Bit 5x5 Float"
+
 [connection signal="on_byte_request_player_to_game_instance" from="LabTvTbioListenerPlayerToGameInstance" to="MicroBitShapeAndLeds5x5" method="set_from_packed_byte_array"]
 [connection signal="on_byte_request_player_to_game_instance" from="LabTvTbioListenerPlayerToGameInstance" to="MicroBitShapeAndLeds5x5" method="refresh_leds_texture" unbinds=1]
 [connection signal="on_texture_updated" from="MicroBitShapeAndLeds5x5/MicroBitLeds5x5/Code/IotMicroBitSet5x5LedsTexture" to="CanvasLayer/ColorRect/TextureRect" method="set_texture"]
@@ -69,3 +75,5 @@ text = "Hint: Border around 50%,  Center 100%, Rest 0%"
 [editable path="MicroBitShapeAndLeds5x5"]
 [editable path="MicroBitShapeAndLeds5x5/MicroBitShape"]
 [editable path="MicroBitShapeAndLeds5x5/MicroBitLeds5x5"]
+[editable path="Lab TV Canvas Prefab2D Level Info"]
+[editable path="Lab TV Canvas Prefab2D Level Info/Lab TV Panel Prefab 2D Level Info"]

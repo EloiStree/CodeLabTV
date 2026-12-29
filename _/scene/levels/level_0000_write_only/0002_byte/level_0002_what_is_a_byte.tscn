@@ -25,7 +25,6 @@ _level_loader = NodePath("LabtvNodePrefabLoadNextLevel")
 metadata/_custom_type_script = "uid://dp75gpjfcyvva"
 
 [node name="LabtvNodePrefabLoadNextLevel" parent="LabTvTbioListenerPlayerToGameInstance/LabTvLvl0002VictoryCondition" unique_id=1261955443 instance=ExtResource("3_scm2t")]
-_previous_level_to_load = "res://_/scene/levels/level_0001_bit/level_0001_what_is_a_bit.tscn"
 _next_level_to_load = "uid://b6ih4qj0pi2ne"
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=529328404]
@@ -119,6 +118,5 @@ metadata/_custom_type_script = "uid://oytqwk5ru2gy"
 
 [editable path="LabTvTbioListenerPlayerToGameInstance/LabTvLvl0002VictoryCondition/LabtvNodePrefabLoadNextLevel"]
 [editable path="Digit8Segment"]
-[editable path="Digit8Segment/Mesh/digit8"]
 [editable path="Lab TV Canvas Prefab2D Level Info"]
 [editable path="Lab TV Canvas Prefab2D Level Info/Lab TV Panel Prefab 2D Level Info"]

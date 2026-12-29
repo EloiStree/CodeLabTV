@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://bh2eidmp3vfm4"]
+
+[ext_resource type="Script" uid="uid://btq0mekd8c5tq" path="res://_/script/unstored/load_next_level/labtv_load_next_following_level.gd" id="1_x3oum"]
+
+[node name="LabTvLevel0031StepMotorDrawOnWall" type="Node3D" unique_id=969286129]
+
+[node name="LabTvLoadPreviousNextFollowingLevel" type="Node" parent="." unique_id=830938426]
+script = ExtResource("1_x3oum")
+_next_level_to_load = "uid://c168g2fbum8um"
+metadata/_custom_type_script = "uid://btq0mekd8c5tq"

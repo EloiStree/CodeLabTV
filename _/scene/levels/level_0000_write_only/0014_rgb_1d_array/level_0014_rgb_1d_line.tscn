@@ -2,6 +2,12 @@
 
 [ext_resource type="Script" uid="uid://btq0mekd8c5tq" path="res://_/script/unstored/load_next_level/labtv_load_next_following_level.gd" id="1_6bamj"]
 [ext_resource type="PackedScene" uid="uid://cuox48riv87g1" path="res://addons/2026_04_11_gdp_learn_with_sensors/feature/led_color/3d/led_strip_rgb/prefab_led_strip_rgb_hight.tscn" id="2_r4qis"]
+[ext_resource type="PackedScene" uid="uid://1f6phpjj7pl0" path="res://_/scene/prefab/labtv_canvas_prefab_2d_level_info.tscn" id="3_0a785"]
+[ext_resource type="Theme" uid="uid://bninle6lrfb2n" path="res://_/theme/theme_label_in_level.tres" id="4_teaw1"]
+
+[sub_resource type="Environment" id="Environment_0a785"]
+background_mode = 1
+background_color = Color(0.109375, 0.109375, 0.109375, 1)
 
 [node name="Level0014Rgb1dLine" type="Node3D" unique_id=1343692832]
 
@@ -40,6 +46,46 @@ transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0.60990274, 0, -0.06119769
 [node name="prefab_led_strip_rgb_hight10" parent="." unique_id=2127414715 instance=ExtResource("2_r4qis")]
 transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0.68160635, 0, -0.061197698)
 
+[node name="prefab_led_strip_rgb_hight11" parent="." unique_id=977102110 instance=ExtResource("2_r4qis")]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0.7557591, 0, -0.061197698)
+
+[node name="prefab_led_strip_rgb_hight12" parent="." unique_id=1135206288 instance=ExtResource("2_r4qis")]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0.8274628, 0, -0.061197698)
+
+[node name="prefab_led_strip_rgb_hight13" parent="." unique_id=801866297 instance=ExtResource("2_r4qis")]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0.9007252, 0, -0.061197698)
+
+[node name="prefab_led_strip_rgb_hight14" parent="." unique_id=1614782624 instance=ExtResource("2_r4qis")]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0.9724288, 0, -0.061197698)
+
+[node name="prefab_led_strip_rgb_hight15" parent="." unique_id=837911791 instance=ExtResource("2_r4qis")]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 1.0433531, 0, -0.061197698)
+
+[node name="prefab_led_strip_rgb_hight16" parent="." unique_id=292977415 instance=ExtResource("2_r4qis")]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 1.1150566, 0, -0.061197698)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1992817770]
+transform = Transform3D(0.8706139, 0.26005542, -0.41761544, 0, 0.8488689, 0.52860343, 0.49196693, -0.4602095, 0.73903704, 0.09608955, 0.31365407, 0.28377753)
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1935872330]
+transform = Transform3D(0.99246067, 0.05766692, -0.10814997, 0.010794226, 0.8378433, 0.5458039, 0.12208757, -0.5428562, 0.8309041, 0.4170345, 0.4302485, 0.4037844)
+environment = SubResource("Environment_0a785")
+
+[node name="Add Steam Cube as example" type="Node" parent="." unique_id=1709251452]
+
+[node name="Lab TV Canvas Prefab2D Level Info" parent="." unique_id=364436903 instance=ExtResource("3_0a785")]
+
+[node name="Level Title" parent="Lab TV Canvas Prefab2D Level Info/Lab TV Panel Prefab 2D Level Info" parent_id_path=PackedInt32Array(364436903, 255033233) index="0" unique_id=1332115022]
+text = "Level 0014: Array / 1D Game"
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=370667256]
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=677370283]
+offset_right = 40.0
+offset_bottom = 23.0
+theme = ExtResource("4_teaw1")
+text = "Hint: Cylon Cube   R <-> R"
+
 [editable path="prefab_led_strip_rgb_hight"]
 [editable path="prefab_led_strip_rgb_hight2"]
 [editable path="prefab_led_strip_rgb_hight3"]
@@ -50,3 +96,11 @@ transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0.68160635, 0, -0.06119769
 [editable path="prefab_led_strip_rgb_hight8"]
 [editable path="prefab_led_strip_rgb_hight9"]
 [editable path="prefab_led_strip_rgb_hight10"]
+[editable path="prefab_led_strip_rgb_hight11"]
+[editable path="prefab_led_strip_rgb_hight12"]
+[editable path="prefab_led_strip_rgb_hight13"]
+[editable path="prefab_led_strip_rgb_hight14"]
+[editable path="prefab_led_strip_rgb_hight15"]
+[editable path="prefab_led_strip_rgb_hight16"]
+[editable path="Lab TV Canvas Prefab2D Level Info"]
+[editable path="Lab TV Canvas Prefab2D Level Info/Lab TV Panel Prefab 2D Level Info"]

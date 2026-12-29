@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://2shy01jnd73"]
+
+[ext_resource type="PackedScene" uid="uid://bv1wwan413mwx" path="res://addons/2026_12_28_gdp_a4_blueprint/scene/prefab/prefab_paper_vertical_iso_216.tscn" id="1_hcp18"]
+
+[sub_resource type="Environment" id="Environment_c4mvj"]
+background_mode = 1
+background_color = Color(0.1328125, 0.1328125, 0.1328125, 1)
+
+[node name="E000" type="Node3D" unique_id=2068879195]
+
+[node name="VerticalIso216" parent="." unique_id=455108069 instance=ExtResource("1_hcp18")]
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=286747291]
+transform = Transform3D(-0.26303175, -0.60059416, 0.7550503, 0, 0.78260815, 0.62251467, -0.9647872, 0.16374111, -0.20585078, 1.5352279, 1.2465699, -0.8430239)
+environment = SubResource("Environment_c4mvj")

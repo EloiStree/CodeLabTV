@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://c5r3d3a512a3p"]
+
+[ext_resource type="Script" uid="uid://btq0mekd8c5tq" path="res://_/script/unstored/load_next_level/labtv_load_next_following_level.gd" id="1_36hkp"]
+
+[node name="Level0024StepMotorNema3d" type="Node3D" unique_id=1707300744]
+
+[node name="LabTvLoadPreviousNextFollowingLevel" type="Node" parent="." unique_id=1757340892]
+script = ExtResource("1_36hkp")
+_next_level_to_load = "uid://c5r3d3a512a3p"
+metadata/_custom_type_script = "uid://btq0mekd8c5tq"

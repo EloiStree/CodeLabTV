@@ -24,4 +24,4 @@ stretch_mode = 5
 
 [node name="Load Next Level" type="Node" parent="." unique_id=1259035991]
 script = ExtResource("2_st51j")
-_scene_to_load = "uid://cty7dvxlw3vay"
+_scene_to_load = "uid://bd5xi7kiubwap"

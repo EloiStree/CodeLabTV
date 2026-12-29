@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://btq0mekd8c5tq" path="res://_/script/unstored/load_next_level/labtv_load_next_following_level.gd" id="1_cesxn"]
 [ext_resource type="Script" uid="uid://c0donfqbislt2" path="res://_/script/unstored/player_to_game/labtv_tbio_listener_player_to_game_instance.gd" id="1_ub13s"]
 [ext_resource type="PackedScene" uid="uid://bt66rw4tuakyn" path="res://addons/2026_04_11_gdp_learn_with_sensors/assets/3d/temp_3d/matrix_nxn_hub75/128x64/prefab_matrix_led_rgb_flat_1x1_dot_128x64.tscn" id="2_cesxn"]
+[ext_resource type="PackedScene" uid="uid://1f6phpjj7pl0" path="res://_/scene/prefab/labtv_canvas_prefab_2d_level_info.tscn" id="4_mmjx6"]
+[ext_resource type="Theme" uid="uid://bninle6lrfb2n" path="res://_/theme/theme_label_in_level.tres" id="5_y3vuj"]
 
 [sub_resource type="Environment" id="Environment_dcu37"]
 background_mode = 1
@@ -12,8 +14,7 @@ background_color = Color(0.09765625, 0.09765625, 0.09765625, 1)
 
 [node name="LabTvLoadPreviousNextFollowingLevel" type="Node" parent="." unique_id=151527264]
 script = ExtResource("1_cesxn")
-_previous_level_to_load = "uid://cjrrisco5xo51"
-_next_level_to_load = "uid://cxbaargflj0b8"
+_next_level_to_load = "uid://dehf25a031ph8"
 metadata/_custom_type_script = "uid://btq0mekd8c5tq"
 
 [node name="LabTvTbioListenerPlayerToGameInstance" type="Node" parent="." unique_id=338752140]
@@ -29,7 +30,22 @@ environment = SubResource("Environment_dcu37")
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=842265891]
 transform = Transform3D(1, 0, 0, 0, -0.85408294, 0.52013725, 0, -0.52013725, -0.85408294, 0, 0, 0)
 
+[node name="Lab TV Canvas Prefab2D Level Info" parent="." unique_id=364436903 instance=ExtResource("4_mmjx6")]
+
+[node name="Level Title" parent="Lab TV Canvas Prefab2D Level Info/Lab TV Panel Prefab 2D Level Info" parent_id_path=PackedInt32Array(364436903, 255033233) index="0" unique_id=1332115022]
+text = "Level 0020: 128x64 Display"
+
+[node name="CanvasLayer" type="CanvasLayer" parent="Lab TV Canvas Prefab2D Level Info" unique_id=958962357]
+
+[node name="Label" type="Label" parent="Lab TV Canvas Prefab2D Level Info/CanvasLayer" unique_id=1076409980]
+offset_right = 40.0
+offset_bottom = 23.0
+theme = ExtResource("5_y3vuj")
+text = "Hint: White ↙️ Red↖️ Green↗️ Blue↘️"
+
 [connection signal="on_byte_request_player_to_game_instance" from="LabTvTbioListenerPlayerToGameInstance" to="MatrixLedRgbFlat1x1Dot128x64/Code/IotMatrixNxNChangeLedsTextureOnMaterial" method="set_next_frame_with_packed_byte_array"]
 [connection signal="on_byte_request_player_to_game_instance" from="LabTvTbioListenerPlayerToGameInstance" to="MatrixLedRgbFlat1x1Dot128x64/Code/IotMatrixNxNChangeLedsTextureOnMaterial" method="refresh_texture_with_temporary_color_array" unbinds=1]
 
 [editable path="MatrixLedRgbFlat1x1Dot128x64"]
+[editable path="Lab TV Canvas Prefab2D Level Info"]
+[editable path="Lab TV Canvas Prefab2D Level Info/Lab TV Panel Prefab 2D Level Info"]

@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://dehf25a031ph8"]
+
+[ext_resource type="Script" uid="uid://c0donfqbislt2" path="res://_/script/unstored/player_to_game/labtv_tbio_listener_player_to_game_instance.gd" id="1_8dyqe"]
+[ext_resource type="Script" uid="uid://dd2a15i1j80sc" path="res://_/scene/levels/level_0000_write_only/0021_hue_360/lab_tv_lvl0021_split_package_to_two_packs.gd" id="2_yvs60"]
+[ext_resource type="Script" uid="uid://btq0mekd8c5tq" path="res://_/script/unstored/load_next_level/labtv_load_next_following_level.gd" id="3_g1uaa"]
+[ext_resource type="PackedScene" uid="uid://djw5mftkhai0k" path="res://addons/2026_04_11_gdp_learn_with_sensors/assets/3d/temp_3d/leds_circular_board/leds_circular_109/prefab_led_circular_2d_109.tscn" id="4_xoydu"]
+[ext_resource type="PackedScene" uid="uid://c6uybipxyubck" path="res://addons/2026_04_11_gdp_learn_with_sensors/assets/3d/temp_3d/leds_circular_board/leds_circular_137_mm/prefab_leds_low_poly_137_mm.tscn" id="5_kw8gy"]
+[ext_resource type="PackedScene" uid="uid://1f6phpjj7pl0" path="res://_/scene/prefab/labtv_canvas_prefab_2d_level_info.tscn" id="6_74e30"]
+[ext_resource type="Theme" uid="uid://bninle6lrfb2n" path="res://_/theme/theme_label_in_level.tres" id="7_6x1kv"]
+
+[sub_resource type="Environment" id="Environment_uelvn"]
+background_mode = 1
+
+[node name="Level0021HueCircuit360" type="Node3D" unique_id=807391567]
+
+[node name="LabTvTbioListenerPlayerToGameInstance" type="Node" parent="." unique_id=1666155162]
+script = ExtResource("1_8dyqe")
+metadata/_custom_type_script = "uid://c0donfqbislt2"
+
+[node name="LabTVLvl0021SplitPackageToTwoPacks" type="Node" parent="LabTvTbioListenerPlayerToGameInstance" unique_id=1957705605]
+script = ExtResource("2_yvs60")
+metadata/_custom_type_script = "uid://dd2a15i1j80sc"
+
+[node name="LabTvLoadPreviousNextFollowingLevel" type="Node" parent="." unique_id=1503128636]
+script = ExtResource("3_g1uaa")
+_next_level_to_load = "uid://drwwvskomip12"
+metadata/_custom_type_script = "uid://btq0mekd8c5tq"
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1113179940]
+transform = Transform3D(0.959368, -3.7252903e-09, -0.28215784, 0.27496088, 0.22441727, 0.9348976, 0.063321084, -0.9744932, 0.21529874, -0.040956818, 0.117200665, 0.035061494)
+environment = SubResource("Environment_uelvn")
+near = 0.001
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=610838283]
+transform = Transform3D(0.9488462, 0, -0.31573856, 0.26602304, 0.5386305, 0.79944295, 0.17006642, -0.8425421, 0.5110775, 0, 0.6223475, 0)
+
+[node name="LedCircular2D109" parent="." unique_id=1085796171 instance=ExtResource("4_xoydu")]
+transform = Transform3D(1.045, 0, 0, 0, 1.045, 0, 0, 0, 1.045, 0, 0.0015155412, 0)
+
+[node name="LedsLowPoly137Mm" parent="." unique_id=1910778343 instance=ExtResource("5_kw8gy")]
+transform = Transform3D(1.17, 0, 0, 0, 1.17, 0, 0, 0, 1.17, 0, 0, 0)
+
+[node name="Lab TV Canvas Prefab2D Level Info" parent="." unique_id=364436903 instance=ExtResource("6_74e30")]
+
+[node name="Level Title" parent="Lab TV Canvas Prefab2D Level Info/Lab TV Panel Prefab 2D Level Info" parent_id_path=PackedInt32Array(364436903, 255033233) index="0" unique_id=1332115022]
+text = "Level 0021: HUE"
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1236447886]
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=36224014]
+offset_right = 40.0
+offset_bottom = 23.0
+theme = ExtResource("7_6x1kv")
+text = "Hint: Display 58 Rainbow HUE "
+
+[connection signal="on_byte_request_player_to_game_instance" from="LabTvTbioListenerPlayerToGameInstance" to="LabTvTbioListenerPlayerToGameInstance/LabTVLvl0021SplitPackageToTwoPacks" method="push_in_packed_byte_array_to_split"]
+
+[editable path="LedCircular2D109"]
+[editable path="LedsLowPoly137Mm"]
+[editable path="Lab TV Canvas Prefab2D Level Info"]
+[editable path="Lab TV Canvas Prefab2D Level Info/Lab TV Panel Prefab 2D Level Info"]

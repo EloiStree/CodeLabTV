@@ -1,7 +1,10 @@
 [gd_scene format=3 uid="uid://cc17li0643w3s"]
 
+[ext_resource type="Script" uid="uid://c0donfqbislt2" path="res://_/script/unstored/player_to_game/labtv_tbio_listener_player_to_game_instance.gd" id="1_mnnpr"]
 [ext_resource type="Script" uid="uid://btq0mekd8c5tq" path="res://_/script/unstored/load_next_level/labtv_load_next_following_level.gd" id="1_oaldk"]
 [ext_resource type="PackedScene" uid="uid://cwnvghdliqos1" path="res://addons/2026_04_11_gdp_learn_with_sensors/assets/3d/temp_3d/matrix_nxn_hub75/16x16/scene/prefab/prefab_matrix_led_rgb_16x16_3d.tscn" id="2_yvf1t"]
+[ext_resource type="PackedScene" uid="uid://1f6phpjj7pl0" path="res://_/scene/prefab/labtv_canvas_prefab_2d_level_info.tscn" id="3_sryca"]
+[ext_resource type="Theme" uid="uid://bninle6lrfb2n" path="res://_/theme/theme_label_in_level.tres" id="4_1axqh"]
 
 [node name="Level0015Rgb2d16x16Matrix" type="Node3D" unique_id=121882109]
 
@@ -11,3 +14,42 @@ _next_level_to_load = "uid://dg845dghkq3nr"
 metadata/_custom_type_script = "uid://btq0mekd8c5tq"
 
 [node name="MatrixLedRgb16x16" parent="." unique_id=1400363824 instance=ExtResource("2_yvf1t")]
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=78916043]
+transform = Transform3D(1, 0, 0, 0, 0.30492523, 0.95237625, 0, -0.95237625, 0.30492523, 0.020978902, 0.04554529, -0.0053373217)
+near = 0.001
+
+[node name="Lab TV Canvas Prefab2D Level Info" parent="." unique_id=364436903 instance=ExtResource("3_sryca")]
+
+[node name="Level Title" parent="Lab TV Canvas Prefab2D Level Info/Lab TV Panel Prefab 2D Level Info" parent_id_path=PackedInt32Array(364436903, 255033233) index="0" unique_id=1332115022]
+text = "Level 0015: 2D Array"
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=367460803]
+
+[node name="Label Hints" type="Label" parent="CanvasLayer" unique_id=1360297677]
+offset_right = 40.0
+offset_bottom = 23.0
+theme = ExtResource("4_1axqh")
+text = "Hint: Black ↙️ Green↖️ Red↘️  White↗️"
+
+[node name="Label Note" type="Label" parent="CanvasLayer" unique_id=1234610971]
+offset_top = 56.0
+offset_right = 501.0
+offset_bottom = 106.0
+theme = ExtResource("4_1axqh")
+text = "📕 Z in UTF8 for zig zag style"
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1497241796]
+transform = Transform3D(0.956694, 0, -0.2910956, 0.19446202, 0.7441299, 0.63910496, 0.21661295, -0.6680349, 0.7119047, 0, 0, 0)
+
+[node name="LabTvTbioListenerPlayerToGameInstance" type="Node" parent="." unique_id=502640946]
+script = ExtResource("1_mnnpr")
+metadata/_custom_type_script = "uid://c0donfqbislt2"
+
+[connection signal="on_byte_request_player_to_game_instance" from="LabTvTbioListenerPlayerToGameInstance" to="MatrixLedRgb16x16/Node/SetLedFront" method="set_next_and_refresh_frame_with_packed_byte_array"]
+[connection signal="on_byte_request_player_to_game_instance" from="LabTvTbioListenerPlayerToGameInstance" to="MatrixLedRgb16x16/Node/SetLedBack" method="set_next_and_refresh_frame_with_packed_byte_array"]
+
+[editable path="MatrixLedRgb16x16"]
+[editable path="MatrixLedRgb16x16/MatrixLedRgb16x16NoFace3D"]
+[editable path="Lab TV Canvas Prefab2D Level Info"]
+[editable path="Lab TV Canvas Prefab2D Level Info/Lab TV Panel Prefab 2D Level Info"]

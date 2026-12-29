@@ -1,0 +1,86 @@
+[gd_scene format=3 uid="uid://bd5xi7kiubwap"]
+
+[ext_resource type="Texture2D" uid="uid://wrs672mtbrwx" path="res://_/2d/qr/qr_beer_donation.png" id="1_oo3mp"]
+[ext_resource type="FontFile" uid="uid://xjljfqh8tl5o" path="res://_/font/impact/impact.ttf" id="2_pyb0v"]
+[ext_resource type="Script" uid="uid://cdvead7asinxu" path="res://_/script/unstored/labtv_load_next_scene_with_timer.gd" id="3_6rkri"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_m6y5j"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_wwya4"]
+font = ExtResource("2_pyb0v")
+font_size = 41
+
+[sub_resource type="LabelSettings" id="LabelSettings_pokil"]
+font = ExtResource("2_pyb0v")
+font_size = 60
+
+[node name="SceneLoadingSendBeer" type="Control" unique_id=1942140881]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=642106966]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="TextureRect" type="PanelContainer" parent="." unique_id=194101551]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.1
+anchor_top = 0.17605557
+anchor_right = 0.9
+anchor_bottom = 0.86700004
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_m6y5j")
+metadata/_edit_use_anchors_ = true
+
+[node name="AspectRatioContainer" type="AspectRatioContainer" parent="TextureRect" unique_id=1599450546]
+layout_mode = 2
+
+[node name="TextureRect2" type="TextureRect" parent="TextureRect/AspectRatioContainer" unique_id=147299404]
+layout_mode = 2
+texture = ExtResource("1_oo3mp")
+expand_mode = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="Label Url Doc" type="Label" parent="." unique_id=506774429]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.02
+anchor_top = 0.9
+anchor_right = 0.98
+anchor_bottom = 0.98
+offset_right = 0.3199463
+offset_bottom = -0.040039063
+text = "https://buymeacoffee.com/apintio"
+label_settings = SubResource("LabelSettings_wwya4")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label Title Doc" type="Label" parent="." unique_id=1754962852]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.02
+anchor_top = 0.027777778
+anchor_right = 0.98
+anchor_bottom = 0.14172228
+offset_right = 0.3199463
+offset_bottom = -0.040039063
+text = "Send the developer a pizza"
+label_settings = SubResource("LabelSettings_pokil")
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Load Next Level" type="Node" parent="." unique_id=1525320350]
+script = ExtResource("3_6rkri")
+_scene_to_load = "uid://cty7dvxlw3vay"

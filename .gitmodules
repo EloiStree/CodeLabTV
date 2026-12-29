@@ -73,3 +73,9 @@
 [submodule "addons/2026_12_24_gdp_rotating_display_shader"]
 	path = addons/2026_12_24_gdp_rotating_display_shader
 	url = https://github.com/EloiStree/2026_12_24_gdp_rotating_display_shader
+[submodule "addons/2026_12_28_gdp_a4_blueprint"]
+	path = addons/2026_12_28_gdp_a4_blueprint
+	url = https://github.com/EloiStree/2026_12_28_gdp_a4_blueprint.git
+[submodule "addons/2026_12_29_gdp_draw_on_leds_and_paper"]
+	path = addons/2026_12_29_gdp_draw_on_leds_and_paper
+	url = https://github.com/EloiStree/2026_12_29_gdp_draw_on_leds_and_paper.git

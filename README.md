@@ -1,3 +1,15 @@
+# Code Lab TV
+
+**When will this game be available in the store?**   
+"Now and never."   
+
+I am not planning to set a release date.     
+The project will continue as long as I am able to work on it.   
+
+**GitHub Releases** always contains the latest "fresh" version.    
+
+-------
+
 Wiki: https://github.com/EloiStree/WikiCodeLabTV/releases
 
 Solution
@@ -52,7 +64,7 @@ The code Lab XR is an introduction to tournament in cinema.
 
  
  
-# CodeLabTV
+# The Idea
 
 Designed for Android TV, this application lets you learn coding by playing a collection of small games directly on your TV.     
 It is completely free, and part of the Code Lab ecosystem, a non-profit personnal initiative dedicated to organizing coding tournaments for developers.     
