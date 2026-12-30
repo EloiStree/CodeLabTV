@@ -3,17 +3,36 @@
 [ext_resource type="Script" uid="uid://btq0mekd8c5tq" path="res://_/script/unstored/load_next_level/labtv_load_next_following_level.gd" id="1_qaofj"]
 [ext_resource type="PackedScene" uid="uid://1f6phpjj7pl0" path="res://_/scene/prefab/labtv_canvas_prefab_2d_level_info.tscn" id="2_5jehu"]
 [ext_resource type="Theme" uid="uid://bninle6lrfb2n" path="res://_/theme/theme_label_in_level.tres" id="3_1qobi"]
+[ext_resource type="PackedScene" uid="uid://dm2kyrrvp62re" path="res://addons/2026_04_11_gdp_learn_with_sensors/assets/3d/temp_3d/flip_dot/flip_dot_circle_3d/scene/prefab/group/prefab_flip_dot_grid_byte.tscn" id="3_oyqlp"]
+[ext_resource type="PackedScene" uid="uid://bwfxxgiq00qxa" path="res://addons/2026_04_11_gdp_learn_with_sensors/assets/3d/temp_3d/flip_dot/flip_dot_circle_3d/scene/prefab/group/prefab_flip_dot_grid_3_x_5.tscn" id="3_vi7si"]
 [ext_resource type="FontFile" uid="uid://yqo88k0jdcgp" path="res://addons/2025_01_01_gdp_square_color_telemetry/font/vertical_6_bits_b64.ttf" id="4_lv6nv"]
 [ext_resource type="FontFile" uid="uid://cb1fdm4r50fes" path="res://addons/2025_01_01_gdp_square_color_telemetry/font/vertical_4_bits_a_to_p.ttf" id="5_egftt"]
 [ext_resource type="FontFile" uid="uid://btygrm57r80ek" path="res://addons/2025_01_01_gdp_square_color_telemetry/font/vertical_8_bits_257.ttf" id="6_7jca3"]
 [ext_resource type="FontFile" uid="uid://b8t8ynffo7e8c" path="res://addons/2025_01_01_gdp_square_color_telemetry/font/font_barcode_fre3of9x.ttf" id="7_ucprn"]
 [ext_resource type="FontFile" uid="uid://dpibo14ibvg6f" path="res://_/scene/levels/level_0000_write_only/0011_font/xbox_360_on_off_input.ttf" id="8_dx2ry"]
 [ext_resource type="Script" uid="uid://c0donfqbislt2" path="res://_/script/unstored/player_to_game/labtv_tbio_listener_player_to_game_instance.gd" id="9_4fyqm"]
-[ext_resource type="Script" uid="uid://q1yl26djylu5" path="res://addons/2025_01_01_gdp_square_color_telemetry/script/colormetry_packed_byte_to_text_emit.gd" id="10_6lxyo"]
+[ext_resource type="FontFile" uid="uid://p23nx7m5q3id" path="res://_/scene/levels/level_0000_write_only/0011_font/from_web_free/3x5.ttf" id="11_csyr6"]
+
+[sub_resource type="Theme" id="Theme_oyqlp"]
+default_font = ExtResource("11_csyr6")
+default_font_size = 64
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_51jev"]
 
+[sub_resource type="Environment" id="Environment_x51bs"]
+background_mode = 1
+background_color = Color(0.1328125, 0.1328125, 0.1328125, 1)
+
 [node name="Level0011Font" type="Node3D" unique_id=1424834968]
+
+[node name="LabTvTbioListenerPlayerToGameInstance" type="Node" parent="." unique_id=1105574450]
+script = ExtResource("9_4fyqm")
+metadata/_custom_type_script = "uid://c0donfqbislt2"
+
+[node name="FlipDotGridByte" parent="." unique_id=1063053336 instance=ExtResource("3_oyqlp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.037581325)
+
+[node name="FlipDotGrid3x5" parent="." unique_id=207537389 instance=ExtResource("3_vi7si")]
 
 [node name="LabTvLoadPreviousNextFollowingLevel" type="Node" parent="." unique_id=1037879140]
 script = ExtResource("1_qaofj")
@@ -25,7 +44,7 @@ metadata/_custom_type_script = "uid://btq0mekd8c5tq"
 [node name="Lab TV Canvas Prefab2D Level Info" parent="." unique_id=364436903 instance=ExtResource("2_5jehu")]
 
 [node name="Level Title" parent="Lab TV Canvas Prefab2D Level Info/Lab TV Panel Prefab 2D Level Info" parent_id_path=PackedInt32Array(364436903, 255033233) index="0" unique_id=1332115022]
-text = "Level 0011: LiFi Font B64 "
+text = "Level 0011: Font 3x5"
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=723198125]
 
@@ -36,88 +55,26 @@ anchor_bottom = 0.068
 offset_right = 0.2399292
 offset_bottom = 0.0399971
 theme = ExtResource("3_1qobi")
-text = "Hint: 111110"
-
-[node name="Panel Byte As RGB 6Bit2" type="Panel" parent="CanvasLayer" unique_id=947427492]
-custom_minimum_size = Vector2(0, 58)
-offset_left = 807.0
-offset_top = 266.0
-offset_right = 1239.0
-offset_bottom = 496.0
-theme_override_styles/panel = SubResource("StyleBoxEmpty_51jev")
-
-[node name="Label Black" type="Label" parent="CanvasLayer/Panel Byte As RGB 6Bit2" unique_id=1611937459]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_colors/font_color = Color(0.09, 0.09, 0.09, 1)
-theme_override_fonts/font = ExtResource("4_lv6nv")
-theme_override_font_sizes/font_size = 256
-text = "AABCEIQg}"
-ellipsis_char = ""
-
-[node name="Label Red" type="Label" parent="CanvasLayer/Panel Byte As RGB 6Bit2" unique_id=873966556]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_colors/font_color = Color(1, 0, 0.07121277, 1)
-theme_override_fonts/font = ExtResource("4_lv6nv")
-theme_override_font_sizes/font_size = 256
-text = "AAABCEIQg}"
-ellipsis_char = ""
-
-[node name="Label Green" type="Label" parent="CanvasLayer/Panel Byte As RGB 6Bit2" unique_id=822899135]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_colors/font_color = Color(0.033380985, 1, 0, 1)
-theme_override_fonts/font = ExtResource("4_lv6nv")
-theme_override_font_sizes/font_size = 256
-text = "AAAABCEIQg}"
-ellipsis_char = ""
-
-[node name="Label Blue" type="Label" parent="CanvasLayer/Panel Byte As RGB 6Bit2" unique_id=860423554]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_colors/font_color = Color(0.05724907, 0, 1, 1)
-theme_override_fonts/font = ExtResource("4_lv6nv")
-theme_override_font_sizes/font_size = 256
-text = "AAAAABCEIQg}"
-ellipsis_char = ""
-
-[node name="Label Line" type="Label" parent="CanvasLayer/Panel Byte As RGB 6Bit2" unique_id=302274292]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_fonts/font = ExtResource("4_lv6nv")
-theme_override_font_sizes/font_size = 256
-text = "|AAAAAAAAAAA|"
-ellipsis_char = ""
+text = "Hint: A-z 0 9"
 
 [node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer" unique_id=139439899]
 anchors_preset = -1
 anchor_top = 0.165
 anchor_right = 0.998
 anchor_bottom = 0.85400003
-offset_top = 0.19999695
+offset_top = -68.8
 offset_right = -0.44006348
 offset_bottom = 0.11999512
+
+[node name="Label Text As Font 3x5" type="Label" parent="CanvasLayer/VBoxContainer" unique_id=1469676393]
+layout_mode = 2
+theme = SubResource("Theme_oyqlp")
+text = " abc 01234"
+
+[node name="Label Text Display" type="Label" parent="CanvasLayer/VBoxContainer" unique_id=652641970]
+layout_mode = 2
+theme = ExtResource("3_1qobi")
+text = " abcdefghijklmnop"
 
 [node name="Label Vertical Base64 4Bit" type="Label" parent="CanvasLayer/VBoxContainer" unique_id=155645355]
 layout_mode = 2
@@ -125,7 +82,21 @@ theme_override_fonts/font = ExtResource("5_egftt")
 theme_override_font_sizes/font_size = 48
 text = "abcdefghijklmnop"
 
+[node name="Label Bar Code" type="Label" parent="CanvasLayer/VBoxContainer" unique_id=1104722208]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("7_ucprn")
+theme_override_font_sizes/font_size = 48
+text = " abcdef"
+
+[node name="Label Char" type="Label" parent="CanvasLayer/VBoxContainer" unique_id=1790536842]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("8_dx2ry")
+theme_override_font_sizes/font_size = 64
+text = "Abcd"
+vertical_alignment = 1
+
 [node name="Panel Byte As RGB" type="Panel" parent="CanvasLayer/VBoxContainer" unique_id=230967916]
+visible = false
 custom_minimum_size = Vector2(0, 58)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxEmpty_51jev")
@@ -195,12 +166,14 @@ text = "p00000bceip"
 ellipsis_char = ""
 
 [node name="Label Vertical Base64 6Bit" type="Label" parent="CanvasLayer/VBoxContainer" unique_id=156402222]
+visible = false
 layout_mode = 2
 theme_override_fonts/font = ExtResource("4_lv6nv")
 theme_override_font_sizes/font_size = 48
 text = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+_"
 
 [node name="Panel Byte As RGB 6Bit" type="Panel" parent="CanvasLayer/VBoxContainer" unique_id=387265075]
+visible = false
 custom_minimum_size = Vector2(0, 58)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxEmpty_51jev")
@@ -270,12 +243,14 @@ text = "|AAAAAAAAAAA|"
 ellipsis_char = ""
 
 [node name="Label Vertical Base64 8Bit" type="Label" parent="CanvasLayer/VBoxContainer" unique_id=1975503880]
+visible = false
 layout_mode = 2
 theme_override_fonts/font = ExtResource("6_7jca3")
 theme_override_font_sizes/font_size = 48
 text = "ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖ×ØÙÚÛÜÝB"
 
 [node name="Panel Byte As RGB 8Bit" type="Panel" parent="CanvasLayer/VBoxContainer" unique_id=1288733575]
+visible = false
 custom_minimum_size = Vector2(0, 58)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxEmpty_51jev")
@@ -345,6 +320,7 @@ text = "900000123456789"
 ellipsis_char = ""
 
 [node name="Panel Byte As BRGBYCPW 8Bit" type="Panel" parent="CanvasLayer/VBoxContainer" unique_id=475511169]
+visible = false
 custom_minimum_size = Vector2(0, 58)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxEmpty_51jev")
@@ -452,44 +428,90 @@ theme_override_font_sizes/font_size = 48
 text = "900000000123456789"
 ellipsis_char = ""
 
-[node name="Label Text Display" type="Label" parent="CanvasLayer/VBoxContainer" unique_id=652641970]
+[node name="Panel Byte As RGB 6Bit2" type="Panel" parent="CanvasLayer/VBoxContainer" unique_id=947427492]
+visible = false
+custom_minimum_size = Vector2(0, 58)
 layout_mode = 2
-theme = ExtResource("3_1qobi")
-text = " abcdefghijklmnop"
+theme_override_styles/panel = SubResource("StyleBoxEmpty_51jev")
+metadata/_edit_use_anchors_ = true
 
-[node name="Label Bar Code" type="Label" parent="CanvasLayer/VBoxContainer" unique_id=1104722208]
-layout_mode = 2
-theme_override_fonts/font = ExtResource("7_ucprn")
-theme_override_font_sizes/font_size = 48
-text = " abcdef"
+[node name="Label Black" type="Label" parent="CanvasLayer/VBoxContainer/Panel Byte As RGB 6Bit2" unique_id=1611937459]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.09, 0.09, 0.09, 1)
+theme_override_fonts/font = ExtResource("4_lv6nv")
+theme_override_font_sizes/font_size = 256
+text = "AABCEIQg}"
+ellipsis_char = ""
 
-[node name="Label Char" type="Label" parent="CanvasLayer" unique_id=1790536842]
-anchors_preset = -1
-anchor_left = 0.93100005
-anchor_top = 0.037
-anchor_right = 0.98100007
-anchor_bottom = 0.11400001
-offset_left = 0.3199463
-offset_top = 0.3600006
-offset_right = 0.3199463
-offset_bottom = -0.08000183
-theme_override_fonts/font = ExtResource("8_dx2ry")
-theme_override_font_sizes/font_size = 64
-text = "A"
-horizontal_alignment = 1
-vertical_alignment = 1
+[node name="Label Red" type="Label" parent="CanvasLayer/VBoxContainer/Panel Byte As RGB 6Bit2" unique_id=873966556]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0, 0.07121277, 1)
+theme_override_fonts/font = ExtResource("4_lv6nv")
+theme_override_font_sizes/font_size = 256
+text = "AAABCEIQg}"
+ellipsis_char = ""
 
-[node name="LabTvTbioListenerPlayerToGameInstance" type="Node" parent="." unique_id=1105574450]
-script = ExtResource("9_4fyqm")
-metadata/_custom_type_script = "uid://c0donfqbislt2"
+[node name="Label Green" type="Label" parent="CanvasLayer/VBoxContainer/Panel Byte As RGB 6Bit2" unique_id=822899135]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.033380985, 1, 0, 1)
+theme_override_fonts/font = ExtResource("4_lv6nv")
+theme_override_font_sizes/font_size = 256
+text = "AAAABCEIQg}"
+ellipsis_char = ""
 
-[node name="ColormetryPackedByteToTextEmit" type="Node" parent="LabTvTbioListenerPlayerToGameInstance" unique_id=1162860036 node_paths=PackedStringArray("_labels")]
-script = ExtResource("10_6lxyo")
-_labels = [NodePath("../../CanvasLayer/VBoxContainer/Label Bar Code"), NodePath("../../CanvasLayer/VBoxContainer/Label Vertical Base64 4Bit"), NodePath("../../CanvasLayer/VBoxContainer/Label Text Display"), NodePath("../../CanvasLayer/Label Char")]
-metadata/_custom_type_script = "uid://q1yl26djylu5"
+[node name="Label Blue" type="Label" parent="CanvasLayer/VBoxContainer/Panel Byte As RGB 6Bit2" unique_id=860423554]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.05724907, 0, 1, 1)
+theme_override_fonts/font = ExtResource("4_lv6nv")
+theme_override_font_sizes/font_size = 256
+text = "AAAAABCEIQg}"
+ellipsis_char = ""
 
+[node name="Label Line" type="Label" parent="CanvasLayer/VBoxContainer/Panel Byte As RGB 6Bit2" unique_id=302274292]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("4_lv6nv")
+theme_override_font_sizes/font_size = 256
+text = "|AAAAAAAAAAA|"
+ellipsis_char = ""
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1671547038]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0.027019195, 0.10869155, 0.027127799)
+environment = SubResource("Environment_x51bs")
+near = 0.001
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Camera3D" unique_id=234686700]
+transform = Transform3D(0.992562, -0.06825291, -0.10080785, 0, 0.82805705, -0.56064385, 0.12174023, 0.5564738, 0.821898, -0.034342676, 0, 0)
+
+[connection signal="on_byte_request_player_to_game_instance" from="LabTvTbioListenerPlayerToGameInstance" to="FlipDotGridByte/Code/IotFlipDotArrayReference" method="set_with_bits_from_packed_byte_array"]
+[connection signal="on_byte_request_player_to_game_instance" from="LabTvTbioListenerPlayerToGameInstance" to="FlipDotGrid3x5/Code/IotFlipDotGridToArrayFont3x5" method="set_with_char_from_first_in_packed_byte_array"]
 [connection signal="timeout" from="LabTvLoadPreviousNextFollowingLevel/Timer" to="LabTvLoadPreviousNextFollowingLevel" method="load_previous_level_with_inspector_delay"]
-[connection signal="on_byte_request_player_to_game_instance" from="LabTvTbioListenerPlayerToGameInstance" to="LabTvTbioListenerPlayerToGameInstance/ColormetryPackedByteToTextEmit" method="push_in_packed_byte_array"]
 
+[editable path="FlipDotGridByte"]
+[editable path="FlipDotGrid3x5"]
 [editable path="Lab TV Canvas Prefab2D Level Info"]
 [editable path="Lab TV Canvas Prefab2D Level Info/Lab TV Panel Prefab 2D Level Info"]

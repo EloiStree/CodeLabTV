@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://crsn7ykggr18w"]
+
+[ext_resource type="Script" uid="uid://c0donfqbislt2" path="res://_/script/unstored/player_to_game/labtv_tbio_listener_player_to_game_instance.gd" id="1_3gn5m"]
+[ext_resource type="PackedScene" uid="uid://iahp5b7ns2pb" path="res://addons/2026_04_11_gdp_learn_with_sensors/assets/3d/temp_3d/flip_dot/flip_dot_circle_3d/scene/prefab/group/prefab_flip_dot_grid_big_64_x_64.tscn" id="2_nknax"]
+[ext_resource type="Script" uid="uid://btq0mekd8c5tq" path="res://_/script/unstored/load_next_level/labtv_load_next_following_level.gd" id="4_wo44o"]
+[ext_resource type="PackedScene" uid="uid://1f6phpjj7pl0" path="res://_/scene/prefab/labtv_canvas_prefab_2d_level_info.tscn" id="5_mpivf"]
+[ext_resource type="Theme" uid="uid://bninle6lrfb2n" path="res://_/theme/theme_label_in_level.tres" id="6_7wbf4"]
+
+[sub_resource type="Environment" id="Environment_x51bs"]
+background_mode = 1
+background_color = Color(0.1328125, 0.1328125, 0.1328125, 1)
+
+[node name="LevelGimbalAndFluid" type="Node3D" unique_id=1424834968]
+
+[node name="Timer" type="Timer" parent="." unique_id=1537812754]
+wait_time = 0.1
+one_shot = true
+autostart = true
+
+[node name="LabTvTbioListenerPlayerToGameInstance" type="Node" parent="." unique_id=1105574450]
+script = ExtResource("1_3gn5m")
+metadata/_custom_type_script = "uid://c0donfqbislt2"
+
+[node name="FlipDotGridBig64x64" parent="." unique_id=386070787 instance=ExtResource("2_nknax")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.037581325)
+
+[node name="IotFlipDotSetArrayReferenceWithRandomDelay" parent="FlipDotGridBig64x64/Code" parent_id_path=PackedInt32Array(386070787, 174757093) index="1" unique_id=2092797967]
+_min_micro_delay = 0.0
+_max_micro_delay = 0.01
+_with_random_order = false
+
+[node name="Timer" type="Timer" parent="FlipDotGridBig64x64/Dots/FlipDotCircularMinimal4081/RootRotatingDot" parent_id_path=PackedInt32Array(386070787, 1771138926) index="1" unique_id=1790109672]
+
+[node name="LabTvLoadPreviousNextFollowingLevel" type="Node" parent="." unique_id=1037879140]
+script = ExtResource("4_wo44o")
+_next_level_to_load = "uid://08kpt5cd5jf8"
+metadata/_custom_type_script = "uid://btq0mekd8c5tq"
+
+[node name="Timer" type="Timer" parent="LabTvLoadPreviousNextFollowingLevel" unique_id=735781044]
+
+[node name="Lab TV Canvas Prefab2D Level Info" parent="." unique_id=364436903 instance=ExtResource("5_mpivf")]
+visible = false
+
+[node name="Level Title" parent="Lab TV Canvas Prefab2D Level Info/Lab TV Panel Prefab 2D Level Info" parent_id_path=PackedInt32Array(364436903, 255033233) index="0" unique_id=1332115022]
+text = "Level 0011: Font 3x5"
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=723198125]
+visible = false
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=1965658686]
+anchors_preset = -1
+anchor_right = 0.61700004
+anchor_bottom = 0.068
+offset_right = 0.2399292
+offset_bottom = 0.0399971
+theme = ExtResource("6_7wbf4")
+text = "Hint: Look at player hand"
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1671547038]
+transform = Transform3D(0.6741505, -0.35870868, 0.6456384, 0.0099641215, 0.8784828, 0.47766978, -0.73852676, -0.3155882, 0.5958041, 1.0101348, 0.22068992, 0.810896)
+environment = SubResource("Environment_x51bs")
+near = 0.001
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Camera3D" unique_id=234686700]
+transform = Transform3D(0.992562, 0.06532641, -0.10272849, 7.450581e-09, 0.84383357, 0.536605, 0.12174023, -0.53261375, 0.8375572, -0.16502824, -0.23967564, 1.0654945)
+
+[connection signal="timeout" from="Timer" to="FlipDotGridBig64x64/Code/IotFlipDotArrayReference" method="set_rotation_timing_in_seconds_for_all" binds= [0.4]]
+[connection signal="on_byte_request_player_to_game_instance" from="LabTvTbioListenerPlayerToGameInstance" to="FlipDotGridBig64x64/Code/IotFlipDotSetArrayReferenceWithRandomDelay" method="set_with_bits_from_packed_byte_array"]
+[connection signal="timeout" from="LabTvLoadPreviousNextFollowingLevel/Timer" to="LabTvLoadPreviousNextFollowingLevel" method="load_previous_level_with_inspector_delay"]
+
+[editable path="FlipDotGridBig64x64"]
+[editable path="Lab TV Canvas Prefab2D Level Info"]
+[editable path="Lab TV Canvas Prefab2D Level Info/Lab TV Panel Prefab 2D Level Info"]
