@@ -8,6 +8,15 @@ The project will continue as long as I am able to work on it.
 
 **GitHub Releases** always contains the latest "fresh" version.    
 
+
+----------
+
+**Project in one line:**   
+> Practice your favourite programming language while learning robotics.    
+
+**Second concept of the project:**  
+> Learn video game industry concepts by exploring the open-source exercise code in Godot.   
+
 --------
 
 <img width="927" height="787" alt="image" src="https://github.com/user-attachments/assets/e40fd818-58ce-44d0-91a6-aa170e37b6f2" />
