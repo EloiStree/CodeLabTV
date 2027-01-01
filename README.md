@@ -8,6 +8,12 @@ The project will continue as long as I am able to work on it.
 
 **GitHub Releases** always contains the latest "fresh" version.    
 
+If you want my "yesterday at 2 a.m." version:   
+```
+git clone --recursive https://github.com/EloiStree/CodeLabTV.git
+cd CodeLabTV
+git submodule foreach 'git switch main'
+```
 
 ----------
 
