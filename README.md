@@ -98,6 +98,7 @@ The general principles of these stores align with what I want for the project:
 - Open source.
 - Follow a white-hat philosophy.
 - Respect the community and its values.
+- Fully own the asset in the game.
 
 Basically, getting an app published on these stores is quite a challenge. 👌 But I'll give it a try!    
 
