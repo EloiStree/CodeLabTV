@@ -85,6 +85,8 @@ _You need to play [CodeLabTV](https://github.com/EloiStree/CodeLabTV) before [Co
 
 --------
 
+# Publishing Hell
+
 I want to try publishing CodeLabTV on as many app stores as possible, partly to learn how the publishing process works.   
   
 To do that, I want to keep the app simple, straightforward, ad-free and sponsor-free. My goal is to publish it on platforms like Flathub, F-Droid and Pi-Apps.   
