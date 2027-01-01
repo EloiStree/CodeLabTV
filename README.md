@@ -6,7 +6,8 @@
 I am not planning to set a release date.     
 The project will continue as long as I am able to work on it.   
 
-**GitHub Releases** always contains the latest "kinda stable demo" version.    
+**GitHub Releases** always contains the latest "kinda stable demo" version:   
+https://github.com/EloiStree/CodeLabTV/releases 
 
 If you want my "yesterday at 2 a.m." version:   
 ```
@@ -27,28 +28,17 @@ git submodule foreach 'git switch main'
 
 <img width="927" height="787" alt="image" src="https://github.com/user-attachments/assets/e40fd818-58ce-44d0-91a6-aa170e37b6f2" />
 
-
+**Exercise and level explanations:**
 Wiki: https://github.com/EloiStree/WikiCodeLabTV/releases
 
-Solution
+**Solution:**
 - Python: https://github.com/EloiStree/SolutionCodeLabTV/tree/python
 - Godot: https://github.com/EloiStree/SolutionCodeLabTV/tree/godot
 - Rust: https://github.com/EloiStree/SolutionCodeLabTV/tree/rust
 - C#: https://github.com/EloiStree/SolutionCodeLabTV/tree/csharp
 - Unity: https://github.com/EloiStree/SolutionCodeLabTV/tree/unity
 
-Download the game:    
-https://github.com/EloiStree/CodeLabTV/releases   
-
-Download the code
-```
-git clone --recursive https://github.com/EloiStree/CodeLabTV.git
-cd CodeLabTV
-git submodule foreach 'git switch main'
-```
-
-
-Download the code
+------------------
 
 **Ideal Workflow:** [Create for TV](https://github.com/EloiStree/CodeLabTV) > [Test on XR](https://github.com/EloiStree/CodeLabXR)  > [Tournament in Cinema](https://github.com/EloiStree/CodeLabCinema)
 
@@ -56,14 +46,6 @@ Download the code
 **Tested:** On Pi 5🍇 and Android TV 📺   
 
 See [GOMI](https://github.com/EloiStree/GOMI) if you want to play to CodeLabTV without learning to code.
-
-
------
-
-The game is dependant of this toolbox to learn IoT:
-- https://github.com/EloiStree/2026_04_11_gdp_learn_with_sensors
-- https://github.com/EloiStree/2026_04_27_gdp_oled_128x64
-
 
 ----------
 
@@ -77,15 +59,12 @@ The aim of this game is to learn code.
 The Code Lab TV is an introduction to the Code Lab XR.   
 The code Lab XR is an introduction to tournament in cinema.   
 
-
-
 ----------
 
- 
- 
 # The Idea
 
-Designed for Android TV, this application lets you learn coding by playing a collection of small games directly on your TV.     
+Designed for Android TV, this application lets you learn coding by playing a collection of small games directly on your TV.  
+
 It is completely free, and part of the Code Lab ecosystem, a non-profit personnal initiative dedicated to organizing coding tournaments for developers.     
 
 Because Android TV devices typically have limited CPU power and no dedicated graphics card, the games are designed to run on modest hardware such as Raspberry Pi boards and Android TV sticks. So don't expect cutting-edge graphics—gameplay and learning come first. 😉
@@ -95,23 +74,45 @@ The game supports UDP and WebSocket as its input methods. It is not designed to 
 The goal is to learn programming from the very beginning.       
 The first challenge starts in the main menu, where you must send a "Hello, World!" message via UDP or WebSocket to begin.       
 
-> I'm Eloi Stree, a game development teacher inspired by OGame and CodinGame multiplayer. I am creating a lightweight app to practice coding on your TV and potato laptop. Train here with free mini-games, then join us on sponsor-supported tournaments when you're ready to compete on Code Lab Cinema.   
+> I'm Eloi Stree, a game development teacher inspired by OGame , Twitch Play and CodinGame multiplayer. I am creating a lightweight app to practice coding on your TV and potato laptop. Train here with free mini-games, then join us on sponsor-supported tournaments when you're ready to compete on Code Lab Cinema.   
+
+**To be fully transparent with the community:**
+My business model combines teaching across Belgium using free, open-source apps to keep the project alive, selling an XR robotics game on Steam to fund maintenance and buy hardware, and securing sponsors for coding tournaments to organize more events in the future.   
+
+All my work is open source under the 🍕🍺 [Pizza License](https://github.com/EloiStree/license), so feel free to send me some food if I've been helpful in your learning journey: [Pizza License](https://github.com/EloiStree/license)   
+   
+_You need to play [CodeLabTV](https://github.com/EloiStree/CodeLabTV) before [CodeLabXR](https://github.com/EloiStree/CodeLabXR) and [CodeLabCinema](https://github.com/EloiStree/CodeLabCinema) because you need to learn how to send and received bytes to the games through WiFi_
+
+--------
+
+I want to try publishing CodeLabTV on as many app stores as possible, partly to learn how the publishing process works.   
   
-_Following the same philosophy, [CodeLabCinema](https://github.com/EloiStree/CodeLabCinema) is designed for games with 16 to 256 players on a single screen, making it ideal for organizing coding tournaments and multiplayer events in cinema venues._    
+To do that, I want to keep the app simple, straightforward, ad-free and sponsor-free. My goal is to publish it on platforms like Flathub, F-Droid and Pi-Apps.   
 
-_You need to play [CodeLabTV](https://github.com/EloiStree/CodeLabTV) before [CodeLabCinema](https://github.com/EloiStree/CodeLabXR) and [CodeLabCinema](https://github.com/EloiStree/CodeLabCinema) because you need to learn how to send and received bytes to the games through WiFi_
+The general principles of these stores align with what I want for the project:   
+- Keep it simple. 
+- Avoid unnecessary complexity.
+- No ads.
+- Open source.
+- Follow a white-hat philosophy.
+- Respect the community and its values.
 
-**Discord:** https://eloistree.github.io/r/discord   
-**GitHub Rlease:** ~https://github.com/EloiStree/CodeLabTV/releases~   
-**Itch.io:** https://eloistree.itch.io/codelabtv   
-**Steam:** -   
-**Android TV:** ~https://play.google.com/store/apps/details?id=be.elab.codelabtv~        
-**Pi-Apps [?](https://pi-apps.io/wiki/development/Creating-an-app/):** -         
-**F-Droid [?](https://f-droid.org/fr/docs/Submitting_to_F-Droid_Quick_Start_Guide/):** -         
-**Steam Deck:** -      
-**Ubuntu:** -   
-**Flatpark:** [?](https://docs.flatpak.org/en/latest/repositories.html)
-**Old PC:**   
-**GOG** [?](https://www.gog.com/en/):
-Window x86: -   
-Android x86: -  
+Basically, getting an app published on these stores is quite a challenge. 👌 But I'll give it a try!    
+
+Feel free to ping me if you'd like to learn how to publish apps on these platforms by joining me on this slightly ridiculous adventure!    
+
+Challenge list:
+- [ ] **Discord:** https://eloistree.github.io/r/discord   
+- [ ] **GitHub Rlease:** ~https://github.com/EloiStree/CodeLabTV/releases~   
+- [ ] **Itch.io:** https://eloistree.itch.io/codelabtv   
+- [ ] **Steam:** -   
+- [ ] **Android TV:** ~https://play.google.com/store/apps/details?id=be.elab.codelabtv~        
+- [ ] **Pi-Apps [?](https://pi-apps.io/wiki/development/Creating-an-app/):** -         
+- [ ] **F-Droid [?](https://f-droid.org/fr/docs/Submitting_to_F-Droid_Quick_Start_Guide/):** 
+- [ ] **Steam Deck:** -      
+- [ ] **Ubuntu:** -   
+- [ ] **Flatpark:** [?](https://docs.flatpak.org/en/latest/repositories.html)
+- [ ] **Old PC:**   
+- [ ] **GOG** [?](https://www.gog.com/en/):
+- [ ] Window x86: -   
+- [ ] Android x86: -  
