@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://dehf25a031ph8"]
+[gd_scene format=3 uid="uid://cytrgbi0703bg"]
 
 [ext_resource type="Script" uid="uid://c0donfqbislt2" path="res://_/script/unstored/player_to_game/labtv_tbio_listener_player_to_game_instance.gd" id="1_8dyqe"]
 [ext_resource type="Script" uid="uid://dd2a15i1j80sc" path="res://_/scene/levels/level_0000_write_only/0021_hue_360/lab_tv_lvl0021_split_package_to_two_packs.gd" id="2_yvs60"]

@@ -79,3 +79,9 @@
 [submodule "addons/2026_12_29_gdp_draw_on_leds_and_paper"]
 	path = addons/2026_12_29_gdp_draw_on_leds_and_paper
 	url = https://github.com/EloiStree/2026_12_29_gdp_draw_on_leds_and_paper.git
+[submodule "addons/2026_12_31_gdp_wled_udp_64x64"]
+	path = addons/2026_12_31_gdp_wled_udp_64x64
+	url = https://github.com/EloiStree/2026_12_31_gdp_wled_udp_64x64.git
+[submodule "addons/2026_05_22_gdp_quad_painting"]
+	path = addons/2026_05_22_gdp_quad_painting
+	url = https://github.com/EloiStree/2026_05_22_gdp_quad_painting.git

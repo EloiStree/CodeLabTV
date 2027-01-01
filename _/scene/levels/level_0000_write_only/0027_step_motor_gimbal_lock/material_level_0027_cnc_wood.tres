@@ -1,0 +1,15 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://d1dtsqllmdwsj"]
+
+[ext_resource type="Shader" uid="uid://bjhcjcmh0cj3" path="res://addons/2026_04_12_gdp_vibed_laser_cut_shader/shader/shared_default_wood_burned.gdshader" id="1_6rrom"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_6rrom")
+shader_parameter/top_bottom_uv_tiling = 1.0
+shader_parameter/top_bottom_uv_offset = Vector2(0, 0)
+shader_parameter/top_bottom_uv_rotation_radians = 0.0
+shader_parameter/side_uv_tiling_u = 1.0
+shader_parameter/side_uv_tiling_v = 1.0
+shader_parameter/side_uv_offset = Vector2(0, 0)
+shader_parameter/side_uv_rotation_radians = 0.0
+shader_parameter/top_bottom_face_normal_y_abs_threshold = 0.75

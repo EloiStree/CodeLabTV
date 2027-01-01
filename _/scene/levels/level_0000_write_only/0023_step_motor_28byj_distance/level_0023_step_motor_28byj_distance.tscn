@@ -1,6 +1,18 @@
 [gd_scene format=3 uid="uid://bggpvjvsd8a1r"]
 
 [ext_resource type="Script" uid="uid://btq0mekd8c5tq" path="res://_/script/unstored/load_next_level/labtv_load_next_following_level.gd" id="1_k731e"]
+[ext_resource type="PackedScene" uid="uid://drbtxia3cj2ct" path="res://addons/2026_04_11_gdp_learn_with_sensors/feature/step_motor/item/28_byj/prefab_sm_28_byj_body.tscn" id="2_rc4yg"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_i0pji"]
+top_radius = 0.005
+bottom_radius = 0.005
+height = 0.2
+
+[sub_resource type="BoxMesh" id="BoxMesh_xopak"]
+size = Vector3(0.06, 0.04, 0.04)
+
+[sub_resource type="BoxMesh" id="BoxMesh_8vdoj"]
+size = Vector3(0.06, 0.235708, 0.04)
 
 [node name="Level0023StepMotor28Byj" type="Node3D" unique_id=15433806]
 
@@ -8,3 +20,18 @@
 script = ExtResource("1_k731e")
 _next_level_to_load = "uid://ukdjg5lhre6i"
 metadata/_custom_type_script = "uid://btq0mekd8c5tq"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=660283762]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, -0.102221)
+mesh = SubResource("CylinderMesh_i0pji")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=1885898472]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.014672369, 0, -0.102221)
+mesh = SubResource("BoxMesh_xopak")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="." unique_id=1441985457]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.051974345, 2.4833113e-10, -0.09653984)
+mesh = SubResource("BoxMesh_8vdoj")
+
+[node name="prefab_sm_28byj_body2" parent="." unique_id=1665543974 instance=ExtResource("2_rc4yg")]
+transform = Transform3D(1.9106855e-15, 4.371139e-08, -1, 1, -4.371139e-08, 0, -4.371139e-08, -1, -4.371139e-08, 0, 0, 0)

@@ -14,7 +14,7 @@ background_color = Color(0.09765625, 0.09765625, 0.09765625, 1)
 
 [node name="LabTvLoadPreviousNextFollowingLevel" type="Node" parent="." unique_id=151527264]
 script = ExtResource("1_cesxn")
-_next_level_to_load = "uid://dehf25a031ph8"
+_next_level_to_load = "uid://ct6amo6m6wkv2"
 metadata/_custom_type_script = "uid://btq0mekd8c5tq"
 
 [node name="LabTvTbioListenerPlayerToGameInstance" type="Node" parent="." unique_id=338752140]

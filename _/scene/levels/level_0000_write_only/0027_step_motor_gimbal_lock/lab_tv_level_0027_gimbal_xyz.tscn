@@ -2,29 +2,36 @@
 
 [ext_resource type="Script" uid="uid://btq0mekd8c5tq" path="res://_/script/unstored/load_next_level/labtv_load_next_following_level.gd" id="1_j3xco"]
 [ext_resource type="Script" uid="uid://c0donfqbislt2" path="res://_/script/unstored/player_to_game/labtv_tbio_listener_player_to_game_instance.gd" id="2_8gbcx"]
-[ext_resource type="PackedScene" uid="uid://drbtxia3cj2ct" path="res://addons/2026_04_11_gdp_learn_with_sensors/feature/step_motor/item/28_byj/prefab_sm_28_byj_body.tscn" id="4_84shb"]
-[ext_resource type="Material" uid="uid://bwky2niw7v4p0" path="res://_/scene/levels/level_0000_write_only/0027_step_motor_gimbal_lock/material_level_0027_black_plastic.tres" id="5_paaq1"]
-[ext_resource type="PackedScene" uid="uid://la4if14u182s" path="res://addons/2026_04_11_gdp_learn_with_sensors/feature/laser_module/3d/prefab_laser_module.tscn" id="6_wtdik"]
+[ext_resource type="ArrayMesh" uid="uid://cjy4qvg8k45d2" path="res://_/scene/levels/level_0000_write_only/0027_step_motor_gimbal_lock/gimbal_circle.obj" id="5_25qay"]
+[ext_resource type="Material" uid="uid://cmkt1i2jfg75j" path="res://addons/2026_04_12_gdp_vibed_laser_cut_shader/material/mat_wood_burned.tres" id="5_cxpb8"]
+[ext_resource type="Texture2D" uid="uid://bfwkp5kwtctpm" path="res://addons/2026_04_11_gdp_learn_with_sensors/assets/3d/temp_3d/micro_bit_leds_and_shape/micro_bit_shape/micro_bit_body_shape_uv_texture.png" id="6_cxpb8"]
 [ext_resource type="Theme" uid="uid://bninle6lrfb2n" path="res://_/theme/theme_label_in_level.tres" id="7_77pcm"]
+[ext_resource type="ArrayMesh" uid="uid://cm3bue0ymjp2f" path="res://addons/2026_04_11_gdp_learn_with_sensors/assets/3d/temp_3d/micro_bit_leds_and_shape/micro_bit_shape/micro_bit_shape.obj" id="7_n44lf"]
+[ext_resource type="PackedScene" uid="uid://drbtxia3cj2ct" path="res://addons/2026_04_11_gdp_learn_with_sensors/feature/step_motor/item/28_byj/prefab_sm_28_byj_body.tscn" id="8_hwk22"]
 [ext_resource type="PackedScene" uid="uid://1f6phpjj7pl0" path="res://_/scene/prefab/labtv_canvas_prefab_2d_level_info.tscn" id="8_lrkv6"]
+[ext_resource type="PackedScene" uid="uid://la4if14u182s" path="res://addons/2026_04_11_gdp_learn_with_sensors/feature/laser_module/3d/prefab_laser_module.tscn" id="10_n44lf"]
+[ext_resource type="Script" uid="uid://c3233i2j5ln6y" path="res://_/scene/levels/level_0000_write_only/0027_step_motor_gimbal_lock/lab_tv_level_0027_rotate_three_nodes_xyz.gd" id="11_n44lf"]
 
-[sub_resource type="BoxMesh" id="BoxMesh_f805u"]
-size = Vector3(1, 1, 1.0161133)
+[sub_resource type="Environment" id="Environment_n44lf"]
+background_mode = 1
+background_color = Color(0.11328125, 0.11328125, 0.11328125, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_73iu6"]
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+shading_mode = 0
+albedo_texture = ExtResource("6_cxpb8")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_t174t"]
 shading_mode = 0
 albedo_color = Color(1, 0, 0.14736366, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_t174t"]
+size = Vector3(1, 1, 2.440918)
 
-[sub_resource type="BoxMesh" id="BoxMesh_odbis"]
-size = Vector3(1, 0.4404297, 1)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gelr3"]
-albedo_color = Color(1, 0, 0.11635113, 1)
-
-[sub_resource type="SphereMesh" id="SphereMesh_t174t"]
-material = SubResource("StandardMaterial3D_gelr3")
+[sub_resource type="BoxMesh" id="BoxMesh_7xhln"]
+size = Vector3(1, 0.044677734, 1)
 
 [node name="Level0027GimbalXYZ" type="Node3D" unique_id=780285244]
 
@@ -38,87 +45,11 @@ script = ExtResource("2_8gbcx")
 metadata/_custom_type_script = "uid://c0donfqbislt2"
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=232005121]
-transform = Transform3D(1, 0, 0, 0, 0.8340781, 0.5516465, 0, -0.5516465, 0.8340781, 0, 0.15668218, 0.12454204)
+transform = Transform3D(0.58071154, -0.44041187, 0.6846981, 0, 0.8410395, 0.5409738, -0.8141094, -0.31414974, 0.48840132, 0.94897705, 1.0273627, 0.6760413)
+environment = SubResource("Environment_n44lf")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1811682729]
-
-[node name="LearnEulerWithStepMotor XYZ" type="Node3D" parent="." unique_id=933948121]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
-
-[node name="LabTVLevel0032EulerYXZ" type="Node" parent="LearnEulerWithStepMotor XYZ" unique_id=1390272543]
-metadata/_custom_type_script = "uid://duw3nw3ot4qm5"
-
-[node name="Mesh" type="Node3D" parent="LearnEulerWithStepMotor XYZ" unique_id=1020295883]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.3283064e-10)
-
-[node name="prefab_sm_28byj_body" parent="LearnEulerWithStepMotor XYZ/Mesh" unique_id=1665543974 instance=ExtResource("4_84shb")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.0077337846, 2.3283064e-10)
-
-[node name="VerticalAxisY" type="Node3D" parent="LearnEulerWithStepMotor XYZ" unique_id=1377831061]
-
-[node name="Mesh" type="Node3D" parent="LearnEulerWithStepMotor XYZ/VerticalAxisY" unique_id=771173599]
-
-[node name="MeshInstance3D5" type="MeshInstance3D" parent="LearnEulerWithStepMotor XYZ/VerticalAxisY/Mesh" unique_id=1363209959]
-transform = Transform3D(0.039794352, 0, 0, 0, 0.011955125, 0.0008378844, 0, -0.000622506, 0.016091432, 0.01658849, 0.0016124994, -0.00014402432)
-material_override = ExtResource("5_paaq1")
-mesh = SubResource("BoxMesh_f805u")
-
-[node name="MeshInstance3D6" type="MeshInstance3D" parent="LearnEulerWithStepMotor XYZ/VerticalAxisY/Mesh" unique_id=530693092]
-transform = Transform3D(0.017044056, 0, 0, 0, 0.052906625, 0.0008378844, 0, -0.0027548594, 0.016091432, 0.039987847, 0.0226393, -0.0012388946)
-material_override = ExtResource("5_paaq1")
-mesh = SubResource("BoxMesh_f805u")
-
-[node name="prefab_sm_28byj_body2" parent="LearnEulerWithStepMotor XYZ/VerticalAxisY/Mesh" unique_id=811382002 instance=ExtResource("4_84shb")]
-transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, -2.220446e-16, 1, 0.03222412, 0.070261836, -3.619789e-10)
-
-[node name="HorizontalAxisX" type="Node3D" parent="LearnEulerWithStepMotor XYZ/VerticalAxisY" unique_id=611973832]
-transform = Transform3D(1, 0, 0, 0, 0.9986471, 0.051999766, 0, -0.051999766, 0.9986471, 0, 0.07060945, 0)
-
-[node name="Mesh" type="Node3D" parent="LearnEulerWithStepMotor XYZ/VerticalAxisY/HorizontalAxisX" unique_id=1611540829]
-
-[node name="prefab_sm_28byj_body3" parent="LearnEulerWithStepMotor XYZ/VerticalAxisY/HorizontalAxisX/Mesh" unique_id=1411187203 instance=ExtResource("4_84shb")]
-transform = Transform3D(1.9106855e-15, 4.371139e-08, -1, 1, -4.4703484e-08, -2.220446e-16, -4.4703484e-08, -1, -4.371139e-08, -2.6077032e-08, -0.00085408986, 0.024654392)
-
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="LearnEulerWithStepMotor XYZ/VerticalAxisY/HorizontalAxisX/Mesh" unique_id=1619597693]
-transform = Transform3D(0.05924902, 0, 0, 0, 0.0024400747, 1.1641532e-10, 0, -1.4551915e-11, 0.0285552, 0.002552527, -0.008896124, 0.042833023)
-material_override = ExtResource("5_paaq1")
-mesh = SubResource("BoxMesh_f805u")
-
-[node name="MeshInstance3D4" type="MeshInstance3D" parent="LearnEulerWithStepMotor XYZ/VerticalAxisY/HorizontalAxisX/Mesh" unique_id=1056167576]
-transform = Transform3D(0.021157946, 0, 0, 0, 0.0024400747, 0, 0, -1.4551915e-11, 0.046857655, 0.021715425, -0.008896124, 0.004563257)
-material_override = ExtResource("5_paaq1")
-mesh = SubResource("BoxMesh_f805u")
-
-[node name="MeshInstance3D3" type="MeshInstance3D" parent="LearnEulerWithStepMotor XYZ/VerticalAxisY/HorizontalAxisX/Mesh" unique_id=2017409250]
-transform = Transform3D(0.0072299, 0, 0, 0, 0.015369194, 0, 0, -5.820766e-11, 0.016113237, 0.025312703, -0.0030493364, -0.00019475841)
-material_override = ExtResource("5_paaq1")
-mesh = SubResource("BoxMesh_f805u")
-
-[node name="FrontAxisZ" type="Node3D" parent="LearnEulerWithStepMotor XYZ/VerticalAxisY/HorizontalAxisX" unique_id=1139770824]
-
-[node name="Mesh" type="Node3D" parent="LearnEulerWithStepMotor XYZ/VerticalAxisY/HorizontalAxisX/FrontAxisZ" unique_id=214238573]
-
-[node name="prefab_laser_module" parent="LearnEulerWithStepMotor XYZ/VerticalAxisY/HorizontalAxisX/FrontAxisZ/Mesh" unique_id=1016990913 instance=ExtResource("6_wtdik")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.00020195544, 0)
-
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="LearnEulerWithStepMotor XYZ/VerticalAxisY/HorizontalAxisX/FrontAxisZ/Mesh/prefab_laser_module" unique_id=925004753]
-transform = Transform3D(0.001, 0, 0, 0, 0.001, 0, 0, 0, 1, 0, 0, -0.4923738)
-material_override = SubResource("StandardMaterial3D_t174t")
-mesh = SubResource("BoxMesh_t174t")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="LearnEulerWithStepMotor XYZ/VerticalAxisY/HorizontalAxisX/FrontAxisZ/Mesh" unique_id=155370302]
-transform = Transform3D(0.019522782, 0, 0, 0, 0.005970126, 0, 0, 0, 0.019670492, 0, -0.006658107, 0.0073466357)
-material_override = ExtResource("5_paaq1")
-mesh = SubResource("BoxMesh_odbis")
-
-[node name="MeshInstance3D5" type="MeshInstance3D" parent="LearnEulerWithStepMotor XYZ/VerticalAxisY/HorizontalAxisX/FrontAxisZ/Mesh" unique_id=505785233]
-transform = Transform3D(0.008398528, 0, 0, 0, 0.021482347, 0, 0, 0, 0.0085428255, 0, -0.003703639, 0.01899897)
-material_override = ExtResource("5_paaq1")
-mesh = SubResource("BoxMesh_odbis")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=738095878]
-transform = Transform3D(0.05, 0, 0, 0, 0.05, 0, 0, 0, 0.05, 0.1194458, 0.117614746, -0.15209961)
-mesh = SubResource("SphereMesh_t174t")
+transform = Transform3D(0.8205303, 0, 0.571603, 0, 1, 0, -0.571603, 0, 0.8205303, 2.1249633, 1.8125848, 3.1749716)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1851208597]
 
@@ -131,7 +62,130 @@ text = "Hint: Aim at the red dot."
 [node name="Lab TV Canvas Prefab2D Level Info" parent="." unique_id=364436903 instance=ExtResource("8_lrkv6")]
 
 [node name="Level Title" parent="Lab TV Canvas Prefab2D Level Info/Lab TV Panel Prefab 2D Level Info" parent_id_path=PackedInt32Array(364436903, 255033233) index="0" unique_id=1332115022]
-text = "Level 00032: Euler XYZ"
+text = "Level 00027: Euler XYZ"
+
+[node name="Node3D" type="Node3D" parent="." unique_id=1541279484]
+
+[node name="Code" type="Node" parent="Node3D" unique_id=704533509]
+
+[node name="RotateEulerXYZ" type="Node3D" parent="Node3D/Code" unique_id=849187983 node_paths=PackedStringArray("node_center_check", "node_x", "node_y", "node_z")]
+script = ExtResource("11_n44lf")
+node_center_check = NodePath("../../Base/Center/prefab_laser_module2")
+node_x = NodePath("../../HolderX/Rotating X")
+node_y = NodePath("../../HolderX/Rotating X/HolderY/RotatingY")
+node_z = NodePath("../../HolderX/Rotating X/HolderY/RotatingY/HolderZ/RotatingZ")
+metadata/_custom_type_script = "uid://c3233i2j5ln6y"
+
+[node name="StepY" type="Node3D" parent="Node3D" unique_id=2135960172]
+
+[node name="HolderX" type="Node3D" parent="Node3D" unique_id=32040653]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.996551e-08, 0.5140998, 0)
+
+[node name="GimbalCircle" type="MeshInstance3D" parent="Node3D/HolderX" unique_id=1829752516]
+transform = Transform3D(1.9106855e-15, 0, 1, 4.371139e-08, 1, 0, -1, 4.371139e-08, 1.9106855e-15, 0, 0, 0)
+material_override = ExtResource("5_cxpb8")
+mesh = ExtResource("5_25qay")
+metadata/_edit_group_ = true
+metadata/_edit_lock_ = true
+
+[node name="MicroBitX" type="MeshInstance3D" parent="Node3D/HolderX" unique_id=204864125]
+transform = Transform3D(-0.0052359295, 0.9999863, 0, -0.99998623, -0.00523593, 0, 0, 0, 1, 0.0067416443, 0.027051687, 0.498841)
+material_override = SubResource("StandardMaterial3D_73iu6")
+mesh = ExtResource("7_n44lf")
+metadata/_edit_group_ = true
+metadata/_edit_lock_ = true
+
+[node name="StepMotor28BYJ X" parent="Node3D/HolderX" unique_id=393920117 instance=ExtResource("8_hwk22")]
+transform = Transform3D(-4.371139e-08, 1, 0, 4.371139e-08, 3.5527137e-15, -1, -1, -4.371139e-08, -4.371139e-08, -0.0032408235, 0.004992962, 0.44829294)
+metadata/_edit_group_ = true
+metadata/_edit_lock_ = true
+
+[node name="Rotating X" type="Node3D" parent="Node3D/HolderX" unique_id=201975011]
+
+[node name="MicroBitY" type="MeshInstance3D" parent="Node3D/HolderX/Rotating X" unique_id=1555865899]
+transform = Transform3D(-4.3711385e-08, 1, 0, -0.99999994, -4.371139e-08, 0, 0, 0, 1, 0.0059965495, 0.062538564, 0.4352591)
+material_override = SubResource("StandardMaterial3D_73iu6")
+mesh = ExtResource("7_n44lf")
+
+[node name="StepMotor28BYJ Y" parent="Node3D/HolderX/Rotating X" unique_id=1816853521 instance=ExtResource("8_hwk22")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.021031735, -0.0036239028, 0.3798663)
+
+[node name="GimbalCircle2" type="MeshInstance3D" parent="Node3D/HolderX/Rotating X" unique_id=545198200]
+transform = Transform3D(1.6909566e-15, 0, 0.885, 3.868458e-08, 0.885, 0, -0.885, 3.868458e-08, 1.6909566e-15, 0, 0, 0)
+material_override = ExtResource("5_cxpb8")
+mesh = ExtResource("5_25qay")
+
+[node name="HolderY" type="Node3D" parent="Node3D/HolderX/Rotating X" unique_id=316858525]
+transform = Transform3D(0.7600001, 0, 0, 0, 0.7600001, 0, 0, 0, 0.7600001, 0, 0, 0)
+
+[node name="GimbalCircle" type="MeshInstance3D" parent="Node3D/HolderX/Rotating X/HolderY" unique_id=305440192]
+transform = Transform3D(-4.8738197e-08, -1.115, -4.8738197e-08, 0, -4.8738197e-08, 1.115, -1.115, 4.8738197e-08, 2.1304143e-15, 0, 0, 0)
+material_override = ExtResource("5_cxpb8")
+mesh = ExtResource("5_25qay")
+
+[node name="RotatingY" type="Node3D" parent="Node3D/HolderX/Rotating X/HolderY" unique_id=285924310]
+
+[node name="StepMotor28BYJ Z" parent="Node3D/HolderX/Rotating X/HolderY/RotatingY" unique_id=1665543974 instance=ExtResource("8_hwk22")]
+transform = Transform3D(-1.3157893, 0, 0, -2.9802322e-08, 0, 1.3157895, -2.9802322e-08, 1.3157893, -5.9604645e-08, 0.42706257, 0.060882892, -0.00034760116)
+
+[node name="MicrobitZ" type="MeshInstance3D" parent="Node3D/HolderX/Rotating X/HolderY/RotatingY" unique_id=1138835718]
+transform = Transform3D(-5.751497e-08, 5.7514974e-08, 1.3157892, 1.3157891, 2.5140594e-15, 5.7514974e-08, 0, 1.3157892, -5.7514974e-08, 0.48951253, 0.025240919, 0.007829348)
+material_override = SubResource("StandardMaterial3D_73iu6")
+mesh = ExtResource("7_n44lf")
+
+[node name="GimbalCircle2" type="MeshInstance3D" parent="Node3D/HolderX/Rotating X/HolderY/RotatingY" unique_id=2047260388]
+transform = Transform3D(-4.3492832e-08, -0.995, -4.3492832e-08, 0, -4.3492832e-08, 0.995, -0.995, 4.3492832e-08, 1.901132e-15, 0, 0, 0)
+material_override = ExtResource("5_cxpb8")
+mesh = ExtResource("5_25qay")
+
+[node name="HolderZ" type="Node3D" parent="Node3D/HolderX/Rotating X/HolderY/RotatingY" unique_id=411116157]
+transform = Transform3D(0.74500006, 0, 0, 0, 0.74500006, 0, 0, 0, 0.74500006, 0, 0, -1.9147253e-11)
+
+[node name="GimbalCircle" type="MeshInstance3D" parent="Node3D/HolderX/Rotating X/HolderY/RotatingY/HolderZ" unique_id=8474194]
+transform = Transform3D(-5.5950576e-08, -1.28, -5.5950565e-08, -1.28, 5.5950576e-08, -5.5950565e-08, 5.5950565e-08, 5.5950565e-08, -1.28, 0, 0, 1.7347235e-18)
+material_override = ExtResource("5_cxpb8")
+mesh = ExtResource("5_25qay")
+
+[node name="RotatingZ" type="Node3D" parent="Node3D/HolderX/Rotating X/HolderY/RotatingY/HolderZ" unique_id=1272901381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.7347235e-18)
+
+[node name="GimbalCircle2" type="MeshInstance3D" parent="Node3D/HolderX/Rotating X/HolderY/RotatingY/HolderZ/RotatingZ" unique_id=756301237]
+transform = Transform3D(-4.9830977e-08, -1.14, -4.9830973e-08, -1.14, 4.983098e-08, -4.9830973e-08, 4.9830977e-08, 4.9830973e-08, -1.14, 0, 0, 0)
+material_override = ExtResource("5_cxpb8")
+mesh = ExtResource("5_25qay")
+
+[node name="CenterOfGimbal" type="Node3D" parent="Node3D/HolderX/Rotating X/HolderY/RotatingY/HolderZ/RotatingZ" unique_id=1503443052]
+transform = Transform3D(1, 3.1373262e-15, 1.371369e-22, 0, -4.3711385e-08, 1, 3.1373262e-15, -1, -4.3711385e-08, 0, 0, 0)
+
+[node name="prefab_laser_module" parent="Node3D/HolderX/Rotating X/HolderY/RotatingY/HolderZ/RotatingZ/CenterOfGimbal" unique_id=2121460795 instance=ExtResource("10_n44lf")]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 4.656613e-10, -0.00020195536, 0.01953305)
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Node3D/HolderX/Rotating X/HolderY/RotatingY/HolderZ/RotatingZ/CenterOfGimbal/prefab_laser_module" unique_id=1164777102]
+transform = Transform3D(0.0010000004, 5.0931703e-10, 0, -1.4551915e-11, 0.0010000037, 0, -3.2014214e-10, 4.0745363e-10, 1, 2.9802322e-08, 0, -1.2128329)
+material_override = SubResource("StandardMaterial3D_t174t")
+mesh = SubResource("BoxMesh_t174t")
+
+[node name="Node3D" type="Node3D" parent="Node3D/HolderX" unique_id=161869786]
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="Base" type="Node3D" parent="Node3D" unique_id=1003279932]
+
+[node name="Ground" type="MeshInstance3D" parent="Node3D/Base" unique_id=792257521]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00038075447, 0.029582918, -0.0013501644)
+material_override = ExtResource("5_cxpb8")
+mesh = SubResource("BoxMesh_7xhln")
+
+[node name="Center" type="Node3D" parent="Node3D/Base" unique_id=1150693618]
+transform = Transform3D(0.56620014, 0, 0, 0, 0.56620014, 0, 0, 0, 0.56620014, 3.996551e-08, 0.5140998, 0)
+
+[node name="prefab_laser_module2" parent="Node3D/Base/Center" unique_id=1016990913 instance=ExtResource("10_n44lf")]
+rotation_order = 0
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Node3D/Base/Center/prefab_laser_module2" unique_id=1961826072]
+transform = Transform3D(0.0010000004, 5.0931703e-10, 0, -1.4551915e-11, 0.0010000037, 0, -3.2014214e-10, 4.0745363e-10, 1, 2.9802322e-08, 0, -1.2128329)
+material_override = SubResource("StandardMaterial3D_t174t")
+mesh = SubResource("BoxMesh_t174t")
 
 [editable path="Lab TV Canvas Prefab2D Level Info"]
 [editable path="Lab TV Canvas Prefab2D Level Info/Lab TV Panel Prefab 2D Level Info"]
+[editable path="Node3D/HolderX/Rotating X/HolderY/RotatingY/StepMotor28BYJ Z"]
