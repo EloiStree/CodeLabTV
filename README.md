@@ -28,8 +28,8 @@ git submodule foreach 'git switch main'
 
 <img width="927" height="787" alt="image" src="https://github.com/user-attachments/assets/e40fd818-58ce-44d0-91a6-aa170e37b6f2" />
 
-**Exercise and level explanations:**
-Wiki: https://github.com/EloiStree/WikiCodeLabTV/releases
+**Exercise and level explanations:**   
+https://github.com/EloiStree/WikiCodeLabTV/releases   
 
 **Solution:**
 - Python: https://github.com/EloiStree/SolutionCodeLabTV/tree/python
