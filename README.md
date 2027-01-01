@@ -124,17 +124,32 @@ Challenge list:
 
 # AI Policy
 
-I am a developer in 2027... Of course I am using AI to help me code.
+I am a developer in 2027...   
+Of course I am using AI to help me code.   
 
-I also supervise my AI to code stuff that would otherwise take me three weeks to develop, so I can get it done in one day.
+I supervise my AI to code stuff that would otherwise take me three weeks to develop.   
+I know I would be able to code what I code because I did it in my 12 years experimenting around.   
+But AI does it in one day when I help it.    
 
-But these are my games, so I won't put content that is 100% AI-generated into them.
+I won't include any content in this game that has been vibe-coded without proper supervision.   
+*(My rule: I must understand and be able to reproduce the generated code myself.)*   
 
 I would love to use STL files from the web or Meshy.ai graybox models in my game, but I will restrain myself. Cubes and quads with textures are enough.
 
-So yes, I am using AI in this project, but not enough to call it an AI project.
-
+So yes, I am using AI in this project, but not enough for me to call it an AI project.
 At least, that's my point of view.
+
+
+**Software used in this project:**
+
+- Godot
+- Krita
+- Blender
+- InkScape
+- FreeCad
+- FontForge
+- Visual Studio Code
+  - Copilote 
 
 -----------
 
