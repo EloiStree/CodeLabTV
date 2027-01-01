@@ -6,7 +6,7 @@
 I am not planning to set a release date.     
 The project will continue as long as I am able to work on it.   
 
-**GitHub Releases** always contains the latest "fresh" version.    
+**GitHub Releases** always contains the latest "kinda stable demo" version.    
 
 If you want my "yesterday at 2 a.m." version:   
 ```
