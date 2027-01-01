@@ -118,4 +118,33 @@ Challenge list:
 - [ ] **Old PC:**   
 - [ ] **GOG** [?](https://www.gog.com/en/):
 - [ ] Window x86: -   
-- [ ] Android x86: -  
+- [ ] Android x86: -
+
+--------
+
+# AI Policy
+
+I am a developer in 2027... Of course I am using AI to help me code.
+
+I also supervise my AI to code stuff that would otherwise take me three weeks to develop, so I can get it done in one day.
+
+But these are my games, so I won't put content that is 100% AI-generated into them.
+
+I would love to use STL files from the web or Meshy.ai graybox models in my game, but I will restrain myself. Cubes and quads with textures are enough.
+
+So yes, I am using AI in this project, but not enough to call it an AI project.
+
+At least, that's my point of view.
+
+-----------
+
+# Credits / Thanks
+
+- My parents, who are the main investors in my life projects by giving me time to work on my projects and a room since years.
+- [Maracas](https://maracas-studio.com/), for hiring me to teach video game development across Belgium.
+- [SMartBE](https://wikimapia.org/15178874/SMartBe), for allowing me to work as a freelancer in Belgium.
+- Reddit, Stack overfall  and GitHub, for making the construction of Copilot AI possible with Microsoft robbing and rapping us all (True story).
+- YouTube channels, for teaching me since 2008 how to become who I am today.
+- Godot, for allowing me to create a game that is moddable and 100% open-source.
+- ChatGPT, for correcting my awful spelling.
+
